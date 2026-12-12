@@ -71,18 +71,32 @@ Rules marked **(proposed)** in the documents are defaults the owner has not conf
 | How `source_span` is compared with the input was undefined | The comparison ignores case, punctuation and repeated spaces | SPEC (validation rule 5) |
 | The grammar allows only candidate labels, but vague items must go to the Inbox | The Inbox is always offered as a candidate | SPEC (retrieval) |
 
+## 12 Dec 2026: the owner's answers
+
+Recorded under the open questions in the spec and in section 13 of the decision rules. The
+contract, the body of the spec, the rules and the cases are updated for them in M0, after the M0
+plan is approved.
+
+| Question | Answer |
+| --- | --- |
+| Marking done, rescheduling, handing over | Fully in phase 1: contract, `edit_log`, rules and cases in M0. Other voice edits stay in phase 2 |
+| Task directly under a domain | Never. Always a project or a stream, with the Inbox for items that can't be filed yet. c20 is unchanged |
+| Appointments | New `starts_at` field, with the `calendar` bucket |
+| Partly done | The item stays open; the user's words go into its notes |
+| Sahai's data model | The spec is the model. No deeper nesting. The prototype uses its own IDs |
+| Seed trees | Invented trees only for now; the owner's real structure comes later |
+| Contexts | Starter list: calls, computer, errands, home, office, with trigger words, stored per tree |
+| New stream | No extra confirmation |
+| Correction addressed to the assistant | New intent `feedback`; reported, nothing saved |
+| Languages | English; stray Malayalam words are noise; multilingual embedding model |
+| Where it runs | The owner's laptop, plain Python; Docker later |
+| Checking hand-written dev cases | Automatic check on every case; the owner reads judgement calls and a sample |
+| Rules marked (proposed) | All accepted for M0; the marks stay so they can still be changed |
+
 ## Still open
 
-These need the owner's decision. They are listed in the spec's open questions or in section 13 of
-the decision rules, and nothing was changed for them.
-
-- Whether marking done, rescheduling and handing over move into phase 1. This also decides how
-  an ignored edit in a mixed input is reported.
-- Whether a task can sit directly under a domain. Case c20 depends on it.
-- Appointments and partial completion: whether they get fields before M0 fixes the schema.
-- The owner's list of contexts (item s). Without it no context is set and there is no
-  "Dates and contexts" case (item o).
-- Whether a new stream needs confirmation.
-- Which intent a correction addressed to the assistant gets.
+- When to use the `someday_maybe` and `reference` buckets.
 - What counts as "fits no existing domain" for a new domain.
-- Sahai's Flutter data model and the owner's own tree structure.
+- Who checks the golden set and the 5% spot-check samples.
+- The spec's later questions: day planning, base model, target phone, cloud LLM and budget,
+  which chats to export.

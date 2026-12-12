@@ -545,26 +545,53 @@ The biggest risk is that a phone-sized model can't structure long brain-dumps we
 
 **Open questions**
 
-- [ ] Does Sahai's existing data model match Domain > Project or Stream > Task > Subtask exactly, or can levels nest deeper?
-- [ ] Can a task sit directly under a domain, or is it always inside a project or a stream?
+Answers dated 12 Dec 2026 were given by the owner in the kickoff session. Where an answer changes the contract or the body of this spec, the body is updated in M0, after the M0 plan is approved.
+
+- [x] Does Sahai's existing data model match Domain > Project or Stream > Task > Subtask exactly, or can levels nest deeper?
+
+  It matches exactly, with no deeper nesting. The spec is the model, and the prototype uses its own ID scheme. (12 Dec 2026)
+- [x] Can a task sit directly under a domain, or is it always inside a project or a stream?
+
+  Always inside a project or a stream. The Inbox stays as the holding place for items that can't be filed yet. (12 Dec 2026)
 - [x] Do stream tasks repeat, for example a monthly bill?
 
   Yes: daily, weekly, monthly or any other interval. Subtasks of a stream task can repeat too. See the time, people and dependencies part of the data model.
 - [x] Should tasks inside a project be able to repeat too?
 
   No. Only stream tasks repeat.
-- [ ] Should marking done, rescheduling and handing a task to someone move from phase 2 into phase 1? In the owner's real dictated messages, most are updates to existing items and only a few add something new. Changing an item's time and handing it to a person are not in the output contract yet.
-- [ ] Do appointments ("tomorrow at 2 p.m. the AC serviceman will come") get their own time field? This and the question above change the database schema and the contract, so both need an answer before M0 fixes the schema.
-- [ ] Which contexts does the owner use, and which words point to each? Until there is a list, no context is set and the "Dates and contexts" case type cannot be written. See `docs/decision_rules.md` section 13.
-- [ ] Further undecided rules are listed in `docs/decision_rules.md` section 13: new streams, corrections addressed to the assistant, the unused GTD buckets, and how an ignored edit is reported.
+- [x] Should marking done, rescheduling and handing a task to someone move from phase 2 into phase 1? In the owner's real dictated messages, most are updates to existing items and only a few add something new. Changing an item's time and handing it to a person are not in the output contract yet.
+
+  Yes, fully in phase 1. Marking done, rescheduling and handing over get actions in the contract, an `edit_log` table, decision rules and cases in M0, and are trained and scored with capture. The other voice edits (move, convert, rename, merge, drop) stay in phase 2. (12 Dec 2026)
+- [x] Do appointments ("tomorrow at 2 p.m. the AC serviceman will come") get their own time field? This and the question above change the database schema and the contract, so both need an answer before M0 fixes the schema.
+
+  Yes: a new `starts_at` field for the event's own time, used with the `calendar` bucket. (12 Dec 2026)
+- [x] Which contexts does the owner use, and which words point to each?
+
+  A standard starter list: calls, computer, errands, home, office. Each has trigger words and is stored with the user's tree, so it can change per user. (12 Dec 2026)
+- [x] Does a new stream need confirmation, like a new domain?
+
+  No. It is shown as a normal stated item. (12 Dec 2026)
+- [x] Which intent does a correction addressed to the assistant get ("make it one line it is very big")?
+
+  A new fifth intent, `feedback`. Phase 1 reports it and saves nothing. (12 Dec 2026)
+- [x] How is a partly done task handled ("80% is done")?
+
+  It stays open, and the user's words are added to its notes. No new field. (12 Dec 2026)
+- [ ] Two rules are still undecided, see `docs/decision_rules.md` section 13: when to use the `someday_maybe` and `reference` buckets, and what counts as "fits no existing domain".
 - [ ] Is planning a timed day schedule part of this engine, or a separate feature?
 - [ ] Which base model: test 1.5B and 3B in M2 and decide from the numbers?
-- [ ] Which languages at launch: English only, or Malayalam-English mixing?
+- [x] Which languages at launch: English only, or Malayalam-English mixing?
+
+  English. A few Malayalam words dropped in by the recognizer are treated as noise. The embedding model is still multilingual, so mixing can be added later. (12 Dec 2026)
 - [ ] Which mid-range phone is the minimum target for the M2 and M5 benchmarks?
 - [ ] Which cloud LLM generates the synthetic data, what's the budget, and do its terms allow training a model for a paid product on its output?
-- [ ] Where does the prototype run: your laptop or your own server?
+- [x] Where does the prototype run: your laptop or your own server?
+
+  The owner's laptop, as plain Python in a virtual environment. Docker Compose is added in a later milestone. (12 Dec 2026)
 - [ ] Which existing dictated chats can be exported as real samples, and how many messages do they hold?
 - [ ] Who hand-checks the golden cases and the 5% spot-check samples against the decision rules?
+
+  Answered for hand-written development cases only: every case must pass an automatic check, and the owner reads the judgement calls and a sample of the rest. The golden set and the 5% samples are still open. (12 Dec 2026)
 
 ## Path to the Flutter app
 

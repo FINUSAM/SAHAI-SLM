@@ -3,9 +3,10 @@
 These rules define the correct output for any input. Every training label, development case and
 golden case must follow them. When a rule changes, the examples it affects are regenerated.
 
-Status: v0, written from the design discussions. The owner has not reviewed every rule yet.
-Rules marked **(proposed)** are defaults that were never explicitly agreed; confirm or change
-them in M0.
+Status: v0, written from the design discussions. Rules marked **(proposed)** are defaults that
+were never discussed one by one. On 12 Dec 2026 the owner accepted all of them for M0 without
+reading each. The marks stay, so any of them can still be changed; the cases a changed rule
+affects are then redone.
 
 ## 1. Intent
 
@@ -159,28 +160,30 @@ When two rules conflict, the earlier one in this list wins.
 
 ## 13. Open points
 
-These came up in real usage and have no rule yet. Raise them with the owner; do not invent a rule.
+### Decided on 12 Dec 2026
 
-- **Appointments.** "Tomorrow at 2 p.m. the AC serviceman will come" is an event at a fixed time.
-  The contract has `due` and `remind_at` but no field for an event's own time.
-- **Rescheduling.** "Move it to 2 p.m." changes an existing item's time. Phase 2 has `move`
-  (change parent) but no action for changing a time.
-- **Handing over.** "Now it is Faiz's work, I'll just follow up" turns an existing task into a
-  waiting-for item. There is no edit action for that yet.
-- **Partly done.** "80% is done" has no representation. Today the item simply stays open.
-- **New streams.** A new domain needs confirmation. Whether a new stream does is undecided.
-- **Contexts.** The rules module is meant to produce contexts, but there is no list of the
-  owner's contexts and no rule for when one is set. Proposal to confirm: the user's contexts are
-  stored with the tree, each with trigger words as aliases ("calls": call, phone), and the rules
-  module matches them the way it matches names. Until there is a list, no context is set, and
-  the "Dates and contexts" case type has no case.
-- **Unused buckets.** `calendar`, `someday_maybe` and `reference` are in the contract, but no
-  rule says when to use them. `calendar` depends on the appointments point above.
-- **Corrections addressed to the assistant.** "Make it one line it is very big" asks to change
-  the last answer. It is not a capture, a query or an update to the tree, so no intent fits.
-- **Reporting an ignored edit.** Section 1 says a mixed input is a `capture` whose edits are
-  "ignored and reported", but the contract has no place for the report. This goes away if edits
-  move into phase 1.
+The owner decided these in the kickoff session. The rules and cases for them are written in M0,
+together with the contract changes they need.
+
+- **Appointments.** "Tomorrow at 2 p.m. the AC serviceman will come" gets a new `starts_at`
+  field for the event's own time, with the `calendar` bucket.
+- **Marking done, rescheduling and handing over.** All three are part of phase 1, with their own
+  actions in the contract. This also settles how a mixed input is handled: its edits are
+  returned as items, so nothing is "ignored and reported" any more.
+- **Partly done.** "80% is done" leaves the item open and adds the user's words to its notes.
+- **New streams.** A new stream needs no extra confirmation. It is a normal stated item.
+- **Contexts.** A starter list (calls, computer, errands, home, office), each with trigger
+  words, stored with the user's tree. The rules module matches them the way it matches names.
+- **Corrections addressed to the assistant.** "Make it one line it is very big" gets a new
+  intent, `feedback`. Phase 1 reports it and saves nothing.
+- **Tasks under a domain.** Never. A task is always in a project, a stream or the Inbox.
+
+### Still open
+
+Raise these with the owner; do not invent a rule.
+
+- **Unused buckets.** `someday_maybe` and `reference` are in the contract, but no rule says when
+  to use them.
 - **New domain.** Section 3 says a new domain is for something that "fits no existing domain",
   with no test for what counts as a reasonable fit. The first new-domain cases will need one.
 
