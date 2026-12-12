@@ -1,0 +1,5096 @@
+{
+ "placer": "llamacpp",
+ "model": "smollm3-3b",
+ "passes": 1,
+ "rows": [
+  {
+   "id": "c21",
+   "case_type": "dates_and_contexts",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": false,
+    "dates": false,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "call the bank Monday at 11",
+      "parent_id": "S1",
+      "title": "Call the bank",
+      "gtd_bucket": "calendar",
+      "is_suggested": false,
+      "remind_at": "2026-12-14T11:00"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3498,
+    "output_tokens": 96,
+    "seconds": 61.29647277600088,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c22",
+   "case_type": "appointment",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "Thursday at 4 p.m. there is the vendor demo for the monitoring dashboard",
+      "parent_id": "S1",
+      "title": "Vendor demo for the monitoring dashboard",
+      "gtd_bucket": "calendar",
+      "is_suggested": false,
+      "remind_at": "2026-12-17T16:00"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3500,
+    "output_tokens": 108,
+    "seconds": 23.777380053999877,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c23",
+   "case_type": "appointment",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "tomorrow at 2 p.m. AC serviceman will come",
+      "parent_id": "S1",
+      "title": "AC serviceman appointment",
+      "gtd_bucket": "calendar",
+      "is_suggested": false,
+      "remind_at": "2026-12-12T14:00"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3498,
+    "output_tokens": 103,
+    "seconds": 21.75369313199917,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c24",
+   "case_type": "new_domain",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "domain",
+      "source_span": "I've joined the mosque committee that's a whole new area for me so add it as a new area",
+      "title": "Mosque committee",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [
+    {
+     "code": "needs_confirmation",
+     "message": "New domain: Mosque committee.",
+     "ref": "new_1"
+    }
+   ],
+   "stats": {
+    "prompt_tokens": 3479,
+    "output_tokens": 92,
+    "seconds": 19.56427476400131,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c25",
+   "case_type": "right_parent_missing",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": false,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "for the hike investor deck project add a task to collect the user numbers",
+      "parent_id": "P3",
+      "title": "Collect user numbers",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3281,
+    "output_tokens": 94,
+    "seconds": 15.979301874000157,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c26",
+   "case_type": "right_parent_missing",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": false
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "add check the staging certificate to the migration project",
+      "existing_id": "P2"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3271,
+    "output_tokens": 64,
+    "seconds": 11.565609498000413,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c27",
+   "case_type": "clarification_round",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "update",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "complete",
+      "source_span": "the PIH monitoring rollout I need to write the alert rules",
+      "target_id": "P2"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3608,
+    "output_tokens": 66,
+    "seconds": 18.491326714000024,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c28",
+   "case_type": "misheard_name",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "subtask",
+      "source_span": "for haiku phase 1 testing add test the signup page",
+      "parent_id": "T60",
+      "title": "Test the signup page",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3490,
+    "output_tokens": 87,
+    "seconds": 19.045187722000264,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c29",
+   "case_type": "duplicate",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "PAH servers need the exporter installed on the new ones",
+      "parent_id": "P2",
+      "title": "Install the exporter on new servers",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3479,
+    "output_tokens": 94,
+    "seconds": 20.126301846999922,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c30",
+   "case_type": "ongoing_task_no_project",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "I need to pay the gas bill",
+      "parent_id": "S1",
+      "title": "Pay the gas bill",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3469,
+    "output_tokens": 88,
+    "seconds": 19.003486042000077,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c31",
+   "case_type": "mark_done",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "update",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "complete",
+      "source_span": "electricity bill done",
+      "target_id": "T12"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3462,
+    "output_tokens": 58,
+    "seconds": 13.974402187001033,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c32",
+   "case_type": "mark_done",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "the exporter install is done hospital checkup booking is still pending",
+      "parent_id": "IN",
+      "title": "the exporter install is done hospital checkup booking is still pending",
+      "gtd_bucket": "inbox",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [
+    {
+     "code": "sent_to_inbox",
+     "message": "The proposal did not match the output format. The text was put in the Inbox."
+    }
+   ],
+   "stats": {
+    "prompt_tokens": 3470,
+    "output_tokens": 148,
+    "seconds": 27.7843558200002,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c33",
+   "case_type": "reschedule",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "update",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "reschedule",
+      "source_span": "let's move the exporter install to Monday",
+      "target_id": "T51",
+      "due": "2026-12-14"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3483,
+    "output_tokens": 70,
+    "seconds": 16.626402076000886,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c34",
+   "case_type": "reschedule",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": false,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "update",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "reschedule",
+      "source_span": "move the follow-up with Mr X to 2 p.m.",
+      "target_id": "T52",
+      "follow_up_at": "2026-12-12T14:00",
+      "defer_until": "2026-12-11T14:00"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3513,
+    "output_tokens": 85,
+    "seconds": 18.94280082000114,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c35",
+   "case_type": "reschedule",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "update",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "reschedule",
+      "source_span": "remind me tomorrow at 10 instead",
+      "target_id": "T40",
+      "remind_at": "2026-12-12T10:00"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3526,
+    "output_tokens": 72,
+    "seconds": 17.350662284001373,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c36",
+   "case_type": "hand_over",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "update",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "complete",
+      "source_span": "the exporter install is now Mr X's work",
+      "target_id": "T51"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3509,
+    "output_tokens": 63,
+    "seconds": 15.773082610001438,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c37",
+   "case_type": "hand_over",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "complete",
+      "source_span": "I have given the login flow testing to Faiz",
+      "target_id": "T60"
+     }
+    ],
+    "new_people": [
+     {
+      "ref": "person_1",
+      "name": "Faiz"
+     }
+    ]
+   },
+   "flags": [
+    {
+     "code": "needs_confirmation",
+     "message": "New person: Faiz."
+    }
+   ],
+   "stats": {
+    "prompt_tokens": 3468,
+    "output_tokens": 78,
+    "seconds": 17.12010557100075,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c38",
+   "case_type": "partly_done",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "the exporter install I think maybe 80% is done 20% is remaining",
+      "parent_id": "P3",
+      "title": "Install the exporter",
+      "notes": "80% done, 20% remaining",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3474,
+    "output_tokens": 110,
+    "seconds": 22.5948794119995,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c39",
+   "case_type": "mixed_add_and_edit",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "update",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "complete",
+      "source_span": "new bank account is done",
+      "target_id": "T88"
+     },
+     {
+      "ref": "new_2",
+      "action": "create",
+      "type": "task",
+      "source_span": "add a task to order the cheque book",
+      "parent_id": "IN",
+      "title": "Order the cheque book",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3472,
+    "output_tokens": 121,
+    "seconds": 24.427022829000634,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c40",
+   "case_type": "feedback",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": false,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "update",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "complete",
+      "source_span": "make it one line",
+      "target_id": "T88"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3466,
+    "output_tokens": 58,
+    "seconds": 14.38166751099925,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c41",
+   "case_type": "unclear_reference",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": false,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": false
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "update",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "reschedule",
+      "source_span": "move it to 2 p.m.",
+      "target_id": "T12",
+      "starts_at": "2026-12-11T14:00",
+      "defer_until": "2026-12-11T14:00"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3490,
+    "output_tokens": 80,
+    "seconds": 18.342837531999976,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c42",
+   "case_type": "edit_request",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": false,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "update",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "rename the login flow test to login and signup test",
+      "existing_id": "T60"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3468,
+    "output_tokens": 65,
+    "seconds": 15.418543419000343,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c43",
+   "case_type": "task_dependency",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": false,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": false
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [],
+    "clarifications": [
+     {
+      "question": "\"Money admin\" is ongoing and cannot be marked done. Did you finish a task in it, or do you want to close the whole area?"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3469,
+    "output_tokens": 58,
+    "seconds": 13.997277757998745,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "e01",
+   "case_type": "no_parent_fits",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": false,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "renew my passport",
+      "parent_id": "IN",
+      "title": "Renew my passport",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3181,
+    "output_tokens": 85,
+    "seconds": 12.73300260600081,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "s01",
+   "case_type": "single_item_existing_project",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "for the karma counter I need to order the display fridge",
+      "parent_id": "P1",
+      "title": "Order the display fridge for the Karama counter",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3592,
+    "output_tokens": 98,
+    "seconds": 23.0228658240012,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "s02",
+   "case_type": "misheard_name",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "corama counter also needs the signboard permit",
+      "existing_id": "P1"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3588,
+    "output_tokens": 64,
+    "seconds": 17.79303818399967,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "s03",
+   "case_type": "duplicate",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "update",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "send the quote for the Menon office lunch",
+      "existing_id": "T18"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3614,
+    "output_tokens": 64,
+    "seconds": 18.075538652999967,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "s04",
+   "case_type": "repeating_task",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": false,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "clean the oven hood every 2 months",
+      "parent_id": "S3",
+      "title": "Clean the oven hood",
+      "gtd_bucket": "next_action",
+      "is_suggested": false,
+      "due": "2026-12-11",
+      "repeat": "FREQ=MONTHLY;INTERVAL=2"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3592,
+    "output_tokens": 97,
+    "seconds": 22.419609382999624,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "s05",
+   "case_type": "waiting_on_person",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "Rashid will send the tile samples on Tuesday",
+      "parent_id": "S3",
+      "title": "Get the tile samples from Rashid",
+      "gtd_bucket": "waiting_for",
+      "is_suggested": false,
+      "follow_up_at": "2026-12-15T09:00",
+      "waiting_on_ref": "person_1"
+     }
+    ],
+    "new_people": [
+     {
+      "ref": "person_1",
+      "name": "Rashid"
+     }
+    ]
+   },
+   "flags": [
+    {
+     "code": "needs_confirmation",
+     "message": "New person: Rashid."
+    }
+   ],
+   "stats": {
+    "prompt_tokens": 3558,
+    "output_tokens": 128,
+    "seconds": 26.608095595000123,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "s06",
+   "case_type": "mark_done",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "complete",
+      "source_span": "the winter menu is all done",
+      "target_id": "P2"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3584,
+    "output_tokens": 60,
+    "seconds": 16.372346150999874,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "s07",
+   "case_type": "hand_over",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "the dessert boxes order shyma will handle it",
+      "existing_id": "T17"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3651,
+    "output_tokens": 80,
+    "seconds": 21.04234034900037,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b01",
+   "case_type": "single_item_existing_project",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "in the kubernetes migration add a task to test the failover of the cluster",
+      "parent_id": "P10",
+      "title": "Test the failover of the cluster",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3557,
+    "output_tokens": 100,
+    "seconds": 22.2373585360001,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b02",
+   "case_type": "misheard_name",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "subtask",
+      "source_span": "cube migration also need to document the rollback steps",
+      "parent_id": "T63",
+      "title": "Document the rollback steps",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3527,
+    "output_tokens": 91,
+    "seconds": 19.96148635300051,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b03",
+   "case_type": "misheard_name",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "for hi Q website relaunch I have to get the domain pointing to the new host",
+      "parent_id": "P18",
+      "title": "Get the domain pointing to the new host",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3544,
+    "output_tokens": 102,
+    "seconds": 22.625214412000787,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b04",
+   "case_type": "single_item_existing_project",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "backup rollout we need to check the backup of the file server also",
+      "existing_id": "T60"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3578,
+    "output_tokens": 68,
+    "seconds": 17.94419755099989,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b05",
+   "case_type": "single_item_existing_project",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "update",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "add_note",
+      "source_span": "log shipping I need to add the firewall logs too",
+      "target_id": "P9",
+      "notes": "Add firewall logs to the log shipping process"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3560,
+    "output_tokens": 78,
+    "seconds": 18.786400094999408,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b06",
+   "case_type": "duplicate",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "I have to build the graphana dashboard for the servers",
+      "parent_id": "P8",
+      "title": "Build the Grafana dashboard",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3528,
+    "output_tokens": 93,
+    "seconds": 20.683911313000863,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b07",
+   "case_type": "duplicate",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "I need to renew the car insurance",
+      "existing_id": "T9"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3521,
+    "output_tokens": 62,
+    "seconds": 15.717494471000464,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b08",
+   "case_type": "mark_done",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "complete",
+      "source_span": "I booked the eye test",
+      "target_id": "T28"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3503,
+    "output_tokens": 59,
+    "seconds": 14.783839396000985,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b09",
+   "case_type": "mark_done",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "complete",
+      "source_span": "packers and movers are booked",
+      "target_id": "T19"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3515,
+    "output_tokens": 60,
+    "seconds": 15.235382369000945,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b10",
+   "case_type": "mark_done",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "complete",
+      "source_span": "took the iPhone screenshots for the store",
+      "target_id": "T91"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3496,
+    "output_tokens": 61,
+    "seconds": 15.284447449999789,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b11",
+   "case_type": "mark_done",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "update",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "complete",
+      "source_span": "the billing service is containerised now",
+      "target_id": "ST5"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3594,
+    "output_tokens": 61,
+    "seconds": 17.10968153899921,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b12",
+   "case_type": "reschedule",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "update",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "reschedule",
+      "source_span": "push the car insurance renewal to January 25",
+      "target_id": "T9",
+      "due": "2027-01-25"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3568,
+    "output_tokens": 71,
+    "seconds": 17.616929469999377,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b13",
+   "case_type": "reschedule",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": false,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "update",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "reschedule",
+      "source_span": "the firewall approval follow up move it to Wednesday",
+      "target_id": "T57",
+      "follow_up_at": "2026-12-16T09:00",
+      "defer_until": "2026-12-16"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3562,
+    "output_tokens": 83,
+    "seconds": 19.505419125000117,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b14",
+   "case_type": "hand_over",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "the printer in the pharmacy Faiz will handle it",
+      "existing_id": "T77"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3642,
+    "output_tokens": 65,
+    "seconds": 18.539595272000952,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b15",
+   "case_type": "hand_over",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "update",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "Fayas is taking over the VPN reset for radiology",
+      "existing_id": "T78"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3617,
+    "output_tokens": 66,
+    "seconds": 18.59113566399901,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b16",
+   "case_type": "partly_done",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "query",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "the L1 troubleshooting guide is about half done",
+      "parent_id": "P13",
+      "title": "Complete the L1 troubleshooting guide",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3525,
+    "output_tokens": 92,
+    "seconds": 20.46333267800037,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b17",
+   "case_type": "waiting_on_person",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "Shereef will send me the revised projections for the investor deck on Wednesday",
+      "existing_id": "T90"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3639,
+    "output_tokens": 70,
+    "seconds": 19.59872387699943,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b18",
+   "case_type": "waiting_on_person",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": false,
+    "dates": true,
+    "people": false,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "Imran from the kitchen studio will send the countertop samples",
+      "parent_id": "P20",
+      "title": "Get the countertop samples from Imran",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3481,
+    "output_tokens": 97,
+    "seconds": 21.184590918999675,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b19",
+   "case_type": "task_dependency",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "once the Umrah visas are done book the airport pickup in Jeddah",
+      "parent_id": "P4",
+      "title": "Book the airport pickup in Jeddah",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3547,
+    "output_tokens": 100,
+    "seconds": 23.090959285998906,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b20",
+   "case_type": "repeating_task",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "pay the internet bill on the 12th of every month",
+      "existing_id": "T1"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3605,
+    "output_tokens": 67,
+    "seconds": 18.95266106999952,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b21",
+   "case_type": "repeating_task",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "every Sunday water the balcony plants",
+      "parent_id": "S12",
+      "title": "Water the balcony plants",
+      "gtd_bucket": "next_action",
+      "is_suggested": false,
+      "due": "2026-12-13",
+      "repeat": "FREQ=WEEKLY;BYDAY=SU"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3567,
+    "output_tokens": 95,
+    "seconds": 21.88856224600022,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b22",
+   "case_type": "ongoing_task_no_project",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "I need to get the car's wheel alignment done",
+      "parent_id": "S3",
+      "title": "Get the car's wheel alignment done",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3521,
+    "output_tokens": 94,
+    "seconds": 21.32034575600119,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b23",
+   "case_type": "new_project_existing_domain",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "project",
+      "source_span": "start a project to set up proper wifi in every room of the house",
+      "parent_id": "D5",
+      "title": "Set up proper wifi in every room of the house",
+      "outcome": "The house has proper wifi in every room.",
+      "gtd_bucket": "project",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3549,
+    "output_tokens": 113,
+    "seconds": 25.984793220000938,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b24",
+   "case_type": "new_project_existing_domain",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": false,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "for hike we need to plan the launch event in Kochi first thing is to book a venue",
+      "parent_id": "S16",
+      "title": "Book a venue for the hike launch event",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3612,
+    "output_tokens": 104,
+    "seconds": 25.26161470399893,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b25",
+   "case_type": "subtask_under_existing_task",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "for the admission form also get Hiba's Aadhaar copy",
+      "existing_id": "T37"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3548,
+    "output_tokens": 67,
+    "seconds": 16.97464347800087,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b26",
+   "case_type": "subtask_under_existing_task",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": false,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "subtask",
+      "source_span": "under moving billing to kubernetes add a step to update the DNS records",
+      "parent_id": "T63",
+      "title": "Update the DNS records",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3580,
+    "output_tokens": 89,
+    "seconds": 21.382539483000073,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b27",
+   "case_type": "list_of_unrelated_items",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": false,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "buy a gift for Ayesha's birthday",
+      "existing_id": "D1"
+     },
+     {
+      "ref": "new_2",
+      "action": "duplicate_of",
+      "source_span": "pay the alumni fee",
+      "existing_id": "T118"
+     },
+     {
+      "ref": "new_3",
+      "action": "create",
+      "type": "task",
+      "source_span": "ask Fortinet for a demo of the firewall",
+      "parent_id": "P6",
+      "title": "Ask Fortinet for a demo of the firewall",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     },
+     {
+      "ref": "new_4",
+      "action": "duplicate_of",
+      "source_span": "add Ayesha to the family health policy",
+      "existing_id": "T12",
+      "is_suggested": true
+     },
+     {
+      "ref": "new_5",
+      "action": "duplicate_of",
+      "source_span": "pay electricity bill",
+      "existing_id": "T1",
+      "is_suggested": true
+     }
+    ]
+   },
+   "flags": [
+    {
+     "code": "marked_suggested",
+     "message": "Its words are not in the input.",
+     "ref": "new_4"
+    },
+    {
+     "code": "marked_suggested",
+     "message": "Its words are not in the input.",
+     "ref": "new_5"
+    }
+   ],
+   "stats": {
+    "prompt_tokens": 3643,
+    "output_tokens": 233,
+    "seconds": 45.284095936000085,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b28",
+   "case_type": "brain_dump_one_project",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": false,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "okay so for the laptop refresh there's a lot basically we have to back up the data from the old laptops first then wipe them properly and the finance team also needs the new laptops with the accounting software installed and someone has to do the asset tags",
+      "parent_id": "IN",
+      "title": "okay so for the laptop refresh there's a lot basically we have \u2026",
+      "notes": "okay so for the laptop refresh there's a lot basically we have to back up the data from the old laptops first then wipe them properly and the finance team also needs the new laptops with the accounting software installed and someone has to do the asset tags",
+      "gtd_bucket": "inbox",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [
+    {
+     "code": "sent_to_inbox",
+     "message": "The proposal did not match the output format. The text was put in the Inbox."
+    }
+   ],
+   "stats": {
+    "prompt_tokens": 3550,
+    "output_tokens": 358,
+    "seconds": 63.100894479999624,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b29",
+   "case_type": "list_of_unrelated_items",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": false,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "project",
+      "source_span": "Umrah trip for parents",
+      "parent_id": "D2",
+      "title": "Umrah trip for parents",
+      "outcome": "Umma and Uppa complete Umrah in March",
+      "gtd_bucket": "project",
+      "is_suggested": true
+     },
+     {
+      "ref": "new_2",
+      "action": "duplicate_of",
+      "source_span": "buy travel insurance for umma and uppa",
+      "existing_id": "P5"
+     },
+     {
+      "ref": "new_3",
+      "action": "create",
+      "type": "task",
+      "source_span": "buy diapers and wet wipes in bulk",
+      "parent_ref": "new_1",
+      "title": "Buy diapers and wet wipes in bulk",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     },
+     {
+      "ref": "new_4",
+      "action": "create",
+      "type": "task",
+      "source_span": "update the backup policy document",
+      "parent_ref": "new_1",
+      "title": "Update the backup policy document",
+      "gtd_bucket": "next_action",
+      "is_suggested": true
+     },
+     {
+      "ref": "new_5",
+      "action": "create",
+      "type": "task",
+      "source_span": "add Ayesha to the family health policy",
+      "parent_id": "S2",
+      "title": "Add Ayesha to the family health policy",
+      "gtd_bucket": "next_action",
+      "is_suggested": true
+     }
+    ]
+   },
+   "flags": [
+    {
+     "code": "marked_suggested",
+     "message": "Its words are not in the input.",
+     "ref": "new_1"
+    },
+    {
+     "code": "marked_suggested",
+     "message": "Its words are not in the input.",
+     "ref": "new_4"
+    },
+    {
+     "code": "marked_suggested",
+     "message": "Its words are not in the input.",
+     "ref": "new_5"
+    }
+   ],
+   "stats": {
+    "prompt_tokens": 3551,
+    "output_tokens": 336,
+    "seconds": 61.06677446800131,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b30",
+   "case_type": "too_vague",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": false
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "update",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "add_note",
+      "source_span": "sort out the thing with the bank",
+      "target_id": "T1",
+      "notes": "Close the old Canara Bank savings account"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3525,
+    "output_tokens": 75,
+    "seconds": 18.125248266998824,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b32",
+   "case_type": "reminder",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "remind me on Monday at 10 to send the payslips to the bank for the car loan",
+      "parent_id": "S1",
+      "title": "Remind me to send the payslips to the bank for the car loan",
+      "gtd_bucket": "calendar",
+      "is_suggested": false,
+      "remind_at": "2026-12-14T10:00"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3489,
+    "output_tokens": 124,
+    "seconds": 25.801330005000636,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b33",
+   "case_type": "deadline",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "update",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "complete",
+      "source_span": "the asset register has to be updated by Wednesday",
+      "target_id": "T70"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3599,
+    "output_tokens": 63,
+    "seconds": 17.42574926299858,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b34",
+   "case_type": "deadline",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": false,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "I need to submit the AWS exam voucher form before the end of the month",
+      "parent_id": "P22",
+      "title": "Submit the AWS exam voucher form",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3563,
+    "output_tokens": 98,
+    "seconds": 22.191401455998857,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b35",
+   "case_type": "appointment",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "Monday at 11 there is a meeting with the firewall vendors at the office",
+      "parent_id": "P11",
+      "title": "Meeting with firewall vendors at the office",
+      "notes": "at the office",
+      "gtd_bucket": "calendar",
+      "is_suggested": false,
+      "starts_at": "2026-12-14T11:00",
+      "follow_up_at": "2026-12-14T11:00",
+      "waiting_on_ref": "person_1"
+     }
+    ],
+    "new_people": [
+     {
+      "ref": "person_1",
+      "name": "firewall vendors"
+     }
+    ]
+   },
+   "flags": [
+    {
+     "code": "needs_confirmation",
+     "message": "New person: firewall vendors."
+    }
+   ],
+   "stats": {
+    "prompt_tokens": 3642,
+    "output_tokens": 148,
+    "seconds": 32.29804579899974,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b36",
+   "case_type": "waiting_on_person",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "Menon sir will approve the training budget I'll check with him on Thursday",
+      "existing_id": "T76"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3635,
+    "output_tokens": 70,
+    "seconds": 19.516435604000435,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b37",
+   "case_type": "hand_over",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "the store screenshots Nisha will do them now",
+      "existing_id": "T91"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3528,
+    "output_tokens": 64,
+    "seconds": 16.56377000700013,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b40",
+   "case_type": "mixed_add_and_edit",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": false,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "the alert rules are written and add a task to test the alerts with a fake outage",
+      "parent_id": "P7",
+      "title": "Test the alerts with a fake outage",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3522,
+    "output_tokens": 101,
+    "seconds": 22.64307942599953,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b41",
+   "case_type": "mark_done",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "update",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "complete",
+      "source_span": "property tax for the Kozhikode flat is paid",
+      "target_id": "T128"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3544,
+    "output_tokens": 66,
+    "seconds": 17.18883912399906,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b42",
+   "case_type": "misheard_name",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "complete",
+      "source_span": "the Kreta test drive is done",
+      "target_id": "T15"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3515,
+    "output_tokens": 61,
+    "seconds": 15.508402036000916,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b43",
+   "case_type": "misheard_name",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "for the masjid fundraiser make a WhatsApp group for the volunteers",
+      "parent_id": "P21",
+      "title": "Create a WhatsApp group for the masjid fundraiser volunteers",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3498,
+    "output_tokens": 99,
+    "seconds": 22.004531145999863,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b44",
+   "case_type": "misheard_name",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "update",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "complete",
+      "source_span": "attend the interview on Thursday",
+      "target_id": "P4"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3596,
+    "output_tokens": 59,
+    "seconds": 16.754746376000185,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b45",
+   "case_type": "project_or_stream",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "Hiba's tuition is going to be an ongoing thing so keep track of it separately",
+      "parent_id": "IN",
+      "title": "Track Hiba's tuition separately",
+      "gtd_bucket": "inbox",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3568,
+    "output_tokens": 99,
+    "seconds": 22.96402744199986,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b47",
+   "case_type": "dates_and_contexts",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "call the travel agent on Monday at 12 about the Jeddah flights",
+      "parent_id": "P5",
+      "title": "Call the travel agent about the Jeddah flights",
+      "gtd_bucket": "calendar",
+      "context": "calls",
+      "is_suggested": false,
+      "starts_at": "2026-12-14T12:00"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3602,
+    "output_tokens": 116,
+    "seconds": 26.17764784099927,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b48",
+   "case_type": "self_correction",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "update",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "under log shipping no actually under the backup rollout add test the restore of the mail server",
+      "existing_id": "T59"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3558,
+    "output_tokens": 72,
+    "seconds": 18.56968041500113,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b49",
+   "case_type": "clarification_round",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": false,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": false
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "unclear",
+    "items": [],
+    "clarifications": [
+     {
+      "question": "Who is \"Call Umma\" handed over to?"
+     }
+    ]
+   },
+   "flags": [
+    {
+     "code": "link_not_applied",
+     "message": "The person it waits on is not known.",
+     "ref": "new_1"
+    }
+   ],
+   "stats": {
+    "prompt_tokens": 3731,
+    "output_tokens": 71,
+    "seconds": 20.879849388000366,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b53",
+   "case_type": "single_item_existing_project",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "for the AWS thing I need to watch the networking videos",
+      "parent_id": "P22",
+      "title": "Watch the networking videos",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3554,
+    "output_tokens": 92,
+    "seconds": 21.772353426000336,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b54",
+   "case_type": "ongoing_task_no_project",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "radiology team also complaining about the shared drive being slow",
+      "existing_id": "T79"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3589,
+    "output_tokens": 66,
+    "seconds": 17.967672651000612,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b55",
+   "case_type": "ongoing_task_no_project",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "the tenant says the bathroom door lock is broken",
+      "parent_id": "S12",
+      "title": "Fix the tenant's bathroom door lock",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3508,
+    "output_tokens": 93,
+    "seconds": 20.779871222999645,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b56",
+   "case_type": "subtask_under_existing_task",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "uppa's cardiology review needs the old ECG reports so collect them",
+      "existing_id": "T42"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3580,
+    "output_tokens": 70,
+    "seconds": 18.375403388999985,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b57",
+   "case_type": "mark_done",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "complete",
+      "source_span": "sent the job post for the flutter developer",
+      "target_id": "T102"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3482,
+    "output_tokens": 62,
+    "seconds": 15.217697531999875,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b58",
+   "case_type": "hand_over",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "Joseph will look after fixing the geyser at the flat",
+      "parent_id": "S16",
+      "title": "Fix the tenant's geyser",
+      "notes": "Tenant's geyser",
+      "gtd_bucket": "waiting_for",
+      "is_suggested": false,
+      "waiting_on": "PE8"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3523,
+    "output_tokens": 115,
+    "seconds": 24.65651219100073,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b59",
+   "case_type": "reschedule",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": false,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "update",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "reschedule",
+      "source_span": "move the one-to-one with Faiz to 4 pm",
+      "target_id": "T74",
+      "starts_at": "2026-12-11T16:00",
+      "follow_up_at": "2026-12-11T16:00",
+      "defer_until": "2026-12-11T16:00"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3593,
+    "output_tokens": 93,
+    "seconds": 21.475203796000642,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b60",
+   "case_type": "duplicate",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "subtask",
+      "source_span": "need to buy a mattress for the crib",
+      "parent_id": "T34",
+      "title": "Buy the crib mattress",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3504,
+    "output_tokens": 90,
+    "seconds": 19.812921503000325,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b61",
+   "case_type": "mark_done",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "update",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "complete",
+      "source_span": "paid the current bill",
+      "target_id": "T2"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3537,
+    "output_tokens": 58,
+    "seconds": 14.976731789000041,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b62",
+   "case_type": "duplicate",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "need to get the kids doctor sorted before the delivery",
+      "parent_id": "P3",
+      "title": "Get the kids doctor sorted",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3445,
+    "output_tokens": 92,
+    "seconds": 18.67696356899978,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b63",
+   "case_type": "single_item_existing_project",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "for the pilgrimage we need to get the passports renewed for umma and uppa",
+      "existing_id": "T26"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3618,
+    "output_tokens": 71,
+    "seconds": 19.405630957999165,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b64",
+   "case_type": "mark_done",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": false,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "update",
+    "items": []
+   },
+   "flags": [
+    {
+     "code": "link_not_applied",
+     "message": "\"Claim the hospital bill from insurance\" cannot move there.",
+     "ref": "new_1"
+    }
+   ],
+   "stats": {
+    "prompt_tokens": 3449,
+    "output_tokens": 77,
+    "seconds": 16.960350998999274,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b65",
+   "case_type": "ongoing_task_no_project",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "the cooling in our bedroom is not working properly",
+      "parent_id": "P3",
+      "title": "Fix the cooling in the bedroom",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3554,
+    "output_tokens": 92,
+    "seconds": 21.056949981999423,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b66",
+   "case_type": "duplicate",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "I have to book tickets to Saudi for umma and uppa",
+      "parent_id": "P5",
+      "title": "Book tickets to Saudi for Umra and Uppa",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3514,
+    "output_tokens": 101,
+    "seconds": 22.02871100899938,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b67",
+   "case_type": "hand_over",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "Faiz is ordering the extra disks for the backups",
+      "existing_id": "T60"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3582,
+    "output_tokens": 65,
+    "seconds": 16.896455091000462,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b68",
+   "case_type": "mark_done",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "finished teaching the helpdesk guys how to use the cluster commands",
+      "parent_id": "S9",
+      "title": "Train the helpdesk team on cluster commands",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3569,
+    "output_tokens": 97,
+    "seconds": 22.185847708000438,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b69",
+   "case_type": "single_item_existing_project",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "before we shift houses get the gas connection transferred",
+      "parent_id": "P2",
+      "title": "Transfer the gas connection",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3502,
+    "output_tokens": 90,
+    "seconds": 20.198806038999464,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b70",
+   "case_type": "single_item_existing_project",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "for the fundraising pitch add a slide about competitors",
+      "parent_id": "P21",
+      "title": "Add a slide about competitors to the fundraising pitch",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3563,
+    "output_tokens": 95,
+    "seconds": 21.837433230000897,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b71",
+   "case_type": "single_item_existing_project",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": false,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "query",
+    "items": []
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3532,
+    "output_tokens": 27,
+    "seconds": 10.16491913900063,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b72",
+   "case_type": "subtask_under_existing_task",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "for the cot setup also buy the mosquito net",
+      "existing_id": "T117"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3606,
+    "output_tokens": 64,
+    "seconds": 17.93637948400101,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b73",
+   "case_type": "duplicate",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "I should pick up the old laptops from accounts",
+      "parent_id": "P14",
+      "title": "Pick up the old laptops from accounts",
+      "gtd_bucket": "next_action",
+      "context": "errands",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3519,
+    "output_tokens": 101,
+    "seconds": 21.638686114998563,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b74",
+   "case_type": "single_item_existing_project",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "something for the school thing my daughter needs a medical fitness certificate",
+      "parent_id": "P4",
+      "title": "Get the medical fitness certificate for Hiba's school admission",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3533,
+    "output_tokens": 100,
+    "seconds": 22.229398651999873,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b75",
+   "case_type": "mark_done",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "update",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "complete",
+      "source_span": "renewed the smoke test certificate for the car",
+      "target_id": "T26"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3492,
+    "output_tokens": 64,
+    "seconds": 16.11006823400021,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b76",
+   "case_type": "duplicate",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "I have to do the yearly tax filing",
+      "parent_id": "IN",
+      "title": "File the yearly tax filing",
+      "gtd_bucket": "inbox",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3568,
+    "output_tokens": 89,
+    "seconds": 20.907813375999467,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b77",
+   "case_type": "ongoing_task_no_project",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "the pharmacy billing PCs are very slow",
+      "parent_id": "S9",
+      "title": "Fix the printer in the pharmacy",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3524,
+    "output_tokens": 90,
+    "seconds": 20.749127574999875,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b78",
+   "case_type": "reschedule",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "the vehicle insurance renewal push it to the end of January",
+      "existing_id": "T9"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3567,
+    "output_tokens": 66,
+    "seconds": 17.50153831100033,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b79",
+   "case_type": "mark_done",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "spoke to the heart specialist and fixed the appointment for my father",
+      "parent_id": "P3",
+      "title": "Book the heart specialist appointment for my father",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3472,
+    "output_tokens": 98,
+    "seconds": 20.802922095999747,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b80",
+   "case_type": "ongoing_task_no_project",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "add to the learning stuff I want to finish the Atomic Habits book",
+      "existing_id": "T122"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3530,
+    "output_tokens": 69,
+    "seconds": 17.092471463000038,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b81",
+   "case_type": "single_item_existing_project",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "get the blinds for the new place before we move in",
+      "parent_id": "P2",
+      "title": "Get the blinds for the new place",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3508,
+    "output_tokens": 95,
+    "seconds": 20.805140370999652,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b82",
+   "case_type": "duplicate",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "remember to pay the building maintenance charges",
+      "existing_id": "T109"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3597,
+    "output_tokens": 62,
+    "seconds": 16.817107961998772,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b83",
+   "case_type": "single_item_existing_project",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "for the release on play store we need a feature graphic",
+      "parent_id": "P17",
+      "title": "Prepare the feature graphic",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3625,
+    "output_tokens": 92,
+    "seconds": 22.66210639900055,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b84",
+   "case_type": "mark_done",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "the fire wall bids from the three companies have come",
+      "existing_id": "T67"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3618,
+    "output_tokens": 65,
+    "seconds": 18.187579862000348,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b85",
+   "case_type": "misheard_name",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "for the cuber net is move write the health checks for each service",
+      "parent_id": "P10",
+      "title": "Write the health checks for each service",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3589,
+    "output_tokens": 98,
+    "seconds": 22.836539373998676,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b86",
+   "case_type": "mark_done",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "unclear",
+    "items": [],
+    "clarifications": [
+     {
+      "question": "\"Money admin\" is ongoing and cannot be marked done. Did you finish a task in it, or do you want to close the whole area?"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3492,
+    "output_tokens": 59,
+    "seconds": 14.895754000001034,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b87",
+   "case_type": "ongoing_task_no_project",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "maybe one day I'll read the whole Quran tafsir",
+      "parent_id": "P23",
+      "title": "Read the whole Quran tafsir",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3476,
+    "output_tokens": 96,
+    "seconds": 20.205843617999562,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "b88",
+   "case_type": "ongoing_task_no_project",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "link_existing",
+      "source_span": "for reference the society office number is 0484 2345678",
+      "parent_id": "S12",
+      "existing_id": "T109",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3515,
+    "output_tokens": 81,
+    "seconds": 18.68640461599898,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c01",
+   "case_type": "single_item_existing_project",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "buy a crib for the baby",
+      "parent_id": "S1",
+      "title": "Buy a crib for the baby",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3464,
+    "output_tokens": 89,
+    "seconds": 18.847992385999532,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c02",
+   "case_type": "ongoing_task_no_project",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "I need to pay the water bill",
+      "parent_id": "S1",
+      "title": "Pay the water bill",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3465,
+    "output_tokens": 88,
+    "seconds": 18.801189132000218,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c03",
+   "case_type": "repeating_task",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "pay the credit card bill every month on the 5th",
+      "existing_id": "T12"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3500,
+    "output_tokens": 67,
+    "seconds": 16.28875944599895,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c04",
+   "case_type": "project_or_stream",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "stream",
+      "source_span": "keep track of the car servicing and all that it keeps coming up",
+      "parent_id": "D1",
+      "title": "Car servicing",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3474,
+    "output_tokens": 93,
+    "seconds": 19.633447693999187,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c05",
+   "case_type": "list_of_unrelated_items",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": false
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "project",
+      "source_span": "open a new bank account",
+      "parent_id": "D4",
+      "title": "Open a new bank account",
+      "outcome": "The new bank account is opened.",
+      "gtd_bucket": "project",
+      "is_suggested": false
+     },
+     {
+      "ref": "new_2",
+      "action": "duplicate_of",
+      "source_span": "today I have work on pregnancy of my wife and at the same time I have work on my work I have work on my business",
+      "existing_id": "D3"
+     },
+     {
+      "ref": "new_3",
+      "action": "duplicate_of",
+      "source_span": "I need to sort out the thing",
+      "existing_id": "S2",
+      "is_suggested": true
+     },
+     {
+      "ref": "new_4",
+      "action": "duplicate_of",
+      "source_span": "I have work on pregnancy of my wife",
+      "existing_id": "D1"
+     }
+    ]
+   },
+   "flags": [
+    {
+     "code": "marked_suggested",
+     "message": "Its words are not in the input.",
+     "ref": "new_3"
+    }
+   ],
+   "stats": {
+    "prompt_tokens": 3509,
+    "output_tokens": 223,
+    "seconds": 41.74528106700018,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c06",
+   "case_type": "brain_dump_one_project",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": false,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "project",
+      "source_span": "list out all the benefits of each card",
+      "parent_id": "D1",
+      "title": "List benefits of each card",
+      "outcome": "All benefits of each card are listed.",
+      "gtd_bucket": "project",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3592,
+    "output_tokens": 101,
+    "seconds": 23.187404747000983,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c07",
+   "case_type": "subtask_under_existing_task",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "add_note",
+      "source_span": "for the hospital checkup also carry the old reports",
+      "target_id": "T40",
+      "notes": "Carry the old reports to the hospital checkup"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3468,
+    "output_tokens": 80,
+    "seconds": 17.60481028200047,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c08",
+   "case_type": "new_project_existing_domain",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "project",
+      "source_span": "start planning the hike launch event",
+      "parent_id": "D3",
+      "title": "Plan the hike launch event",
+      "outcome": "The hike launch event is planned.",
+      "gtd_bucket": "project",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3503,
+    "output_tokens": 98,
+    "seconds": 21.004825404999792,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c09",
+   "case_type": "duplicate",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "I need to test the login flow for hike",
+      "parent_id": "P3",
+      "title": "Test the login flow for hike",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3477,
+    "output_tokens": 92,
+    "seconds": 19.465303125998616,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c10",
+   "case_type": "too_vague",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": false
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "duplicate_of",
+      "source_span": "work on my work",
+      "existing_id": "D3"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3462,
+    "output_tokens": 59,
+    "seconds": 14.145307087001129,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c11",
+   "case_type": "self_correction",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "remind me to call the bank on Monday no wait Tuesday at 11",
+      "parent_id": "IN",
+      "title": "Remind me to call the bank",
+      "notes": "no wait Tuesday at 11",
+      "gtd_bucket": "next_action",
+      "is_suggested": false,
+      "remind_at": "2026-12-14T09:00"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3521,
+    "output_tokens": 122,
+    "seconds": 25.871030647000225,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c12",
+   "case_type": "talk_about_the_app",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "add a task to download the bank statement",
+      "parent_id": "IN",
+      "title": "Download the bank statement",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3475,
+    "output_tokens": 89,
+    "seconds": 18.883690714001204,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c13",
+   "case_type": "reminder",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "remind me at 5 pm to send the invoice to the client",
+      "parent_id": "S1",
+      "title": "Remind me to send the invoice to the client",
+      "gtd_bucket": "next_action",
+      "is_suggested": false,
+      "remind_at": "2026-12-11T17:00"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3496,
+    "output_tokens": 111,
+    "seconds": 23.184933758000625,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c14",
+   "case_type": "deadline",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": false,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "write the monitoring handover note before Wednesday",
+      "parent_id": "P2",
+      "title": "Write the monitoring handover note",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3483,
+    "output_tokens": 91,
+    "seconds": 19.603752406999774,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c15",
+   "case_type": "waiting_on_person",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": false,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "query",
+    "items": []
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3509,
+    "output_tokens": 27,
+    "seconds": 9.971788457000002,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c16",
+   "case_type": "task_dependency",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": false,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "after the new bank account is open apply for the fuel card",
+      "parent_id": "S1",
+      "title": "Apply for the fuel card",
+      "gtd_bucket": "next_action",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3470,
+    "output_tokens": 94,
+    "seconds": 19.78660137099905,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c17",
+   "case_type": "unclear_reference",
+   "checks": {
+    "valid": true,
+    "intent": false,
+    "split": false,
+    "placement": false,
+    "fields": false,
+    "dates": false,
+    "people": false,
+    "suggested": false,
+    "questions": false
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "query",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "this should be done before Friday",
+      "parent_id": "IN",
+      "title": "This should be done before Friday",
+      "gtd_bucket": "inbox",
+      "is_suggested": false
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3481,
+    "output_tokens": 88,
+    "seconds": 19.098757452000427,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c18",
+   "case_type": "question_not_a_capture",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "query",
+    "items": []
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3482,
+    "output_tokens": 27,
+    "seconds": 9.150634663999881,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c19",
+   "case_type": "mark_done",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": true,
+    "dates": true,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": true,
+   "proposal": {
+    "intent": "update",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "complete",
+      "source_span": "mark the login flow test as done",
+      "target_id": "T60"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3465,
+    "output_tokens": 61,
+    "seconds": 14.070988404000673,
+    "attempts": 1,
+    "fell_back": false
+   }
+  },
+  {
+   "id": "c20",
+   "case_type": "misheard_name",
+   "checks": {
+    "valid": true,
+    "intent": true,
+    "split": true,
+    "placement": true,
+    "fields": false,
+    "dates": false,
+    "people": true,
+    "suggested": true,
+    "questions": true
+   },
+   "passed": false,
+   "proposal": {
+    "intent": "capture",
+    "items": [
+     {
+      "ref": "new_1",
+      "action": "create",
+      "type": "task",
+      "source_span": "add a task under hike to test the payment page before Wednesday",
+      "parent_id": "P3",
+      "title": "Test the payment page",
+      "gtd_bucket": "calendar",
+      "is_suggested": false,
+      "starts_at": "2026-12-16"
+     }
+    ]
+   },
+   "flags": [],
+   "stats": {
+    "prompt_tokens": 3497,
+    "output_tokens": 101,
+    "seconds": 21.41082260499934,
+    "attempts": 1,
+    "fell_back": false
+   }
+  }
+ ]
+}
