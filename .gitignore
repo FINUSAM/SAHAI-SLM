@@ -10,3 +10,6 @@ __pycache__/
 *.db-shm
 .pytest_cache/
 .ruff_cache/
+
+# progress output of make eval-model; the .json beside it is the result
+results/**/*.log
