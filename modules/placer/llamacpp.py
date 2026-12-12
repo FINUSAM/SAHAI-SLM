@@ -16,11 +16,19 @@ from pathlib import Path
 
 from core.fallback import inbox_fallback
 from core.types import Candidates, CaptureRecord, Hints, Proposal
+from modules.placer import compact
 from modules.placer.codec import DecodeError, decode, encode
 from modules.placer.grammar import SPLIT_GRAMMAR, build_grammar
 from modules.placer.known_models import KNOWN_LLMS, MODELS_DIR
 from modules.placer.labels import make_labels
-from modules.placer.prompt import EXAMPLES, INSTRUCTIONS, SPLIT_INSTRUCTIONS, request_text
+from modules.placer.prompt import (
+    FORMATS,
+    SPLIT_INSTRUCTIONS,
+    answer_text,
+    examples,
+    instructions,
+    request_text,
+)
 
 
 class ModelFileMissing(FileNotFoundError):
@@ -47,6 +55,7 @@ class LlamaCppPlacer:
         max_tokens: int = 700,  # the longest expected answer is about 400 tokens
         retry_temperature: float = 0.4,
         models_dir: str = MODELS_DIR,
+        format: str = "json",  # "compact": one short line per item (modules/placer/compact.py)
     ):
         from llama_cpp import Llama  # imported here so tests without the library still run
 
@@ -57,13 +66,16 @@ class LlamaCppPlacer:
         self.version = card.version
         self.max_tokens = max_tokens
         self.retry_temperature = retry_temperature
+        if format not in FORMATS:
+            raise ValueError(f"unknown answer format {format!r}; known: {', '.join(FORMATS)}")
+        self.format = format
         self.llm = Llama(model_path=str(path), n_ctx=n_ctx, n_threads=threads, seed=0,
                          verbose=False)  # fmt: skip
         self.template = _chat_template(self.llm)
         self.stats = CallStats()
         self._split_stats: CallStats | None = None
-        self._prefix = [{"role": "system", "content": INSTRUCTIONS}]
-        for request, answer in EXAMPLES:
+        self._prefix = [{"role": "system", "content": instructions(format)}]
+        for request, answer in examples(format):
             self._prefix += [{"role": "user", "content": request},
                              {"role": "assistant", "content": answer}]  # fmt: skip
 
@@ -81,13 +93,11 @@ class LlamaCppPlacer:
         from llama_cpp import LlamaGrammar
 
         labels = make_labels(candidates, hints, seed=text)
-        grammar = LlamaGrammar.from_string(
-            build_grammar(labels, [c.context for c in hints.contexts]), verbose=False
-        )
-        request = request_text(
-            text, labels, hints, now, tz,
-            encode(previous, labels) if previous else None, answers,
-        )  # fmt: skip
+        contexts = [c.context for c in hints.contexts]
+        build = compact.build_grammar if self.format == "compact" else build_grammar
+        grammar = LlamaGrammar.from_string(build(labels, contexts), verbose=False)
+        before = answer_text(encode(previous, labels), self.format) if previous else None
+        request = request_text(text, labels, hints, now, tz, before, answers)
         messages = [*self._prefix, {"role": "user", "content": request}]
         # After `split`, its call is counted with this one: together they are one capture.
         self.stats = self._split_stats or CallStats()
@@ -95,11 +105,16 @@ class LlamaCppPlacer:
         for attempt in range(2):
             raw = self._complete(messages, grammar, 0.0 if attempt == 0 else self.retry_temperature)
             try:
-                return decode(json.loads(raw), labels)
-            except (json.JSONDecodeError, DecodeError, KeyError, TypeError):
+                return decode(self._read(raw), labels)
+            except (json.JSONDecodeError, compact.CompactError, DecodeError, KeyError,
+                    IndexError, TypeError):  # fmt: skip
                 continue
         self.stats.fell_back = True
         return inbox_fallback(text)
+
+    def _read(self, answer: str) -> dict:
+        """The model's answer in the raw form that codec.decode reads."""
+        return compact.parse(answer) if self.format == "compact" else json.loads(answer)
 
     def split(self, text: str) -> list[str]:
         """Pass one of two: the message cut into the parts that need their own item."""
@@ -147,7 +162,7 @@ def _chat_template(llm):
     return Jinja2ChatFormatter(llm.metadata["tokenizer.chat_template"], eos, bos)
 
 
-def fixed_prompt_tokens(model: str, models_dir: str = MODELS_DIR) -> int:
+def fixed_prompt_tokens(model: str, models_dir: str = MODELS_DIR, format: str = "json") -> int:
     """How many tokens the fixed part of the prompt takes in this model's own chat template.
 
     The fixed part is everything before the request: instructions and worked examples. Only
@@ -161,8 +176,8 @@ def fixed_prompt_tokens(model: str, models_dir: str = MODELS_DIR) -> int:
     template = llm.metadata["tokenizer.chat_template"]
     eos = llm.detokenize([llm.token_eos()]).decode(errors="ignore")
     bos = llm.detokenize([llm.token_bos()]).decode(errors="ignore")
-    messages = [{"role": "system", "content": INSTRUCTIONS}]
-    for request, answer in EXAMPLES:
+    messages = [{"role": "system", "content": instructions(format)}]
+    for request, answer in examples(format):
         messages += [{"role": "user", "content": request}, {"role": "assistant", "content": answer}]
     prompt = Jinja2ChatFormatter(template, eos, bos, add_generation_prompt=False)(
         messages=messages

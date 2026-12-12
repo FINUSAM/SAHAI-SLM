@@ -4,7 +4,8 @@
 
 For each model: the length of the fixed part (instructions and worked examples, in the model's
 own chat template), and the 95th-percentile request and answer lengths over the cases in that
-model's eval results. All in the model's own tokens.
+model's eval results. All in the model's own tokens. Give one result file per model: the one
+whose answer format will be measured.
 """
 
 import json
@@ -30,7 +31,7 @@ def main(paths: list[str]) -> None:
         if name in names:
             continue
         names.append(name)
-        prefix = language_model_prefix_tokens(name)
+        prefix = language_model_prefix_tokens(name, run.get("format") or "json")
         stats = [r["stats"] for r in run["rows"] if r.get("stats")]
         request = p95([s["prompt_tokens"] // s["attempts"] - prefix for s in stats])
         output = p95([s["output_tokens"] // s["attempts"] for s in stats])

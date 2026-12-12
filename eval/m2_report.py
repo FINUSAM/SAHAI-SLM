@@ -16,11 +16,12 @@ from eval.score import CHECKS
 
 def load(paths: list[str]) -> list[dict]:
     runs = [json.loads(Path(p).read_text()) for p in paths]
-    return sorted(runs, key=lambda r: (r["model"] or "", r["passes"]))
+    return sorted(runs, key=lambda r: (r["model"] or "", r.get("format") or "json", r["passes"]))
 
 
 def name(run: dict) -> str:
-    return f"{run['model']}, {run['passes']} pass{'es' if run['passes'] > 1 else ''}"
+    compact = ", compact" if run.get("format") == "compact" else ""
+    return f"{run['model']}, {run['passes']} pass{'es' if run['passes'] > 1 else ''}{compact}"
 
 
 def tables(runs: list[dict]) -> str:

@@ -224,8 +224,6 @@ def test_a_new_person_who_is_already_known_becomes_the_known_person():
     assert checked.proposal.new_people == [] and checked.flags == []
 
 
-
-
 def bucket_of(**fields) -> str | None:
     hints = Hints(dates=[DateHint("Monday at 11", "2026-12-14T11:00", True)], repeats=[],
                   names=[], contexts=[])  # fmt: skip

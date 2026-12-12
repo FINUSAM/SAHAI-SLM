@@ -43,10 +43,11 @@ eval:             ## run the dev cases through the pipeline and print scores by 
 eval-retrieval:   ## M1 check: is every ID each answer needs among the candidates? ARGS=--all-models
 	$(PY) -m eval.retrieval_eval data/dev --misses $(ARGS)
 
-eval-model:       ## M2: the dev cases with a real model; LLM=qwen3-1.7b PASSES=1 (30-90 min on 4 cores)
+eval-model:       ## M2: the dev cases with a real model; LLM=... PASSES=1 FORMAT=json|compact (30-90 min)
 	mkdir -p results/m2
-	$(PY) -m eval.run_eval data/dev --placer llamacpp --model $(LLM) --passes $(PASSES) \
-		--json results/m2/$(LLM)_$(PASSES)pass.json
+	$(PY) -m eval.run_eval data/dev --placer llamacpp --model $(LLM) --passes $(or $(PASSES),1) \
+		--format $(or $(FORMAT),json) \
+		--json results/m2/$(LLM)_$(or $(PASSES),1)pass$(if $(filter compact,$(FORMAT)),_compact).json
 
 bench-sizes:      ## M2: write bench/phone/sizes.env from the eval-model results
 	$(PY) -m eval.bench_sizes results/m2/*_1pass.json

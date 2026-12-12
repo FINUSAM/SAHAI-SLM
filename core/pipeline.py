@@ -182,9 +182,9 @@ def language_model_file(name: str) -> str:
     return KNOWN_LLMS[name].file
 
 
-def language_model_prefix_tokens(name: str) -> int:
+def language_model_prefix_tokens(name: str, answer_format: str = "json") -> int:
     """Tokens in the fixed part of the placer's prompt, for the phone benchmark."""
-    return fixed_prompt_tokens(name)
+    return fixed_prompt_tokens(name, format=answer_format)
 
 
 def _merge(found: list[Candidates]) -> Candidates:

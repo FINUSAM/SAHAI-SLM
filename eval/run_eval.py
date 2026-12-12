@@ -122,19 +122,22 @@ def main() -> None:
     parser.add_argument("--model", default=None, help="with --placer llamacpp")
     parser.add_argument("--passes", type=int, default=None, help="1 or 2")
     parser.add_argument("--only", default=None, help="comma-separated case IDs")
+    parser.add_argument("--format", default=None, help="json or compact: how the model answers")
     args = parser.parse_args()
     cases = load_cases(args.folder)
     if args.only:
         wanted = set(args.only.split(","))
         cases = [c for c in cases if c["id"] in wanted]
     placer = None
-    if args.placer or args.model or args.passes:
+    if args.placer or args.model or args.passes or args.format:
         placer = load_config(args.config).modules["placer"]
         placer = ModuleChoice(use=args.placer or placer.use, options=dict(placer.options))
         if args.model:
             placer.options["model"] = args.model
         if args.passes:
             placer.options["passes"] = args.passes
+        if args.format:
+            placer.options["format"] = args.format
     partial = args.json + ".partial" if args.json else None
     rows = run_all(cases, args.config, placer, partial)
     name = placer.use if placer else load_config(args.config).modules["placer"].use
@@ -142,7 +145,9 @@ def main() -> None:
     if args.json:
         options = placer.options if placer else load_config(args.config).modules["placer"].options
         run = {"placer": name, "model": options.get("model") if name == "llamacpp" else None,
-               "passes": int(options.get("passes", 1)), "rows": rows}  # fmt: skip
+               "passes": int(options.get("passes", 1)),
+               "format": options.get("format", "json") if name == "llamacpp" else None,
+               "rows": rows}  # fmt: skip
         with open(args.json, "w") as f:
             json.dump(run, f, indent=1)
         Path(partial).unlink(missing_ok=True)

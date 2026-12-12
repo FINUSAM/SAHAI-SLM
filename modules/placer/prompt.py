@@ -13,24 +13,38 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from core.types import Hints, Node
+from modules.placer.compact import render
 from modules.placer.labels import INBOX_LABEL, Labels
 
 PROMPT_DIR = Path(__file__).parent / "prompt_files"
-INSTRUCTIONS = (PROMPT_DIR / "instructions.txt").read_text().strip()
 SPLIT_INSTRUCTIONS = (PROMPT_DIR / "split_instructions.txt").read_text().strip()
+FORMATS = ("json", "compact")  # how the model writes its answer: JSON, or compact.py's lines
 
 
-def _examples() -> list[tuple[str, str]]:
-    """(request, answer) pairs. The answer is written the way the grammar writes it."""
+def instructions(answer_format: str = "json") -> str:
+    name = "instructions.txt" if answer_format == "json" else "instructions_compact.txt"
+    return (PROMPT_DIR / name).read_text().strip()
+
+
+def answer_text(raw: dict, answer_format: str = "json") -> str:
+    """An answer in the raw form, written the way the grammar of that format writes it."""
+    if answer_format == "compact":
+        return render(raw)
+    return json.dumps(raw, ensure_ascii=False)
+
+
+def examples(answer_format: str = "json") -> list[tuple[str, str]]:
+    """(request, answer) pairs. examples.jsonl holds the answers in the raw form."""
     pairs = []
     for line in (PROMPT_DIR / "examples.jsonl").read_text().splitlines():
         if line.strip():
             example = json.loads(line)
-            pairs.append((example["request"], json.dumps(example["answer"], ensure_ascii=False)))
+            pairs.append((example["request"], answer_text(example["answer"], answer_format)))
     return pairs
 
 
-EXAMPLES = _examples()
+INSTRUCTIONS = instructions("json")
+EXAMPLES = examples("json")
 
 
 # --- one request -------------------------------------------------------------------------------
@@ -42,7 +56,7 @@ def request_text(
     hints: Hints,
     now: datetime,
     tz: str,
-    previous: dict | None = None,
+    previous: str | None = None,  # the previous proposal, as answer_text writes it
     answers: dict[str, str] | None = None,
 ) -> str:
     local = now.astimezone(ZoneInfo(tz))
@@ -70,7 +84,7 @@ def request_text(
         lines.append("Names: " + "; ".join(f'"{t}" -> {lb}' for t, lb in names if lb))
     lines.append(f'Message: "{text}"')
     if previous is not None:
-        lines.append("Your previous proposal: " + json.dumps(previous, ensure_ascii=False))
+        lines.append("Your previous proposal:\n" + previous)
         lines.append("The user's answers: " + json.dumps(answers or {}, ensure_ascii=False))
     return "\n".join(lines)
 

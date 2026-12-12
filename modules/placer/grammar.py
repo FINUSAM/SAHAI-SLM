@@ -38,8 +38,10 @@ def build_grammar(labels: Labels, contexts: list[str]) -> str:
         # this, small models keep listing candidates as new items until the token limit.
         "counted": " | ".join(
             ['"0, \\"items\\": []"']
-            + [f'"{n}, \\"items\\": [" item' + ' ", " item' * (n - 1) + ' "]"'
-               for n in range(1, MAX_ITEMS + 1)]
+            + [
+                f'"{n}, \\"items\\": [" item' + ' ", " item' * (n - 1) + ' "]"'
+                for n in range(1, MAX_ITEMS + 1)
+            ]
         ),  # fmt: skip
         "item": " | ".join(
             ["create", "link", "duplicate", "complete", "reschedule", "handover", "addnote"]
