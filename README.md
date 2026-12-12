@@ -19,9 +19,10 @@ agent writes it, one milestone at a time.
 | `docs/SPEC.md` | The full design, exported from the living doc |
 | `docs/decision_rules.md` | What counts as a correct output (v0 draft, needs the owner's review) |
 | `docs/speech_style.md` | How the owner speaks and what the recognizer gets wrong |
+| `docs/CHANGES.md` | Edits made in this repo after the export, to carry back into the living doc |
 | `contracts/proposal.schema.json` | The model's output format as JSON Schema |
 | `data/seed_trees/demo_tree.json` | A sample GTD tree |
-| `data/dev/starter_cases.jsonl` | 20 worked examples, one per case type, against the sample tree |
+| `data/dev/starter_cases.jsonl` | 20 worked examples covering 20 of the 24 case types, against the sample tree |
 
 ## What the owner must supply later
 

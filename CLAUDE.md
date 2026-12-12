@@ -48,7 +48,8 @@ If two of these disagree, stop and ask the owner. Do not pick one silently.
   attaches them. The validator removes any date the rules module did not produce.
 - Nothing is saved without the user's approval. Suggested items start unticked.
 - A new domain or a new person always needs confirmation.
-- A stream has no due date and no outcome, and cannot be marked done. Only stream tasks repeat.
+- A stream has no due date and no outcome, and cannot be marked done. Only tasks and
+  subtasks inside a stream repeat.
 - Nothing is hard-deleted by the pipeline. "Drop" sets a status.
 - No real user text goes to any cloud service. Cloud LLM calls are for synthetic data only.
 - Golden cases never appear in training data, and the golden set is run only as a release gate.

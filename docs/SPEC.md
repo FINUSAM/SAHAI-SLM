@@ -2,6 +2,8 @@
 
 Exported 12 Dec 2026 from the living doc. If this file and the doc disagree, the doc wins.
 
+Edited in this repo on 12 Dec 2026 to fix contradictions and gaps. Every edit is listed in `docs/CHANGES.md`. Carry them back into the living doc, or the next export will bring the contradictions back.
+
 ## Overview
 
 This prototype proves that a fine-tuned small language model (SLM) plus RAG over the user's own GTD tree can turn spoken brain-dumps into correctly placed GTD items, with no user data ever sent to a cloud LLM.
@@ -69,7 +71,7 @@ The engine is split into small modules, each behind one interface, so any implem
 | Module | Takes → gives | Prototype implementation | Flutter implementation |
 | --- | --- | --- | --- |
 | `stt` | audio → text | Browser speech recognition in the test page; optional local Whisper for accent tests | Android built-in `SpeechRecognizer` via a Flutter plugin |
-| `rules` | text, known names, time zone → hints (resolved dates, repeat rules, contexts, name matches) | Python: dateparser + patterns | Dart port |
+| `rules` | text, known names (each with its ID and aliases), time zone → hints (resolved dates, repeat rules, contexts, name matches) | Python: dateparser + patterns | Dart port |
 | `embedder` | texts → vectors | Small multilingual embedding model | Same model via ONNX Runtime |
 | `store` | nodes, people, searches, capture logs | SQLite + sqlite-vec + FTS5 | Same schema in Flutter SQLite |
 | `retrieval` | text, hints → candidates (nodes and people) | Hybrid merge, active-only filter, top-k per level (uses `embedder` + `store`) | Dart port |
@@ -79,9 +81,11 @@ The engine is split into small modules, each behind one interface, so any implem
 | `pipeline` | text → proposal; final → saved IDs | Wires the modules together, nothing else | Dart port |
 | `api` + `web` | HTTP and the test page | FastAPI + one static page | Replaced by the Flutter app |
 
-**Model call.** The model gets one compact prompt: the rules pre-pass hints, the retrieved candidates (each with a short label and its full path, in shuffled order), up to three similar past corrections, and the user's text. The untuned baseline also gets the GTD rules in its prompt; the fine-tuned model has learned them and runs without. It returns the JSON defined in the output contract section. The grammar is built per request: it forces valid JSON, fixes the field order and allows only the labels of the retrieved candidates. The grammar makes the output well-formed, not correct. M2 compares one pass (split and place together) with two passes (extract items, retrieve per item, then place).
+**Model call.** The model gets one compact prompt: the rules pre-pass hints (each resolved date under a short label T1, T2, … and each repeat rule under R1, R2, …), the retrieved candidates (each with a short label and its full path, in shuffled order), up to three similar past corrections, and the user's text. The untuned baseline also gets the GTD rules in its prompt; the fine-tuned model has learned them and runs without. It returns the JSON defined in the output contract section. The grammar is built per request: it forces valid JSON, fixes the field order and allows only the labels of the retrieved candidates and of the resolved dates and repeat rules. The grammar makes the output well-formed, not correct. M2 compares one pass (split and place together) with two passes (extract items, retrieve per item, then place).
 
-**Retrieval.** Embed the whole input and overlapping windows of about 30 words, because speech transcripts often have no sentence breaks. Search vector and keyword indexes, merge the results, keep only open items plus recently completed ones, and return the top matches at each level: about 3 domains, 5 projects or streams and 8 tasks. Names the speech recognizer gets wrong are matched through aliases stored on nodes and people ("hike" finds HYQE).
+**Retrieval.** Embed the whole input and overlapping windows of about 30 words, because speech transcripts often have no sentence breaks. Search vector and keyword indexes, merge the results, keep only open items plus recently completed ones, and return the top matches at each level: about 3 domains, 5 projects or streams and 8 tasks. Names the speech recognizer gets wrong are matched through aliases stored on nodes and people ("hike" finds HYQE). The Inbox is always offered as a candidate parent.
+
+**Name matches in the rules pre-pass.** The rules module matches a whole title, a whole person name or a whole alias, ignoring case. It never matches part of a title: "new bank account" does not match the task "Open new bank account". Partial and fuzzy matches are the retrieval module's job.
 
 **Validation.** Plain code checks the model output before the user sees it. Rules are listed in the output contract section.
 
@@ -89,14 +93,15 @@ The engine is split into small modules, each behind one interface, so any implem
 
 ### Interfaces
 
-Shared types (`Node`, `Hints`, `Candidates`, `Proposal`, `Item`) are defined once as JSON Schema in `contracts/`. Python dataclasses and Dart classes are both checked against it, so the two sides can't drift.
+Shared types (`Node`, `Person`, `KnownName`, `Hints`, `Hit`, `Candidates`, `Item`, `Proposal`, `CheckedProposal`, `CaptureRecord`) are defined once as JSON Schema in `contracts/`. Python dataclasses and Dart classes are both checked against it, so the two sides can't drift. Only `proposal.schema.json` exists so far; the others are written in M0.
 
 ```python
 class SpeechToText(Protocol):     # modules/stt — outside the core
     def transcribe(self, audio: bytes, lang: str) -> str: ...
 
 class RulesEngine(Protocol):      # modules/rules
-    def hints(self, text: str, known_names: list[str], now: datetime, tz: str) -> Hints: ...
+    def hints(self, text: str, known_names: list[KnownName], now: datetime, tz: str) -> Hints: ...
+    # KnownName: id, kind (node | person), name, aliases. Name matches carry IDs, so plain strings are not enough.
 
 class Embedder(Protocol):         # modules/embedder
     def embed(self, texts: list[str]) -> list[list[float]]: ...
@@ -107,7 +112,7 @@ class Store(Protocol):            # modules/store
     def search_keyword(self, query: str, k: int, types: list[str]) -> list[Hit]: ...
     def find_people(self, name: str) -> list[Person]: ...
     def similar_captures(self, vec: list[float], k: int) -> list[CaptureRecord]: ...
-    def save(self, items: list[Item]) -> list[str]: ...
+    def save(self, items: list[Item], new_people: list[NewPerson] = ()) -> list[str]: ...
     def log_capture(self, record: CaptureRecord) -> None: ...
 
 class Retriever(Protocol):        # modules/retrieval
@@ -120,7 +125,9 @@ class Placer(Protocol):           # modules/placer
                 answers: dict[str, str] | None = None) -> Proposal: ...
 
 class Validator(Protocol):        # modules/validator
-    def check(self, proposal: Proposal, text: str) -> Proposal: ...
+    def check(self, proposal: Proposal, text: str, hints: Hints, candidates: Candidates,
+              now: datetime) -> CheckedProposal: ...         # the corrected proposal plus a list of flags
+    # hints, candidates and now are needed for the checks on dates, IDs and type rules.
 
 class Scheduler(Protocol):        # modules/scheduler — outside the core, like stt
     def schedule(self, node_id: str, at: datetime, kind: str) -> None: ...  # kind: remind | follow_up | due
@@ -156,15 +163,26 @@ A task that belongs to no project goes under the best-matching stream. Tasks ins
 
 | Table | Columns |
 | --- | --- |
-| `nodes` | id, type (domain / project / stream / task / subtask), parent\_id, title, aliases, outcome, notes, gtd\_bucket, context, status (open / done / dropped), path (denormalized "Domain > Project > Task"), created\_at, updated\_at, completed\_at |
+| `nodes` | id, type (domain / project / stream / task / subtask / inbox), parent\_id, title, aliases, outcome, notes, gtd\_bucket, context, status (open / done / dropped), path (denormalized "Domain > Project > Task"), created\_at, updated\_at, completed\_at |
 | `nodes` (time and dependency columns) | due, remind\_at, follow\_up\_at, defer\_until, waiting\_on (person id), blocked\_by (node id), repeat (recurrence rule in iCalendar RRULE form), repeat\_from (due date or completion date) |
 | `completions` | node\_id, completed\_at. One row each time a repeating task is done |
 | `people` | id, name, aliases, domain\_id |
 | `node_vec` | node\_id, embedding (sqlite-vec, 384 floats), embedding\_model\_version |
 | `node_fts` | FTS5 index over title, aliases, path, notes |
-| `capture_log` | id, raw\_text, rules\_hints, candidates, model\_output, final\_output, embedding, model\_version, created\_at |
+| `capture_log` | id, raw\_text, now, tz, rules\_hints, candidates, examples\_used, model\_output, answers, final\_output, embedding, model\_version, created\_at |
 
-The Inbox is a fixed node. Renaming or moving a node re-embeds it and all its descendants, because their paths change.
+Renaming or moving a node re-embeds it and all its descendants, because their paths change.
+
+Notes on the tables:
+
+- **Inbox.** The Inbox is one fixed row with type `inbox` and no parent. It is never created, moved, completed, dropped or deleted. `inbox` is a type only for that row: an item in a proposal never has it.
+- **Path.** A node's path is the titles from the top of the tree down to the node itself, joined by " > ": `Personal > Money admin > Open new bank account`. A domain's path is its own title. An Inbox item's path starts with the Inbox: `Inbox > Decide what to do for work`.
+- **IDs.** In the prototype a new node gets a type prefix and a counter: D (domain), P (project), S (stream), T (task), ST (subtask), PE (person). The Inbox is `IN`. Code never reads meaning from an ID. The final scheme follows Sahai's Flutter data model (open question).
+- **`gtd_bucket`.** A domain, a stream and the Inbox row have none. A project's is `project`. Tasks and subtasks get theirs from the decision rules.
+- **`blocked_by`.** One blocker per node. A second blocker is never written over the first (see the validation rules).
+- **`repeat_from`.** `due` (the default) or `completion`. It is set from the proposal's `repeat_from` field.
+- **`capture_log`.** `now` and `tz` are the request's time and time zone, so date resolution can be replayed in evaluation and training. `answers` holds the clarification answers, and `examples_used` the IDs of the past corrections shown to the model.
+- **Dropped and done parents.** Dropping or completing a node changes that node's status only. Its descendants keep their own status and count as inactive while an ancestor is dropped or done. **(proposed)**
 
 **Model output**
 
@@ -174,9 +192,9 @@ The Inbox is a fixed node. Renaming or moving a node re-embeds it and all its de
   "items": [
     {"ref": "new_1", "action": "create", "type": "project",
      "source_span": "I have 5 credit cards and 3 bank accounts",
-     "parent_id": "D3", "title": "One card or account per purpose",
+     "parent_id": "D1", "title": "One card or account per purpose",
      "outcome": "Always know what I spent and who owes whom",
-     "notes": "5 cards, 3 accounts, +1 new. Uses: business, petrol, family (father manages), splits, general",
+     "notes": "5 cards, 3 accounts, +1 new. Uses: business, petrol, family (father manages), splits",
      "gtd_bucket": "project", "is_suggested": false},
     {"ref": "new_2", "action": "create", "type": "task",
      "source_span": "list the benefits of each card",
@@ -195,12 +213,15 @@ The Inbox is a fixed node. Renaming or moving a node re-embeds it and all its de
 Field rules:
 
 - `intent`: `capture`, `query`, `update` or `unclear`. The prototype acts only on `capture`. For the others it returns the intent with no items, and the test page says the request isn't supported yet
-- `action`: `create`, `link_existing` (move or attach an existing node) or `duplicate_of` (already exists, create nothing). Later operations such as `update`, `complete` and `move` are added here, so the contract keeps its shape when the assistant grows
+- `action`: `create`, `link_existing` (move an existing node under the parent named in the item) or `duplicate_of` (already exists, create nothing). `link_existing` is the only phase 1 action that changes an existing node, and it changes nothing but the node's parent. Later operations such as `update`, `complete` and `move` are added here, so the contract keeps its shape when the assistant grows
 - Field order is fixed by the grammar: `ref`, `action`, `type`, `source_span`, then the parent, then everything else. The model states its evidence before it picks a place
 - Parent: `parent_id` for an existing node, `parent_ref` for a node created in the same response, `null` only for a new domain
-- IDs: the examples show stored IDs (D3, T88). In the prompt and in the model's raw output, candidates carry short per-request labels (C1, C2, …) in shuffled order, and the pipeline maps them back
-- `source_span`: the user's own words the item came from. Required for every item that isn't suggested
-- `is_suggested: true` means the user didn't say it. It is shown unchecked and never saved without approval
+- IDs: the examples show stored IDs from the demo tree (D1, T88). In the prompt and in the model's raw output, candidates carry short per-request labels (C1, C2, …) in shuffled order, and the pipeline maps them back
+- Dates and repeat rules work the same way. The stored proposal holds the resolved values, as in the examples. In the prompt and the raw output each resolved date has a label (T1, T2, …) and each repeat rule has one (R1, R2, …); the model writes only the label and the pipeline writes the value. When a repeat is attached, the pipeline also sets `due` to its next occurrence. **(proposed; confirmed with the grammar in M2)**
+- `source_span`: the user's own words the item came from. Required for every item that isn't suggested, and for every `duplicate_of`
+- `is_suggested: true` means the user didn't ask for it. It is shown unchecked and never saved without approval. On a `link_existing` item it describes the move: when the user mentioned the existing item but did not ask to move it, the item is suggested and `source_span` quotes the mention
+- `new_people`: people the user named who are not in the people list, each with a `ref` (person_1, person_2, …) and a `name`. An item points at one with `waiting_on_ref`
+- `repeat_from`: `due` or `completion`, on an item that has a `repeat`. Left out means `due`
 - Optional: `context` and the time fields described below
 - Clarification answers go back to the model with the previous proposal, and it returns a revised proposal in the same format
 
@@ -219,16 +240,18 @@ A spoken time can mean three different things, and each gets its own field. The 
 
 ```json
 {"ref": "new_4", "action": "create", "type": "task",
- "parent_id": "P12", "title": "Get update from Mr X",
- "gtd_bucket": "waiting_for",
+ "source_span": "check the update from Mr X next Monday",
+ "parent_id": "P2", "title": "Get update from Mr X",
+ "gtd_bucket": "waiting_for", "is_suggested": false,
  "waiting_on": "PE7",
  "follow_up_at": "2026-12-14T09:00",
  "blocks": "T88"}
 ```
 
-- In the output, `blocks` names an existing task that this item holds up. The store saves it as `blocked_by` on that task.
-- A person not found in `people` is proposed as a new person and needs a tap on the review screen.
-- A reminder with no time ("remind me on Monday") uses a default of 09:00, shown on the review screen.
+- In the output, `blocks` names an existing task that this item holds up. The store saves it as `blocked_by` on that task. If that task already has a different blocker, the link is flagged and not applied.
+- When the task that must finish first is also created in the same proposal, the waiting item uses `blocked_by_ref` instead of `blocked_by`.
+- A person not found in `people` is proposed as a new person in `new_people` and needs a tap on the review screen. The item points at them with `waiting_on_ref` instead of `waiting_on`.
+- A reminder or follow-up with no time ("remind me on Monday") uses a default of 09:00, shown on the review screen. The rules module resolves only what was said, so its hint is the date alone. The validator adds 09:00 once the model has put that date in `remind_at` or `follow_up_at`. In `due` and `defer_until` the date stays a date.
 - "Next Monday" always means the first Monday after today. The review screen shows the exact date.
 - "This" with nothing clear to point at becomes a clarification question, not a guess.
 - Repeating tasks live in streams. The rules module turns "every day", "every Monday", "every month on the 5th" or "every 3 months" into a repeat rule, and the model only attaches it to the right task. The model never writes a repeat rule itself.
@@ -239,14 +262,16 @@ A spoken time can mean three different things, and each gets its own field. The 
 **Validation rules (code, not model)**
 
 1. Output matches the schema. The grammar already makes this near-certain.
-2. Every `parent_id`, `existing_id`, `parent_ref`, `waiting_on` and `blocked_by` resolves.
-3. Type rules hold: subtask under task; task under project, stream or Inbox; project and stream under domain; domain at the top. A stream never has a due date or an outcome, and it can't be marked done.
-4. A new domain or a new person always needs user confirmation.
-5. Every stated item's `source_span` appears in the input text. An item whose words aren't there is marked as suggested.
-6. Every date in the output matches a date the rules module resolved. A date the model invented is removed and flagged.
-7. No time is in the past, `remind_at` is not after `due`, and `blocked_by` links form no loop. A repeat rule is allowed only on a task or subtask inside a stream, and it must match one the rules module resolved.
+2. Every `parent_id`, `existing_id`, `waiting_on`, `blocked_by` and `blocks` resolves to a stored node or person. Every `parent_ref`, `blocked_by_ref` and `waiting_on_ref` resolves inside the same proposal.
+3. Type rules hold: subtask under task; task under project, stream or Inbox; project and stream under domain; domain at the top. A stream never has a due date or an outcome, and it can't be marked done. A `link_existing` item must leave the moved node under a parent its type allows.
+4. A new domain or a new person always needs user confirmation. A new person's name must appear in the input text.
+5. Every stated item's `source_span` appears in the input text. The comparison ignores case, punctuation and repeated spaces. An item whose words aren't there is marked as suggested.
+6. Every date in the output matches a date the rules module resolved. A date-only value in `remind_at` or `follow_up_at` gets the 09:00 default here. A date the model invented is removed and flagged.
+7. No time is in the past, counted from the request's `now`. `remind_at` is not after `due`; a `due` with no time counts as the end of that day. `blocked_by` links form no loop, and a `blocks` link to a node that already has a different blocker is flagged and not applied. A repeat rule is allowed only on a task or subtask inside a stream, and it must match one the rules module resolved.
 8. Rules hints win for dates and contexts. The model wins for placement.
 9. On failure, retry once. If it still fails, drop the item into the Inbox with the raw text.
+
+The validator returns a `CheckedProposal`: the corrected proposal plus a list of flags, each with the item's `ref` (left out when it concerns the whole input), a `code` and a short `message`. The review screen uses the flags to show what was changed and what needs confirmation. The model's own output never contains flags. Starting list of codes, fixed in M0: `needs_confirmation`, `marked_suggested`, `date_removed`, `repeat_removed`, `link_not_applied`, `sent_to_inbox`.
 
 ## Tech stack and repo structure
 
@@ -317,7 +342,7 @@ sahai-capture-engine/
 | POST | `/capture/{id}/answer` | Answers to clarification questions → revised proposal |
 | POST | `/capture/{id}/commit` | User's final version → save, re-embed, schedule reminders, log |
 | GET | `/tree` | The full GTD tree |
-| POST/PATCH/DELETE | `/nodes` | Manual edits to the tree |
+| POST/PATCH/DELETE | `/nodes` | Manual edits to the tree. DELETE sets the node's status to `dropped`. With `?hard=true&confirm=true` it removes the row instead, only for a node with no children, and clears any `blocked_by` that pointed at it. The Inbox can't be deleted |
 | POST | `/reindex` | Rebuild all embeddings, e.g. after a model change |
 
 ## Training data and fine-tuning
@@ -409,7 +434,7 @@ Once capture passes M5, the same pipeline learns to change the existing tree by 
     {"action": "create", "type": "subtask", "parent_id": "T41",
      "title": "Check fuel cashback",
      "source_span": "check fuel cashback under the card comparison"},
-    {"action": "convert", "target_id": "S12", "to_type": "task",
+    {"action": "convert", "target_id": "ST12", "to_type": "task",
      "new_parent_id": "P12",
      "source_span": "make the petrol one a task, not a subtask"}
   ]
@@ -524,11 +549,14 @@ The biggest risk is that a phone-sized model can't structure long brain-dumps we
 - [ ] Can a task sit directly under a domain, or is it always inside a project or a stream?
 - [x] Do stream tasks repeat, for example a monthly bill?
 
-  Yes: daily, weekly, monthly or any other interval. See the time, people and dependencies part of the data model.
+  Yes: daily, weekly, monthly or any other interval. Subtasks of a stream task can repeat too. See the time, people and dependencies part of the data model.
 - [x] Should tasks inside a project be able to repeat too?
 
   No. Only stream tasks repeat.
 - [ ] Should marking done, rescheduling and handing a task to someone move from phase 2 into phase 1? In the owner's real dictated messages, most are updates to existing items and only a few add something new. Changing an item's time and handing it to a person are not in the output contract yet.
+- [ ] Do appointments ("tomorrow at 2 p.m. the AC serviceman will come") get their own time field? This and the question above change the database schema and the contract, so both need an answer before M0 fixes the schema.
+- [ ] Which contexts does the owner use, and which words point to each? Until there is a list, no context is set and the "Dates and contexts" case type cannot be written. See `docs/decision_rules.md` section 13.
+- [ ] Further undecided rules are listed in `docs/decision_rules.md` section 13: new streams, corrections addressed to the assistant, the unused GTD buckets, and how an ignored edit is reported.
 - [ ] Is planning a timed day schedule part of this engine, or a separate feature?
 - [ ] Which base model: test 1.5B and 3B in M2 and decide from the numbers?
 - [ ] Which languages at launch: English only, or Malayalam-English mixing?
