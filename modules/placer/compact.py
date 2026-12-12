@@ -31,10 +31,10 @@ outcome= someday|reference context= due= remind= start= follow= defer= repeat= f
 blocked_by= blocks= notes=. The bucket is not written: the validator sets it from these fields.
 
 The request lists each candidate as a label then its quoted path, and in M2 a label followed by
-a quote made the model copy that path or title. So an update line ends with its label, a quote
-is a run of the user's words, and a title cannot hold ">". A new item keeps the parent before
-the title: written after the title, the parent followed the title's wording and ignored the
-names the rules found ("karma counter" -> C14).
+a quote made the model copy that path or title. So in an update line no quote follows the
+label, a quote is a run of the user's words, and a title cannot hold ">". A new item keeps the
+parent before the title: written after the title, the parent followed the title's wording and
+ignored the names the rules found ("karma counter" -> C14).
 """
 
 import re
@@ -261,7 +261,7 @@ def _short(ref: str | None) -> str:
 
 def build_grammar(labels: Labels, contexts: list[str], said: str = "") -> str:
     """The GBNF grammar for one request in the compact format: the same limits as the JSON
-    grammar (only offered labels, parents that suit the type, a stated item count).
+    grammar (only offered labels, parents that suit the type, at most 10 items).
 
     With `said` (everything the user said), a quote can only be a run of the user's words. In
     M2 the model often quoted the candidate's title instead ("Pay electricity bill" for

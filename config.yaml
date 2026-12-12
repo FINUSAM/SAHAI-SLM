@@ -29,6 +29,7 @@ modules:
     cases: data/dev        # read by mock only
     model: granite-4.2-3b  # llamacpp only; best M2 baseline. Download first: make llm LLM=granite-4.2-3b
     passes: 1              # chosen in M2. 2: the model splits the message first, each part is retrieved
+    format: json           # llamacpp only. compact: one line per item, a quarter of the tokens (M2)
     n_ctx: 8192            # llamacpp only: context length in tokens
     threads: 4             # llamacpp only: CPU threads
   validator:

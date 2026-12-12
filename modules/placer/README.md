@@ -12,8 +12,9 @@ llama.cpp, with a grammar that forces valid output. The output format is
 | `labels.py` | Per-request labels: C1… for candidates (shuffled), P1… people, T1… dates, R1… repeats, INBOX |
 | `codec.py` | The model's raw JSON (labels, short keys) to a proposal, and back |
 | `grammar.py` | The GBNF grammar for one request: fixed key order, one shape per action, only offered labels |
+| `compact.py` | The compact raw format (`format: compact`): one line per item instead of JSON. Reads and writes the lines and builds its grammar, in which a quote can only be the user's own words |
 | `prompt.py` | Builds the request text; loads the fixed part from `prompt_files/` |
-| `prompt_files/` | `instructions.txt` (the decision rules, condensed), `examples.jsonl` (four worked examples on an invented tree), `split_instructions.txt` (pass one of two) |
+| `prompt_files/` | `instructions.txt` (the decision rules, condensed), `examples.jsonl` (six worked examples on an invented tree), `split_instructions.txt` (pass one of two), `instructions_compact.txt` (the same rules for the compact format) |
 | `known_models.py` | The candidate models, pinned revisions and checked licences |
 | `download.py` | `make llm LLM=<name>` |
 
@@ -33,3 +34,9 @@ llama.cpp, with a grammar that forces valid output. The output format is
 
 With `passes: 2` the pipeline first calls `split`, retrieves candidates for each part, and then
 calls `propose` once with all of them.
+
+The model writes either JSON (`format: json`, the default) or one line per item
+(`format: compact`, a quarter of the tokens; see `docs/m2_results.md`). Both map to the same
+proposal; the worked examples are stored once and shown in the chosen format.
+
+Tests of grammars use `tests/gbnf_match.py`, a small GBNF matcher, so they run without a model.

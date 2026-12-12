@@ -189,6 +189,64 @@ The bar proposed before these numbers, since the spec gives none: a warm request
 seconds, and peak memory under 2.5 GB on a phone with 8 GB. The laptop check above suggests
 10 seconds cannot be met by any of these models in their current form.
 
+## A shorter answer format (speed step)
+
+Added after the baseline, with the owner's agreement, to see how much of the time the answer
+format costs. Most of a JSON answer is keys, quotes and brackets, and writing the answer is the
+slow part (see "Speed"). So the placer got a second raw format, one line per item
+(`modules/placer/compact.py`, chosen with `format: compact` in `config.yaml`):
+
+```
++ task "call the bank Monday at 11" C5 "Call the bank" start=T1
+done "electricity bill done" C3
+hand "give the brochure work to Ajmal" C4 to=P1 follow=T1
+end
+```
+
+The output contract, the validator and the scoring are unchanged: the placer maps these lines to
+the same proposal as the JSON. Only what the model writes changes.
+
+| Model, one pass | Format | Cases passed (of 132) | Median s | 95th percentile s | Median answer tokens |
+| --- | --- | --- | --- | --- | --- |
+| Granite 4.2 3B | JSON | 41 | 37 | 53 | 112 |
+| Granite 4.2 3B | compact | 32 | 16 | 31 | 29 |
+| SmolLM3-3B | JSON | 33 | 19 | 28 | 88 |
+| SmolLM3-3B | compact | 33 | 10 | 36 | 29 |
+
+**What it shows**
+
+- **Answers are a quarter of the length and the median time halves**, for both models.
+- **SmolLM3 keeps its score**: it loses 19 cases and wins 19. It gains on mark done (6 to 10),
+  deadlines, reminders and repeats, and loses on placing new items.
+- **Granite loses 9 cases.** Its losses are mostly placement and extra items: it adds a second
+  item from the same words, for example a reschedule and then a "done" on the same task. A
+  validator rule that drops such repeats was tried on the stored answers: it would have gained
+  one case, so it was not added (it would also have needed a new flag code in the contract).
+- **The long tail is the model padding**, not the format: the slowest compact answers (200 to
+  310 tokens) are lists of extra items. A fine-tuned model that has learned when to stop should
+  not do this.
+
+**How the format got here.** Three full runs; each fix came from reading the failures.
+
+| Version | Granite | SmolLM3 | What was wrong, and the fix |
+| --- | --- | --- | --- |
+| 1 | 20 | 20 | The intent was written first. The model wrote "capture" and then a correct "done" line, which did not match it, so the line was lost. Now the intent follows from the lines |
+| 1 | | | Update quotes copied the item's title ("Pay electricity bill") instead of the user's words, so the validator turned them into questions. Now the grammar allows a quote only as a run of the user's words |
+| 2 | 31 | 30 | The item count was written first; the model guessed too high and padded. The count is gone; an `end` line closes the answer |
+| 2 | | | Titles copied candidate paths ("HYQE > App store launch"), because the request shows a label followed by a quoted path. In an update line no quote follows the label now, and a title cannot contain ">" |
+| 3 | 32 | 33 | (current) |
+
+A small model follows JSON better than a format it has seen only in six examples, which is
+probably why Granite still trails. Fine-tuning teaches the format directly, so the gap should
+narrow in M4; that is a hypothesis, not a measurement.
+
+**Decision for now.** `config.yaml` stays on JSON, which gives the best untuned score
+(Granite, 41). The compact format stays in the code, and M4 should train in it, since on a
+phone it is the difference between about 30 and about 120 tokens per answer; the M4 trial
+should keep JSON as a check on one model. The phone kit still uses the JSON answer lengths
+(`sizes.env`), the worse case; its report gives tokens per second, from which the compact
+times follow.
+
 ## Which models go on to M4
 
 All three stay in until the phone numbers are in, because none can be dropped on speed without
@@ -212,10 +270,8 @@ Both are rules the decision rules already state, so they belong in code, not in 
 
 ## Proposed for M4 (not done)
 
-- **Shorter answers.** Answer tokens dominate the time (see "Speed"). Shorter keys, no
-  `source_span` repeated in full where a start and end would do, and fewer optional fields
-  would all cut them. To be measured against accuracy, since `source_span` is the model's
-  evidence.
+- **Train in the compact format** (see "A shorter answer format"), with JSON kept as a
+  check on one model in the trial.
 - **Drop `bucket` from the model's raw output.** The validator now sets it, except for
   "someday" and "reference", which could become a yes-or-no flag. Shorter answers, one less
   thing to learn.
@@ -225,5 +281,5 @@ Both are rules the decision rules already state, so they belong in code, not in 
   date label carried its field, the model would only attach it, which is the spec's own rule
   for dates. This changes the prompt, not the output contract.
 
-Both would change the prompt or raw format, so they are better made together with the M4
-training data than now.
+These change the prompt or raw format, so they are better made together with the M4 training
+data than now.

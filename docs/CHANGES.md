@@ -246,6 +246,20 @@ to it (`modules/placer/codec.py`):
 | Temperature 0; one retry at 0.4; then the Inbox fallback | A retry was needed in 3 of 396 one-pass calls, all with Qwen3 |
 | Thinking is switched off in the chat template | The grammar forbids it, and models that expect to think first did worse when cut off |
 
+### A second raw format: compact (speed step)
+
+Added after the baseline with the owner's agreement. The output contract is unchanged; only what
+the model writes changes, and the placer maps it to the same proposal.
+
+| Choice | Why |
+| --- | --- |
+| `format: compact` in `config.yaml` makes the model write one line per item (`modules/placer/compact.py`, `prompt_files/instructions_compact.txt`); `format: json` stays the default | Answers are a quarter of the length (median 29 tokens against 88 to 112) and the median time halves. SmolLM3 keeps its score (33); Granite drops from 41 to 32. Details in `docs/m2_results.md` |
+| No intent word and no item count before the items: the intent follows from the lines, and an `end` line closes the answer | Written first, both were guesses the rest of the answer then had to match: a correct "done" line was lost after "capture", and a high count made the model pad |
+| A quote can only be a run of the user's words (the grammar is built from the message) | The model copied the item's title as the quote, so the validator rightly turned updates into questions |
+| In an update line no quote follows the label, and a title cannot contain ">" | The request shows each label followed by a quoted path, and the model copied paths as titles |
+| `after=`/`before=` became `blocked_by=`/`blocks=`; a reschedule needs a date | Fewer wrong links, and no reschedule with nothing to move to |
+| The test helper for grammars is now a small GBNF matcher (`modules/placer/tests/gbnf_match.py`) that also rejects rules that name a missing rule, as llama.cpp does | The regex conversion could not handle the per-word quote rules |
+
 ### Models
 
 | Model | Licence (checked 12 Dec 2026) | File | Kept for |
@@ -285,3 +299,4 @@ Left out: Llama 3.2 (licence conditions on commercial use), LFM 1.7B (revenue li
   export.
 - Which phone the benchmark runs on, and the bar a model must pass on it (M2; see
   `docs/m2_results.md`).
+- Whether M4 trains in the compact format (recommended) or JSON.
