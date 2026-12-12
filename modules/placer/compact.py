@@ -6,29 +6,35 @@ turns them into that raw form, so codec.decode, the validator and the output con
 same for both formats. `render` goes the other way, for the worked examples and for the previous
 proposal in a clarification round.
 
-    2                                          how many item lines follow
     + task "pay the gas bill" C5 "Pay the gas bill" due=T1
     ? task - #1 "Book the flights"             ? = suggested; - = no quote
-    + link C9 "the paint" #1                   move existing C9 under new item 1
-    same C7 "renew the car insurance"          duplicate_of
-    done C3 "sent the quote"                   complete
-    move C1 "move the fix to Tuesday" start=T2 reschedule
-    hand C4 "Faiz will do the printer" to=P1 follow=T1
-    note C2 "the install is 80% done" "80% done"
+    + link "the paint" C9 #1                   move existing C9 under new item 1
+    same "renew the car insurance" C7          duplicate_of
+    done "sent the quote" C3                   complete
+    move "move the fix to Tuesday" C1 start=T2 reschedule
+    hand "Faiz will do the printer" C4 to=P1 follow=T1
+    note "the install is 80% done" "80% done" C2
     person @1 "Meera"                          a new person, after the items
     ask #3 "What is the thing to sort out?"    a question; "ask" alone for the whole message
     end                                        always the last line
 
-The intent is not written when there are items: it is update if any line is done, move, hand
-or note, and capture otherwise. The first line is a word only when there are no items: query,
-feedback, unclear, or update (a request to move, rename or drop something). Writing the intent
-first made the model commit to "capture" before reading its own lines: in M2 it wrote
-"capture 1" and then a correct done line, which the intent then threw away.
+Neither the intent nor the number of items is written first. The intent is update if any line
+is done, move, hand or note, and capture otherwise; when there are no items, the only line
+before end is one word: query, feedback, unclear, or update (a request to move, rename or drop
+something). In M2 a first line such as "capture 3" made the model commit before it had read
+its own lines: it wrote "capture" and then a correct done line, which the intent threw away,
+or "3" for a one-item message and then padded the answer to three items.
 
 Item lines are numbered by position: the first is #1 (ref new_1). A create line is
 marker, type, quote, parent, title, then optional words in a fixed order:
 outcome= someday|reference context= due= remind= start= follow= defer= repeat= from= wait=
-after= before= notes=. The bucket is not written: the validator sets it from these fields.
+blocked_by= blocks= notes=. The bucket is not written: the validator sets it from these fields.
+
+The request lists each candidate as a label then its quoted path, and in M2 a label followed by
+a quote made the model copy that path or title. So an update line ends with its label, a quote
+is a run of the user's words, and a title cannot hold ">". A new item keeps the parent before
+the title: written after the title, the parent followed the title's wording and ignored the
+names the rules found ("karma counter" -> C14).
 """
 
 import re
@@ -40,7 +46,8 @@ MAX_ITEMS = 10
 MAX_EXTRA = 3  # new people, and questions, at most this many each
 END = "end"  # the last line: without it the model kept adding questions until the token limit
 NEW_TYPES = ("domain", "project", "stream", "task", "subtask")
-NO_ITEM_INTENTS = ("query", "feedback", "unclear", "update")  # first line when no items
+NO_ITEM_INTENTS = ("query", "feedback", "unclear", "update")  # the line when no items
+EXTRA_LINES = ("person ", "ask ")  # the lines after the items
 UPDATE_ACTIONS = ("complete", "reschedule", "hand_over", "add_note")
 QUOTE_STRIP = ".,!?;:()[]{}'\u2018\u2019\u201c\u201d"  # around a word, not part of the quote
 
@@ -67,16 +74,15 @@ def parse(text: str) -> dict:
     lines = lines[:-1]
     if not lines:
         raise CompactError("empty answer")
-    head = lines[0]
-    if head in NO_ITEM_INTENTS:
-        intent, count = head, 0
-    elif head.isdigit() and 1 <= int(head) <= MAX_ITEMS:
-        intent, count = None, int(head)
+    if lines[0] in NO_ITEM_INTENTS:
+        intent, item_lines, rest = lines[0], [], lines[1:]
     else:
-        raise CompactError(f"bad first line: {head!r}")
-    item_lines, rest = lines[1 : 1 + count], lines[1 + count :]
-    if len(item_lines) != count:
-        raise CompactError(f"{count} items announced, {len(item_lines)} written")
+        count = next((n for n, line in enumerate(lines) if line.startswith(EXTRA_LINES)),
+                     len(lines))  # fmt: skip
+        intent, item_lines, rest = None, lines[:count], lines[count:]
+        if not 1 <= count <= MAX_ITEMS:
+            raise CompactError(f"{count} item lines; 1 to {MAX_ITEMS} allowed")
+    count = len(item_lines)
     raw: dict = {"intent": intent, "count": count, "items": [], "clarifications": [],
                  "new_people": []}  # fmt: skip
     for n, line in enumerate(item_lines, start=1):
@@ -108,8 +114,8 @@ def _parse_item(line: str, ref: str) -> dict:
     if head in ("+", "?"):
         item["suggested"] = head == "?"
         if words[1] == "link":
-            item.update(action="link_existing", existing=words[2],
-                        source_span=_span(tokens[3]), parent=_ref(words[4]))  # fmt: skip
+            item.update(action="link_existing", source_span=_span(tokens[2]),
+                        existing=words[3], parent=_ref(words[4]))  # fmt: skip
             return item
         item.update(action="create", type=words[1], source_span=_span(tokens[2]),
                     parent=_ref(words[3]), title=words[4])  # fmt: skip
@@ -122,11 +128,13 @@ def _parse_item(line: str, ref: str) -> dict:
     if head not in actions or len(words) < 3:
         raise CompactError(f"unknown item line: {line!r}")
     item["action"] = actions[head]
-    item["existing" if head == "same" else "target"] = words[1]
-    item["source_span"] = words[2]
-    if head == "note":
-        item["notes"] = words[3]
+    item["source_span"] = words[1]
+    if head == "note":  # note "quote" "progress" C2
+        if len(words) != 4:
+            raise CompactError(f"bad note line: {line!r}")
+        item["notes"], item["target"] = words[2], words[3]
         return item
+    item["existing" if head == "same" else "target"] = words[2]
     _parse_fields(tokens[3:], item)
     return item
 
@@ -135,7 +143,7 @@ def _parse_fields(tokens: list[tuple[str, str]], item: dict) -> None:
     keys = {word: key for key, word in DATE_WORDS.items()}
     keys.update({"outcome": "outcome", "context": "context", "repeat": "repeat",
                  "from": "repeat_from", "wait": "waiting_on", "to": "waiting_on",
-                 "after": "blocked_by", "before": "blocks", "notes": "notes"})  # fmt: skip
+                 "blocked_by": "blocked_by", "blocks": "blocks", "notes": "notes"})  # fmt: skip
     flags = {word: bucket for bucket, word in WORDING_BUCKETS.items()}
     for kind, value in tokens:
         if kind == "word" and value in flags:
@@ -186,8 +194,7 @@ def render(raw: dict) -> str:
         raise CompactError(f"intent {raw['intent']!r} does not follow from the items")
     if not items and raw["intent"] not in NO_ITEM_INTENTS:
         raise CompactError(f"intent {raw['intent']!r} needs at least one item")
-    lines = [str(len(items)) if items else raw["intent"]]
-    lines += [_render_item(item) for item in raw["items"]]
+    lines = [_render_item(item) for item in items] if items else [raw["intent"]]
     lines += [f'person {_short(p["ref"])} "{p["name"]}"' for p in raw.get("new_people", [])]
     for q in raw.get("clarifications", []):
         about = f"{_short(q['about'])} " if q.get("about") else ""
@@ -201,15 +208,15 @@ def _render_item(item: dict) -> str:
     if action in ("create", "link_existing"):
         mark = "?" if item.get("suggested") else "+"
         if action == "link_existing":
-            return f"{mark} link {item['existing']} {span} {_short(item.get('parent'))}"
+            return f"{mark} link {span} {item['existing']} {_short(item.get('parent'))}"
         line = f'{mark} {item["type"]} {span} {_short(item.get("parent"))} "{item["title"]}"'
         return line + _render_fields(item)
     word = {"duplicate_of": "same", "complete": "done", "reschedule": "move",
             "hand_over": "hand", "add_note": "note"}[action]  # fmt: skip
     target = item.get("existing") if action == "duplicate_of" else item.get("target")
-    line = f"{word} {target} {span}"
     if action == "add_note":
-        return line + f' "{item.get("notes") or ""}"'
+        return f'note {span} "{item.get("notes") or ""}" {target}'
+    line = f"{word} {span} {target}"
     if action == "hand_over":
         line += f" to={_short(item['waiting_on'])}"
         item = {k: v for k, v in item.items() if k != "waiting_on"}
@@ -231,7 +238,7 @@ def _render_fields(item: dict) -> str:
         out += f" repeat={item['repeat']}"
     if item.get("repeat_from"):
         out += f" from={item['repeat_from']}"
-    for key, word in (("waiting_on", "wait"), ("blocked_by", "after"), ("blocks", "before")):
+    for key, word in (("waiting_on", "wait"), ("blocked_by", "blocked_by"), ("blocks", "blocks")):
         if item.get(key):
             out += f" {word}={_short(item[key])}"
     if item.get("notes"):
@@ -264,27 +271,27 @@ def build_grammar(labels: Labels, contexts: list[str], said: str = "") -> str:
     people = list(labels.people)
     rules = {
         "root": "("
-        + " | ".join(
-            [f'"{w}"' for w in NO_ITEM_INTENTS]
-            + [f'"{n}"' + ' "\\n" item' * n for n in range(1, MAX_ITEMS + 1)]
-        )  # fmt: skip
+        + " | ".join([f'"{w}"' for w in NO_ITEM_INTENTS] + ["items"])
         + ")"
         + " newperson?" * MAX_EXTRA
         + " ask?" * MAX_EXTRA
         + ' "\\nend"',
-        "item": "create | link | same | done | move | hand | note",
-        "create": '("+ " | "? ") typeplace outcome? flag? fields',  # typeplace ends with the title
-        "link": '("+ " | "? ") "link " node " " span " " (ref | '
+        # A move needs a new date, so there is no move line when the message has none.
+        # one to MAX_ITEMS item lines: item ("\n" item ("\n" item ...)?)?
+        "items": "item" + ' ("\\n" item' * (MAX_ITEMS - 1) + ")?" * (MAX_ITEMS - 1),
+        "item": "create | link | same | done | "
+        + ("move | " if labels.dates else "")
+        + "hand | note",
+        "create": '("+ " | "? ") typeplace flag? fields',  # typeplace: type to parent, outcome
+        "link": '("+ " | "? ") "link " span " " node " " (ref | '
         + _alts(labels.parent_labels())
         + ")",
-        "same": '"same " node " " quote',
-        "done": '"done " node " " quote',
-        "move": '"move " node " " quote dates',
-        "hand": '"hand " node " " quote " to=" person'
+        "same": '"same " quote " " node',
+        "done": '"done " quote " " node',
+        "hand": '"hand " quote " " node " to=" person'
         + (' (" follow=" date)?' if labels.dates else ""),
-        "note": '"note " node " " quote " " str',
+        "note": '"note " quote " " str " " node',
         "typeplace": _type_and_place(labels),
-        "outcome": '" outcome=" str',
         "flag": '" someday" | " reference"',
         "fields": " ".join(
             ([f'(" context=" ({_alts(sorted(set(contexts)))}))?'] if contexts else [])
@@ -296,8 +303,8 @@ def build_grammar(labels: Labels, contexts: list[str], said: str = "") -> str:
             )
             + [
                 '(" wait=" person)?',
-                '(" after=" (ref | node))?',
-                '(" before=" node)?',
+                '(" blocked_by=" (ref | node))?',
+                '(" blocks=" node)?',
                 '(" notes=" str)?',
             ]
         ),  # fmt: skip
@@ -310,12 +317,16 @@ def build_grammar(labels: Labels, contexts: list[str], said: str = "") -> str:
         "personref": '"@" [1-9]',
         "span": 'quote | "-"',
         "str": '"\\"" chr+ "\\""',
+        # A title cannot hold ">", so the model cannot copy a candidate's path as a title.
+        "title": '"\\"" [^"\\\\>\\x7F\\x00-\\x1F]+ "\\""',
         "chr": r'[^"\\\x7F\x00-\x1F]',
         "newperson": '"\\nperson " personref " " str',
         "ask": '"\\nask " (ref " ")? str',
     }
     rules.update(_quote_rules(said))
     if labels.dates:
+        rules["move"] = '"move " quote " " node newdates'
+        rules["newdates"] = _at_least_one([f'" {w}=" date' for w in DATE_WORDS.values()])
         rules["date"] = _alts(list(labels.dates))
     if labels.repeats:
         rules["repeat"] = _alts(list(labels.repeats))
@@ -351,13 +362,23 @@ def _quote_rules(said: str) -> dict[str, str]:
 
 
 def _type_and_place(labels: Labels) -> str:
+    """Type, quote, a parent that suits the type, title; a project then states its outcome."""
     alternatives = []
     for node_type in NEW_TYPES:
         parents = ['"-"'] if node_type == "domain" else ["ref"]
         if node_type != "domain" and labels.parent_labels_for(node_type):
             parents.append(_alts(labels.parent_labels_for(node_type)))
-        alternatives.append(f'"{node_type} " span " " ({" | ".join(parents)}) " " str')
+        outcome = ' " outcome=" str' if node_type == "project" else ""
+        alternatives.append(f'"{node_type} " span " " ({" | ".join(parents)}) " " title{outcome}')
     return " | ".join(f"({a})" for a in alternatives)
+
+
+def _at_least_one(pieces: list[str]) -> str:
+    """The pieces in order, each optional, but at least one of them."""
+    return " | ".join(
+        "(" + " ".join([pieces[i]] + [f"({p})?" for p in pieces[i + 1 :]]) + ")"
+        for i in range(len(pieces))
+    )
 
 
 def _alts(values, suffix: str = "") -> str:

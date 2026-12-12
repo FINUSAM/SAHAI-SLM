@@ -9,6 +9,7 @@ from core.types import (
     Node,
     Person,
     RepeatHint,
+    no_hints,
 )
 from modules.placer import compact
 from modules.placer.grammar import build_grammar
@@ -78,19 +79,18 @@ def test_the_grammars_accept_their_worked_examples():
 def test_the_grammar_refuses_what_was_not_offered():
     labels = _example_labels(EXAMPLE_LINES[0]["request"])  # C1 stream, C3 domain, T1
     grammar = compact.build_grammar(labels, ["calls"])
-    assert matches(grammar, '1\n+ task "x" C1 "X" due=T1\nend')
-    assert not matches(grammar, '1\n+ task "x" C1 "X" due=T1')  # no end line
+    assert matches(grammar, '+ task "x" C1 "X" due=T1\nend')
+    assert not matches(grammar, '+ task "x" C1 "X" due=T1')  # no end line
     assert not matches(grammar, "unclear" + '\nask "Why?"' * 4 + "\nend")  # 4 questions
-    assert not matches(grammar, '1\n+ task "x" C9 "X"\nend')  # C9 not offered
-    assert not matches(grammar, '1\n+ task "x" C3 "X"\nend')  # a task under a domain
-    assert not matches(grammar, '2\n+ task "x" C1 "X"\nend')  # two announced, one written
-    assert not matches(grammar, '1\n+ task "x" C1 "X" due=T7\nend')  # T7 not offered
-    assert not matches(grammar, '1\n+ task "x" C1 "X" due=2026-03-09\nend')  # a date
+    assert not matches(grammar, '+ task "x" C9 "X"\nend')  # C9 not offered
+    assert not matches(grammar, '+ task "x" C3 "X"\nend')  # a task under a domain
+    assert not matches(grammar, '+ task "x" C1 "X"\n' * 11 + "end")  # more than 10 items
+    assert not matches(grammar, '+ task "x" C1 "X" due=T7\nend')  # T7 not offered
+    assert not matches(grammar, '+ task "x" C1 "X" due=2026-03-09\nend')  # a date
 
 
 def test_lines_read_as_expected():
     raw = compact.parse(
-        "2\n"
         '+ project "plan the trip" C2 "Plan the trip" outcome="The trip is booked."\n'
         '+ task "Meera will send options" #1 "Get the options" follow=T1 wait=@1\n'
         'person @1 "Meera"\n'
@@ -106,8 +106,8 @@ def test_lines_read_as_expected():
 
 
 def test_updates_read_as_expected():
-    raw = compact.parse('3\ndone C3 "sent it"\nhand C4 "Faiz has it" to=P1 follow=T1\n'
-                        'note C2 "half done" "half done"\nend')  # fmt: skip
+    raw = compact.parse('done "sent it" C3\nhand "Faiz has it" C4 to=P1 follow=T1\n'
+                        'note "half done" "half done" C2\nend')  # fmt: skip
     done, hand, note = raw["items"]
     assert done == {"ref": "new_1", "action": "complete", "target": "C3", "source_span": "sent it"}
     assert hand["waiting_on"] == "P1" and hand["follow_up_at"] == "T1"
@@ -116,8 +116,8 @@ def test_updates_read_as_expected():
 
 
 def test_the_intent_follows_from_the_lines():
-    assert compact.parse('1\n+ task "x" C1 "X"\nend')["intent"] == "capture"
-    assert compact.parse('2\n+ task "x" C1 "X"\ndone C3 "y"\nend')["intent"] == "update"
+    assert compact.parse('+ task "x" C1 "X"\nend')["intent"] == "capture"
+    assert compact.parse('+ task "x" C1 "X"\ndone "y" C3\nend')["intent"] == "update"
     assert compact.parse('query\nend') == {"intent": "query", "count": 0, "items": [],
                                             "clarifications": [], "new_people": []}  # fmt: skip
     for bad in ("capture\nend", "0\nend", 'capture 1\n+ task "x" C1 "X"\nend'):
@@ -128,11 +128,13 @@ def test_the_intent_follows_from_the_lines():
                                                         "source_span": "y"}]})  # fmt: skip
 
 
-def test_a_wrong_count_is_an_error():
+def test_a_misplaced_or_missing_line_is_an_error():
     with pytest.raises(compact.CompactError):
-        compact.parse('2\ndone C3 "sent it"\nend')
+        compact.parse(
+            'done "sent it" C3\nperson @1 "Meera"\ndone "y" C2\nend'
+        )  # item after a person
     with pytest.raises(compact.CompactError):
-        compact.parse('1\ndone C3 "sent it"')  # cut off before the end line
+        compact.parse('done "sent it" C3')  # cut off before the end line
 
 
 def test_the_grammar_parses_in_llama_cpp():
@@ -156,8 +158,21 @@ def test_a_quote_is_a_run_of_the_users_words():
         "electricity bill done": False,
     }  # exact case
     for quote, ok in expected.items():
-        assert matches(grammar, f'1\ndone C1 "{quote}"\nend') == ok, quote
-    assert matches(grammar, '1\ndone C1 "Electricity bill done, call Mr X at 2 p.m."\nend')
-    assert not matches(grammar, '1\ndone C1 "Pay electricity bill"\nend')  # a title, not a quote
-    assert not matches(grammar, '1\ndone C1 "bill call"\nend')  # words skipped
-    assert matches(grammar, '1\n+ task "Mr X" C1 "Call Mr X"\nend')  # titles are free
+        assert matches(grammar, f'done "{quote}" C1\nend') == ok, quote
+    assert matches(grammar, 'done "Electricity bill done, call Mr X at 2 p.m." C1\nend')
+    assert not matches(grammar, 'done "Pay electricity bill" C1\nend')  # a title, not a quote
+    assert not matches(grammar, 'done "bill call" C1\nend')  # words skipped
+    assert matches(grammar, '+ task "Mr X" C1 "Call Mr X"\nend')  # titles are free
+    assert not matches(grammar, '+ task "Mr X" C1 "HYQE > Call Mr X"\nend')  # no path as title
+
+
+def test_a_move_needs_a_date_and_only_a_project_has_an_outcome():
+    labels = _example_labels(EXAMPLE_LINES[0]["request"])  # T1 offered
+    grammar = compact.build_grammar(labels, ["calls"])
+    assert matches(grammar, 'move "x" C1 start=T1\nend')
+    assert not matches(grammar, 'move "x" C1\nend')  # no new date
+    assert not matches(grammar, '+ task "x" C1 "X" outcome="Done."\nend')
+    no_dates = compact.build_grammar(
+        make_labels(Candidates(nodes=[], people=[]), no_hints(), "x"), []
+    )
+    assert not matches(no_dates, 'move "x" INBOX\nend')

@@ -20,6 +20,9 @@ def matches(grammar: str, text: str, root: str = "root") -> bool:
     for line in grammar.strip().splitlines():
         name, body = line.split(" ::= ", 1)
         rules[name.strip()] = _parse(body)
+    for name, node in rules.items():  # llama.cpp refuses a grammar that names a missing rule
+        if missing := _refs(node) - rules.keys():
+            raise ValueError(f"rule {name} uses undefined rules {sorted(missing)}")
 
     @cache
     def rule_ends(name: str, pos: int) -> frozenset[int]:
@@ -100,6 +103,17 @@ def _sequence(tokens: list) -> tuple[tuple, list]:
             node, tokens = (tokens[0][1], node), tokens[1:]
         parts.append(node)
     return ("seq", parts), tokens
+
+
+def _refs(node: tuple) -> set[str]:
+    kind, value = node
+    if kind == "ref":
+        return {value}
+    if kind in ("alt", "seq"):
+        return set().union(*(_refs(n) for n in value)) if value else set()
+    if kind in ("?", "*", "+"):
+        return _refs(value)
+    return set()
 
 
 def _unescape(literal: str) -> str:
