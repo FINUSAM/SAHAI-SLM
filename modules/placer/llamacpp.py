@@ -15,6 +15,7 @@ from datetime import datetime
 from pathlib import Path
 
 from core.fallback import inbox_fallback
+from core.text import said
 from core.types import Candidates, CaptureRecord, Hints, Proposal
 from modules.placer import compact
 from modules.placer.codec import DecodeError, decode, encode
@@ -94,8 +95,11 @@ class LlamaCppPlacer:
 
         labels = make_labels(candidates, hints, seed=text)
         contexts = [c.context for c in hints.contexts]
-        build = compact.build_grammar if self.format == "compact" else build_grammar
-        grammar = LlamaGrammar.from_string(build(labels, contexts), verbose=False)
+        if self.format == "compact":
+            rules = compact.build_grammar(labels, contexts, said(text, answers))
+        else:
+            rules = build_grammar(labels, contexts)
+        grammar = LlamaGrammar.from_string(rules, verbose=False)
         before = answer_text(encode(previous, labels), self.format) if previous else None
         request = request_text(text, labels, hints, now, tz, before, answers)
         messages = [*self._prefix, {"role": "user", "content": request}]
