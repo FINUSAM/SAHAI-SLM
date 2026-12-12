@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "proposal.schema.json",
+  "title": "Proposal",
+  "description": "What the placer returns for one input. Phase 1 contract. Field order in the model's raw output is fixed by the grammar: ref, action, type, source_span, then the parent, then the rest. IDs here are stored IDs; in the prompt and raw output, candidates carry short per-request labels that the pipeline maps back.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "intent",
+    "items"
+  ],
+  "properties": {
+    "intent": {
+      "enum": [
+        "capture",
+        "query",
+        "update",
+        "unclear"
+      ]
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    },
+    "clarifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "question"
+        ],
+        "properties": {
+          "ref": {
+            "type": "string",
+            "description": "The item the question is about. Omitted when the whole input is unclear."
+          },
+          "question": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "action"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "pattern": "^new_[0-9]+$"
+        },
+        "action": {
+          "enum": [
+            "create",
+            "link_existing",
+            "duplicate_of"
+          ],
+          "$comment": "Phase 2 adds move, convert, rename, complete, merge, drop with target_id, to_type, new_parent_id."
+        },
+        "type": {
+          "enum": [
+            "domain",
+            "project",
+            "stream",
+            "task",
+            "subtask"
+          ]
+        },
+        "source_span": {
+          "type": "string",
+          "description": "The user's own words this item came from. Must appear in the input."
+        },
+        "parent_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "An existing node. null only for a new domain."
+        },
+        "parent_ref": {
+          "type": "string",
+          "pattern": "^new_[0-9]+$",
+          "description": "A node created in the same proposal."
+        },
+        "existing_id": {
+          "type": "string",
+          "description": "For link_existing and duplicate_of."
+        },
+        "title": {
+          "type": "string"
+        },
+        "outcome": {
+          "type": "string",
+          "description": "Projects only: what done looks like."
+        },
+        "notes": {
+          "type": "string"
+        },
+        "gtd_bucket": {
+          "enum": [
+            "next_action",
+            "project",
+            "waiting_for",
+            "calendar",
+            "someday_maybe",
+            "reference",
+            "inbox"
+          ]
+        },
+        "context": {
+          "type": "string"
+        },
+        "is_suggested": {
+          "type": "boolean"
+        },
+        "due": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2})?$",
+          "description": "Local date, with a time only if the user gave one, from the rules module"
+        },
+        "remind_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$",
+          "description": "Local date and time in the user's time zone, from the rules module"
+        },
+        "follow_up_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$",
+          "description": "Local date and time in the user's time zone, from the rules module"
+        },
+        "defer_until": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2})?$",
+          "description": "Local date, with a time only if the user gave one, from the rules module"
+        },
+        "waiting_on": {
+          "type": "string",
+          "description": "A person ID."
+        },
+        "blocked_by": {
+          "type": "string",
+          "description": "An existing node that must finish first."
+        },
+        "blocks": {
+          "type": "string",
+          "description": "An existing node that this item holds up. Stored as blocked_by on that node."
+        },
+        "repeat": {
+          "type": "string",
+          "description": "iCalendar RRULE text from the rules module. Stream tasks only."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "create"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "type",
+              "title",
+              "is_suggested"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "create"
+              },
+              "is_suggested": {
+                "const": false
+              }
+            },
+            "required": [
+              "is_suggested"
+            ]
+          },
+          "then": {
+            "required": [
+              "source_span"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "enum": [
+                  "link_existing",
+                  "duplicate_of"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "existing_id"
+            ]
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "parent_id",
+              "parent_ref"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+models/
+data/real_samples/
+*.gguf
+.env
+.venv/
+__pycache__/
+*.db

@@ -1,0 +1,556 @@
+# Sahai Capture Engine prototype
+
+Exported 12 Dec 2026 from the living doc. If this file and the doc disagree, the doc wins.
+
+## Overview
+
+This prototype proves that a fine-tuned small language model (SLM) plus RAG over the user's own GTD tree can turn spoken brain-dumps into correctly placed GTD items, with no user data ever sent to a cloud LLM.
+
+It is a throwaway test bench, not the product. The real Sahai app is Flutter/Dart and runs everything on the phone. The prototype exists so the model, retrieval, prompt and output format can be tuned fast on a laptop. The pieces that matter then carry over unchanged to Flutter: the model file, the embedding model, the JSON contract, the database schema and the test set.
+
+Example input it must handle: *"I have 5 credit cards and 3 bank accounts, I'm opening one more. One card for business, one for petrol, one my father manages for the family, some for splits. First task: list the benefits of each card."* Expected result: one new project under Personal, with a goal, notes holding the use cases, one stated next action, and suggested tasks the user must approve.
+
+## Scope
+
+The prototype covers the full capture loop on a laptop or a self-hosted server: text or voice in, a proposed GTD tree out, user review, then save.
+
+**In scope**
+
+- Hierarchy: Domain > Project or Stream > Task > Subtask, plus an Inbox
+- Placement: new or existing parent at every level, duplicates, suggested tasks, clarification questions
+- Clarification answers that revise a proposal
+- Intent detection: capture, query, update or unclear. Only capture is acted on
+- Time and people: reminders, deadlines, waiting on a person with a follow-up date, task dependencies, repeating stream tasks
+- Hybrid RAG: vector + keyword search over the GTD tree, path-aware, active items first
+- An SLM running locally through llama.cpp, with JSON output forced by a grammar
+- A rules pre-pass for dates, contexts and exact name matches
+- A validation layer and a review screen with accept, edit and reject
+- Correction logging, stored locally only, with past corrections reused as prompt examples
+- Written decision rules that define the correct output for every case type
+- A synthetic training data generator, a LoRA fine-tune and a GGUF export
+- An evaluation harness with a development set for everyday choices and a golden release-gate set that gains real samples over time
+- Benchmarks on a real Android phone: untuned models first, the fine-tuned model last
+
+**Out of scope**
+
+- The Flutter app itself, sync, accounts and multi-user support
+- Voice edits to the existing tree during phase 1. They are planned as phase 2, after capture passes M5
+- Answering questions by voice ("what's due Monday?"). The model recognizes them; the prototype only reports the intent
+- Spoken replies (text-to-speech)
+- Cloud LLM calls on real user data (cloud use is limited to generating synthetic training data)
+- A production-grade UI, auth or deployment hardening
+
+## Architecture
+
+One capture request runs seven steps, all locally. The last step also hands approved reminders and follow-up dates to the scheduler module. The model only proposes a tree; validation code and the user decide what gets saved.
+
+```
+1. stt         speech to text. Swappable and outside the core: the core only takes text.
+               Browser recognizer in the prototype, Android built-in STT in the app.
+2. rules       plain code: dates in the user's time zone, repeat rules, contexts,
+               exact and alias name matches.
+3. retrieval   hybrid search (vector + keyword) over the tree.   READS the store.
+4. placer      the SLM: split and place. Returns intent + a tree of items.
+               Only the labels of retrieved candidates are allowed.
+5. validator   plain code: IDs resolve, type rules hold, stated items match the input.
+6. review      the user accepts, edits or rejects each item. Nothing is saved without approval.
+7. save        store + scheduler: saves nodes, re-embeds paths, sets reminders,
+               logs the correction.                              WRITES the store.
+
+store = one SQLite file: nodes, people, node_vec, node_fts, capture_log, completions
+```
+
+Retrieval reads from the same SQLite file the save step writes to, so every saved item improves the context for the next capture.
+
+## Modules
+
+The engine is split into small modules, each behind one interface, so any implementation can be swapped without touching the others. Speech-to-text stays outside the core: the core only takes text. The Flutter app can feed it Android's built-in recognizer and reuse everything else unchanged.
+
+| Module | Takes → gives | Prototype implementation | Flutter implementation |
+| --- | --- | --- | --- |
+| `stt` | audio → text | Browser speech recognition in the test page; optional local Whisper for accent tests | Android built-in `SpeechRecognizer` via a Flutter plugin |
+| `rules` | text, known names, time zone → hints (resolved dates, repeat rules, contexts, name matches) | Python: dateparser + patterns | Dart port |
+| `embedder` | texts → vectors | Small multilingual embedding model | Same model via ONNX Runtime |
+| `store` | nodes, people, searches, capture logs | SQLite + sqlite-vec + FTS5 | Same schema in Flutter SQLite |
+| `retrieval` | text, hints → candidates (nodes and people) | Hybrid merge, active-only filter, top-k per level (uses `embedder` + `store`) | Dart port |
+| `placer` | text, hints, candidates, past corrections → proposal | GGUF model via llama.cpp + grammar; a mock for tests | Same GGUF via a llama.cpp Flutter binding |
+| `validator` | proposal → checked proposal | Plain Python | Dart port |
+| `scheduler` | saved items with times → reminders | Writes to a log and shows a browser notification | Android local notifications via a Flutter plugin |
+| `pipeline` | text → proposal; final → saved IDs | Wires the modules together, nothing else | Dart port |
+| `api` + `web` | HTTP and the test page | FastAPI + one static page | Replaced by the Flutter app |
+
+**Model call.** The model gets one compact prompt: the rules pre-pass hints, the retrieved candidates (each with a short label and its full path, in shuffled order), up to three similar past corrections, and the user's text. The untuned baseline also gets the GTD rules in its prompt; the fine-tuned model has learned them and runs without. It returns the JSON defined in the output contract section. The grammar is built per request: it forces valid JSON, fixes the field order and allows only the labels of the retrieved candidates. The grammar makes the output well-formed, not correct. M2 compares one pass (split and place together) with two passes (extract items, retrieve per item, then place).
+
+**Retrieval.** Embed the whole input and overlapping windows of about 30 words, because speech transcripts often have no sentence breaks. Search vector and keyword indexes, merge the results, keep only open items plus recently completed ones, and return the top matches at each level: about 3 domains, 5 projects or streams and 8 tasks. Names the speech recognizer gets wrong are matched through aliases stored on nodes and people ("hike" finds HYQE).
+
+**Validation.** Plain code checks the model output before the user sees it. Rules are listed in the output contract section.
+
+**Correction log.** Each capture stores the raw text, retrieved candidates, model output and the user's final version. It stays local and becomes evaluation and training data.
+
+### Interfaces
+
+Shared types (`Node`, `Hints`, `Candidates`, `Proposal`, `Item`) are defined once as JSON Schema in `contracts/`. Python dataclasses and Dart classes are both checked against it, so the two sides can't drift.
+
+```python
+class SpeechToText(Protocol):     # modules/stt — outside the core
+    def transcribe(self, audio: bytes, lang: str) -> str: ...
+
+class RulesEngine(Protocol):      # modules/rules
+    def hints(self, text: str, known_names: list[str], now: datetime, tz: str) -> Hints: ...
+
+class Embedder(Protocol):         # modules/embedder
+    def embed(self, texts: list[str]) -> list[list[float]]: ...
+
+class Store(Protocol):            # modules/store
+    def tree(self) -> list[Node]: ...
+    def search_vector(self, vec: list[float], k: int, types: list[str]) -> list[Hit]: ...
+    def search_keyword(self, query: str, k: int, types: list[str]) -> list[Hit]: ...
+    def find_people(self, name: str) -> list[Person]: ...
+    def similar_captures(self, vec: list[float], k: int) -> list[CaptureRecord]: ...
+    def save(self, items: list[Item]) -> list[str]: ...
+    def log_capture(self, record: CaptureRecord) -> None: ...
+
+class Retriever(Protocol):        # modules/retrieval
+    def candidates(self, text: str, hints: Hints) -> Candidates: ...
+
+class Placer(Protocol):           # modules/placer
+    def propose(self, text: str, hints: Hints, candidates: Candidates,
+                examples: list[CaptureRecord] = (),          # similar past corrections
+                previous: Proposal | None = None,            # set when answering a clarification
+                answers: dict[str, str] | None = None) -> Proposal: ...
+
+class Validator(Protocol):        # modules/validator
+    def check(self, proposal: Proposal, text: str) -> Proposal: ...
+
+class Scheduler(Protocol):        # modules/scheduler — outside the core, like stt
+    def schedule(self, node_id: str, at: datetime, kind: str) -> None: ...  # kind: remind | follow_up | due
+    def cancel(self, node_id: str) -> None: ...
+```
+
+### Rules for module code
+
+- The core pipeline takes text, never audio.
+- Modules talk only through these interfaces and the shared types. No module imports another module's internals.
+- `core/pipeline.py` is the only file that wires modules together. `config.yaml` picks each implementation (for example `placer: llamacpp` or `placer: mock`).
+- Each module folder holds `interface.py`, one or more implementations, its own tests and a short README.
+- Every module has a fake or mock implementation, so each one can be tested alone.
+- Keep files small and named after what they do. Prefer plain functions and dataclasses over clever abstractions.
+
+## Data model and output contract
+
+Every placement is the same decision: pick a parent and a type. The schema and the JSON contract are built around that.
+
+**Projects and streams.** Both sit directly under a domain and hold tasks.
+
+|  | Project | Stream |
+| --- | --- | --- |
+| What it is | Work with a finish line | Ongoing work that never finishes |
+| Deadline or target | Yes | No |
+| Can be marked done | Yes, when the outcome is reached | No. Only its tasks get done |
+| Tasks can repeat | No | Yes |
+| Example | "One card or account per purpose" | "Bills and payments", holding "Pay credit card bill" |
+
+A task that belongs to no project goes under the best-matching stream. Tasks inside a stream can still have their own due dates and reminders, and they can repeat daily, weekly, monthly or at any other interval. The model picks project or stream by one test: is there a finish line?
+
+**Tables (SQLite)**
+
+| Table | Columns |
+| --- | --- |
+| `nodes` | id, type (domain / project / stream / task / subtask), parent\_id, title, aliases, outcome, notes, gtd\_bucket, context, status (open / done / dropped), path (denormalized "Domain > Project > Task"), created\_at, updated\_at, completed\_at |
+| `nodes` (time and dependency columns) | due, remind\_at, follow\_up\_at, defer\_until, waiting\_on (person id), blocked\_by (node id), repeat (recurrence rule in iCalendar RRULE form), repeat\_from (due date or completion date) |
+| `completions` | node\_id, completed\_at. One row each time a repeating task is done |
+| `people` | id, name, aliases, domain\_id |
+| `node_vec` | node\_id, embedding (sqlite-vec, 384 floats), embedding\_model\_version |
+| `node_fts` | FTS5 index over title, aliases, path, notes |
+| `capture_log` | id, raw\_text, rules\_hints, candidates, model\_output, final\_output, embedding, model\_version, created\_at |
+
+The Inbox is a fixed node. Renaming or moving a node re-embeds it and all its descendants, because their paths change.
+
+**Model output**
+
+```json
+{
+  "intent": "capture",
+  "items": [
+    {"ref": "new_1", "action": "create", "type": "project",
+     "source_span": "I have 5 credit cards and 3 bank accounts",
+     "parent_id": "D3", "title": "One card or account per purpose",
+     "outcome": "Always know what I spent and who owes whom",
+     "notes": "5 cards, 3 accounts, +1 new. Uses: business, petrol, family (father manages), splits, general",
+     "gtd_bucket": "project", "is_suggested": false},
+    {"ref": "new_2", "action": "create", "type": "task",
+     "source_span": "list the benefits of each card",
+     "parent_ref": "new_1", "title": "List benefits of each card",
+     "gtd_bucket": "next_action", "is_suggested": false},
+    {"ref": "new_3", "action": "link_existing", "type": "task",
+     "existing_id": "T88", "parent_ref": "new_1",
+     "title": "Open new bank account", "is_suggested": true}
+  ],
+  "clarifications": [
+    {"ref": "new_3", "question": "Is the new account personal or for the business?"}
+  ]
+}
+```
+
+Field rules:
+
+- `intent`: `capture`, `query`, `update` or `unclear`. The prototype acts only on `capture`. For the others it returns the intent with no items, and the test page says the request isn't supported yet
+- `action`: `create`, `link_existing` (move or attach an existing node) or `duplicate_of` (already exists, create nothing). Later operations such as `update`, `complete` and `move` are added here, so the contract keeps its shape when the assistant grows
+- Field order is fixed by the grammar: `ref`, `action`, `type`, `source_span`, then the parent, then everything else. The model states its evidence before it picks a place
+- Parent: `parent_id` for an existing node, `parent_ref` for a node created in the same response, `null` only for a new domain
+- IDs: the examples show stored IDs (D3, T88). In the prompt and in the model's raw output, candidates carry short per-request labels (C1, C2, …) in shuffled order, and the pipeline maps them back
+- `source_span`: the user's own words the item came from. Required for every item that isn't suggested
+- `is_suggested: true` means the user didn't say it. It is shown unchecked and never saved without approval
+- Optional: `context` and the time fields described below
+- Clarification answers go back to the model with the previous proposal, and it returns a revised proposal in the same format
+
+**Time, people and dependencies**
+
+A spoken time can mean three different things, and each gets its own field. The rules module resolves every time phrase to an exact date first; the model only decides which field it belongs to and which item it attaches to. The model never writes a date itself.
+
+| The user says | Meaning | Fields set |
+| --- | --- | --- |
+| "Remind me at 5pm" | A notification at that time | `remind_at` |
+| "This should be done before Friday" | A hard deadline | `due` |
+| "Check the update from Mr X next Monday" | Waiting on a person, with a follow-up date | `gtd_bucket: waiting_for`, `waiting_on`, `follow_up_at` |
+| "Not before January" | Hidden until then | `defer_until` |
+| "After the account is open, apply for the card" | One task waits for another | `blocked_by` |
+| "Pay the credit card bill every month on the 5th" | A stream task that repeats | `repeat`, with `due` set to the next occurrence |
+
+```json
+{"ref": "new_4", "action": "create", "type": "task",
+ "parent_id": "P12", "title": "Get update from Mr X",
+ "gtd_bucket": "waiting_for",
+ "waiting_on": "PE7",
+ "follow_up_at": "2026-12-14T09:00",
+ "blocks": "T88"}
+```
+
+- In the output, `blocks` names an existing task that this item holds up. The store saves it as `blocked_by` on that task.
+- A person not found in `people` is proposed as a new person and needs a tap on the review screen.
+- A reminder with no time ("remind me on Monday") uses a default of 09:00, shown on the review screen.
+- "Next Monday" always means the first Monday after today. The review screen shows the exact date.
+- "This" with nothing clear to point at becomes a clarification question, not a guess.
+- Repeating tasks live in streams. The rules module turns "every day", "every Monday", "every month on the 5th" or "every 3 months" into a repeat rule, and the model only attaches it to the right task. The model never writes a repeat rule itself.
+- A repeat with no day or time ("every month") starts from the day it was said. The review screen shows the next three dates.
+- Completing a repeating task does not close it. The completion is logged, and `due` and `remind_at` move to the next occurrence. `repeat_from` decides whether the next date is counted from the due date or from the day it was actually done.
+- After the user approves, `pipeline` hands every `remind_at`, `follow_up_at` and `due` to the `scheduler` module. For a repeating task, the scheduler is re-armed after each completion.
+
+**Validation rules (code, not model)**
+
+1. Output matches the schema. The grammar already makes this near-certain.
+2. Every `parent_id`, `existing_id`, `parent_ref`, `waiting_on` and `blocked_by` resolves.
+3. Type rules hold: subtask under task; task under project, stream or Inbox; project and stream under domain; domain at the top. A stream never has a due date or an outcome, and it can't be marked done.
+4. A new domain or a new person always needs user confirmation.
+5. Every stated item's `source_span` appears in the input text. An item whose words aren't there is marked as suggested.
+6. Every date in the output matches a date the rules module resolved. A date the model invented is removed and flagged.
+7. No time is in the past, `remind_at` is not after `due`, and `blocked_by` links form no loop. A repeat rule is allowed only on a task or subtask inside a stream, and it must match one the rules module resolved.
+8. Rules hints win for dates and contexts. The model wins for placement.
+9. On failure, retry once. If it still fails, drop the item into the Inbox with the raw text.
+
+## Tech stack and repo structure
+
+The stack is chosen so the parts that will run on the phone are the same here: GGUF through llama.cpp, the same embedding model, and SQLite with vector and full-text search. Check versions and model licenses at build time, because Sahai will be sold.
+
+| Area | Choice |
+| --- | --- |
+| Language | Python 3.12 |
+| API | FastAPI + Uvicorn |
+| Model runtime | llama-cpp-python (GGUF, grammar-forced JSON) |
+| Base model candidates | Small open instruct models, 1.5B–3B (e.g. Qwen, Llama 3.x small, Gemma); pick after the baseline test |
+| Embeddings | Small multilingual sentence-embedding model (e.g. E5-small / BGE-small class), \~384 dims |
+| Storage | SQLite + sqlite-vec + FTS5 |
+| Date parsing | dateparser, in the user's timezone |
+| Fine-tuning | LoRA via PEFT or Unsloth, export to GGUF, quantize to Q4 |
+| Frontend | Static HTML + JS page, browser speech recognition for the mic |
+| Packaging | Docker Compose |
+
+```
+sahai-capture-engine/
+├─ docs/
+│  ├─ decision_rules.md # what counts as a correct output; every label follows it
+│  └─ speech_style.md   # how the owner speaks and what the recognizer gets wrong
+├─ contracts/          # JSON Schemas shared with Dart: node, person, hints, candidates, proposal
+├─ core/
+│  ├─ types.py          # dataclasses matching contracts/
+│  ├─ pipeline.py       # the only place modules are wired together
+│  └─ config.py         # picks implementations from config.yaml
+├─ modules/
+│  ├─ stt/              # interface.py, whisper_local.py (optional); browser STT lives in apps/web
+│  ├─ rules/            # interface.py, default.py, tests/
+│  ├─ embedder/         # interface.py, sentence_tf.py, onnx.py, tests/
+│  ├─ store/            # interface.py, sqlite_store.py, schema.sql, tests/
+│  ├─ retrieval/        # interface.py, hybrid.py, tests/
+│  ├─ placer/           # interface.py, llamacpp.py, mock.py, prompts/, grammar builder, tests/
+│  ├─ validator/        # interface.py, default.py, tests/
+│  └─ scheduler/        # interface.py, log_scheduler.py, tests/
+├─ apps/
+│  ├─ api/              # FastAPI routes (prototype only)
+│  └─ web/              # static capture + review page, browser STT (prototype only)
+├─ data/
+│  ├─ seed_trees/       # fake GTD trees for testing
+│  ├─ real_samples/     # dictated messages from existing chats and the correction log (git-ignored)
+│  ├─ train/            # filtered training examples
+│  ├─ dev/              # development set, run after every change
+│  └─ golden/           # hand-checked release-gate cases
+├─ training/
+│  ├─ generate_synthetic.py  # builds the correct output first, then the speech for it
+│  ├─ add_speech_noise.py    # applies the speech style guide: no punctuation, fillers, misheard names
+│  ├─ build_examples.py      # real retrieval, shuffled candidates, short labels
+│  ├─ filter_examples.py     # validator + second-model check + spot-check sample
+│  ├─ finetune_lora.py       # output-only loss, early stopping on the dev set
+│  ├─ learning_curve.py      # trains on 25%, 50%, 100% of the data
+│  └─ export_gguf.sh
+├─ eval/
+│  ├─ run_eval.py       # scores the quantized GGUF on the dev or golden set
+│  └─ failure_report.py # groups failures by case type and cause
+├─ models/             # downloaded model files (git-ignored)
+├─ config.yaml
+└─ docker-compose.yml
+```
+
+**API**
+
+| Method | Path | Does |
+| --- | --- | --- |
+| POST | `/capture` | Text in → proposal (intent, items, clarifications, candidates used) |
+| POST | `/capture/{id}/answer` | Answers to clarification questions → revised proposal |
+| POST | `/capture/{id}/commit` | User's final version → save, re-embed, schedule reminders, log |
+| GET | `/tree` | The full GTD tree |
+| POST/PATCH/DELETE | `/nodes` | Manual edits to the tree |
+| POST | `/reindex` | Rebuild all embeddings, e.g. after a model change |
+
+## Training data and fine-tuning
+
+The model can only be as consistent as its labels and as realistic as its inputs, so training starts from written decision rules and real transcripts, not from the generator.
+
+**Three data sets.** Each has one job, and no user tree or recording session appears in more than one.
+
+| Set | Made from | Used for | How often it is run |
+| --- | --- | --- | --- |
+| Training | Filtered synthetic examples written by a cloud LLM in the owner's speaking style, plus real samples as they become available | Fine-tuning | Every training run |
+| Development | Synthetic and real examples from other users and days | Everyday choices: prompt, settings, when to stop training, which base model | After every change |
+| Golden | 500 or more hand-checked cases. Real samples replace synthetic ones as they come in | The release gate only | Once per release candidate |
+
+If the golden set were used for everyday choices, the model would slowly be tuned to it and its score would stop meaning anything.
+
+**Building the data**
+
+1. **Decision rules come first.** `docs/decision_rules.md` defines the correct output for every case type, with tie-breakers: project, stream or task, when to add a suggested task, when to ask, which date field a time belongs to. Every training label, development case and golden case follows it. When a rule changes, the affected examples are regenerated.
+2. **The answer is written before the sentence.** The generator builds a synthetic tree, picks a case type and constructs the correct output under the decision rules. Only then does the cloud LLM write speech that expresses that output. The label is correct by construction, not a second guess at what messy text meant.
+3. **Inputs follow a speech style guide.** No voice notes are recorded for this project. `docs/speech_style.md` is written from the owner's real dictated messages and lists how he speaks and which words the recognizer gets wrong. Every synthetic input follows it: little punctuation, fillers, self-corrections, updates buried in explanation, misheard names ("HYQE" heard as "hike" or "Haiku") and mixed languages if those are in scope.
+4. **Real samples come from use, not from recording sessions.** Two sources: the owner's existing dictated planning chats, exported as they are, and the prototype's `capture_log` once it is in daily use. They are hand-labelled under the decision rules, split by day across the three sets, and names and phone numbers are replaced. Real examples are repeated in training so they are not drowned out by synthetic ones.
+5. **Candidates come from the real retrieval module.** Each input runs through `retrieval` against its tree, so the model trains on what it will see in use. The mix includes the right parent present, the right parent missing (correct answer: create new or ask), near-duplicate distractors, empty trees and large trees with hundreds of nodes.
+6. **Candidates are shuffled and relabelled.** Retrieval usually ranks the right parent first, so a model could learn to pick the first one. Candidates are shown in random order under short per-request labels (C1, C2, …), which the pipeline maps back to real IDs.
+7. **Every example passes three filters.** The validator code must accept it. A second model checks it against the decision rules. A person spot-checks 5% of each batch, and a batch with more than 2% wrong labels in that sample is regenerated.
+8. **Every case type is covered in balance.** That includes questions and edit requests (intent only), clarification rounds (previous proposal + answer → revised proposal) and prompts that carry past corrections as examples. Examples where the right answer is to ask are capped, so the model does not learn to ask too often.
+9. **The data is varied.** Many synthetic users, tree sizes, naming styles and speaking styles. Near-identical examples are removed.
+
+Before any data is generated, confirm that the cloud LLM's terms allow its output to train a model that ships in a paid product.
+
+**Training the model**
+
+1. **The base model is picked by a pilot.** Each model that passes the phone benchmark in M2 gets a small fine-tune on about 1,500 examples. The best one on the development set gets the full run. Scores before fine-tuning do not predict scores after it well enough to choose on.
+2. **The fine-tuned model is trained without the GTD rules in its prompt.** It learns the rules from the examples. The shorter prompt runs faster on a phone. Only the untuned baseline in M2 needs the rules spelled out.
+3. **The output has a fixed field order.** The grammar puts `source_span` and `type` before the parent, so the model commits to the evidence before it decides where the item goes.
+4. **Only the output is trained on.** The prompt is masked during training, so the model learns to answer, not to repeat prompts.
+5. **Training and shipping use the same format.** The chat template in training matches the one llama.cpp applies. All scoring runs on the quantized GGUF with the grammar on, because that file is what ships.
+6. **Training stops on the development set.** The checkpoint with the best development score is kept, not the last one.
+
+**Improving it round by round**
+
+1. Score the new model on the development set.
+2. Group the failures by case type and by cause: retrieval miss, wrong parent, wrong date field, invented item, asked when it should not have, did not ask when it should have.
+3. Generate more examples aimed at the largest groups, filter them, and retrain.
+4. When the development score stops improving, run the golden set once. The model replaces the previous one only if it scores higher overall and no lower on any case type.
+
+**Personalization without retraining.** At capture time, the two or three most similar past corrections from `capture_log` go into the prompt as examples. The model adapts to each user's habits while the model file stays the same for everyone.
+
+**How much data.** Start with about 5,000 filtered examples. Train on a quarter, half and all of them and compare development scores. If the score is still rising between half and all, generate more; if it has flattened, more data of the same kind will not help and the failure groups above show what kind is missing. These numbers are starting points to test, not targets.
+
+## Milestones
+
+Six milestones run in order. Each one ends with a check that has to pass before the next one starts. No dates are set yet.
+
+1. **M0: Foundation.** Repo, SQLite schema, seed GTD trees (fake users plus a copy of your own structure), manual tree editing through the API. Decision rules reviewed and agreed. Speech style guide written from the owner's real dictated messages.
+   - Done when: a seed tree loads, `/tree` returns it with correct paths, and the decision rules cover every case type in the evaluation table.
+2. **M1: Retrieval.** Embeddings, FTS5, aliases, word windows, merge, multi-level top-k, re-embed on rename or move.
+   - Done when: for each development case, the correct parent is in the retrieved candidates (target: 95% or more of cases).
+3. **M2: Baseline model and phone benchmark.** Off-the-shelf 1.5B and 3B instruct models with the prompt and the per-request grammar, no fine-tuning. Rules pre-pass and validation layer. One pass compared with two passes. Every candidate runs on a real mid-range Android phone with a full-length prompt: load time, latency, peak RAM.
+   - Done when: the eval harness records a baseline development score for each case type, models too slow for the phone are dropped, and the pass count is chosen.
+4. **M3: Review loop.** The frontend page, `/capture`, `/answer` and `/commit`, correction logging, the log scheduler.
+   - Done when: you can speak a brain-dump, answer a clarification, fix the proposal, save it, and see the correction in `capture_log`.
+5. **M4: Fine-tune.** Training data built and filtered as the training section describes. A pilot fine-tune of each base model that survived M2, then the full run on the best one. Rounds of failure analysis and targeted data until the development score stops improving. GGUF export.
+   - Done when: the quantized fine-tuned model beats the baseline on the development set, then passes the golden set once: higher overall and no worse on any case type.
+6. **M5: On-phone check.** Run the fine-tuned quantized model on the same phone. Confirm accuracy matches the laptop scores and speed matches the M2 numbers.
+   - Done when: there is a go / no-go decision for the Flutter integration.
+
+## Phase 2: voice edits
+
+Once capture passes M5, the same pipeline learns to change the existing tree by voice: move, convert, rename, complete, merge and drop. Nothing from phase 1 is rebuilt, because edits are new `action` values in the same output format.
+
+| The user says | Action | What changes |
+| --- | --- | --- |
+| "Move the card comparison under Finance" | `move` | The node's parent. Its children move with it |
+| "Make that subtask a task so I can add subtasks under it" | `convert` | The node's type, and its parent if the new type needs a different one |
+| "That project never really ends, make it a stream" | `convert` | Project becomes a stream. Its due date and outcome are cleared after the user confirms |
+| "Turn the bills stream into a project, due in March" | `convert` | Stream becomes a project and gains a due date or an outcome |
+| "Call it card benefits list instead" | `rename` | The title. The node and its descendants are re-embedded |
+| "The bank task is done" | `complete` | Status becomes done. Allowed on projects, tasks and subtasks, never on a stream |
+| "Those two are the same thing" | `merge` | One node is kept; children and notes are combined |
+| "Forget the petrol card idea" | `drop` | Status becomes dropped. Nothing is hard-deleted by voice |
+
+**One input can add and edit together**, so every item carries its own action. Example: *"Add check fuel cashback under the card comparison. And make the petrol one a task, not a subtask."*
+
+```json
+{
+  "intent": "update",
+  "items": [
+    {"action": "create", "type": "subtask", "parent_id": "T41",
+     "title": "Check fuel cashback",
+     "source_span": "check fuel cashback under the card comparison"},
+    {"action": "convert", "target_id": "S12", "to_type": "task",
+     "new_parent_id": "P12",
+     "source_span": "make the petrol one a task, not a subtask"}
+  ]
+}
+```
+
+**Finding the target.** Picking the right node is the main risk in this phase.
+
+- A named item ("the card comparison") is found by retrieval, the same way captures are.
+- "This", "that" and "here" need context. The app sends a `focus` with each request: the node open on screen and the items from the last capture. In the prototype, the test page sends the node selected in the tree view.
+- With no clear target, the model asks a clarification question. It never guesses.
+
+**Structure checks (validator).**
+
+- After a move or convert, the type rules still hold for the node and every child.
+- A convert that would leave a child with no valid parent type is not applied; the user is asked how to handle the children.
+- No node becomes its own ancestor.
+- Paths and embeddings are rebuilt for the changed node and all its descendants.
+
+**Safety.** Edits change existing data, so they get stricter handling than captures.
+
+- The review screen shows the affected part of the tree before and after. Nothing changes until the user approves.
+- All operations from one input are applied in one transaction, and each is written to an `edit_log` table with the previous state, so any edit can be undone.
+- Hard deletion stays a manual action with its own confirmation.
+
+**What this phase adds.**
+
+- Contract: the new actions, plus `target_id`, `to_type`, `new_parent_id` and the `focus` input.
+- Store: an `apply` method for edit operations and the `edit_log` table.
+- Training data: examples for every action, mixed add-and-edit inputs, references with and without focus, and near-duplicate nodes where the wrong target is easy to pick.
+- Evaluation: a case type per action, with two new metrics: right target picked (95% or more) and edits applied to a wrong node (1% or less).
+
+**M6: Voice edits.** Done when you can restructure a seed tree by voice on the test page, undo any edit, and the edit metrics meet their targets on the quantized model.
+
+## Evaluation
+
+Two test sets judge the model. The development set is run after every change to the model, prompt or retrieval and guides everyday choices. The golden set of at least 500 hand-checked cases is the release gate and is run once per release candidate. The golden set starts mostly synthetic, written in the owner's speaking style. Real samples from his existing dictated chats and from the correction log replace synthetic cases over time, and every score is reported with the share of real cases behind it. A score on mostly synthetic cases is likely to overstate real accuracy. Each case in either set is a seed tree, an input text, and the expected output under the decision rules. Both sets cover the same case types.
+
+| Case type | Example input |
+| --- | --- |
+| Single item, existing project | "Book the scan for my wife" → task under Baby preparation |
+| Ongoing task with no project | "Pay the credit card bill" → task under a stream, not a new project |
+| Repeating task | "Pay the credit card bill every month on the 5th" → stream task with a monthly repeat |
+| Project or stream | "I need to keep track of the car's servicing" → new stream; "get the car serviced before the trip" → task or project |
+| List of unrelated items | Pregnancy, work, business, bank account in one breath |
+| Brain-dump that is one project | The credit card example |
+| Subtask under an existing task | "For the card comparison, check fuel cashback first" |
+| New project in an existing domain | "Start planning the SIO annual camp" |
+| New domain | Something unrelated to every existing area |
+| Duplicate | Says a task that already exists |
+| Too vague | "Work on my work" |
+| Self-correction | "Long-term… no, it's a project" |
+| Talk about the app | "I don't know how you'll save this" |
+| Dates and contexts | "Call the bank Monday at 11" |
+| Reminder | "Remind me at 5pm to send the invoice" |
+| Deadline | "The card comparison should be done before Friday" |
+| Waiting on a person | "Check the update from Mr X next Monday" |
+| Task dependency | "After the account is open, apply for the card" |
+| Unclear reference | "This should be done before Friday" with nothing to point at |
+| Question, not a capture | "What's due on Monday?" → intent `query`, no items |
+| Edit request | "Mark the bank task done" → intent `update`, no items |
+| Right parent missing from candidates | Retrieval misses the project → create new or ask, never a wrong parent |
+| Misheard name | "hike" in the transcript → the HYQE project |
+| Clarification round | Previous proposal + "it's for the business" → revised proposal |
+
+**Metrics** (targets are starting proposals, revisit after M2)
+
+- Valid output: 100%
+- Intent accuracy: 95% or more
+- Split accuracy (right number and boundaries of items): 90% or more
+- Placement accuracy (right parent and type): 85% or more
+- Date field accuracy (right field on the right item): 90% or more
+- Wrong new domains: 2% or less
+- Duplicates created when the item already exists: 5% or less
+- Stated vs suggested tasks kept apart: 90% or more
+- Questions asked when the input was clear: 5% or less
+- Questions missed when the input needed one: 10% or less
+- Latency and peak RAM, measured on a real phone in M2 and M5
+
+Scoring compares structure, not wording: parent, type, bucket, dates and people must match, while titles and notes are checked by hand on a sample. All scores come from the quantized GGUF file that would ship, run through llama.cpp with the grammar on. No golden case, and no tree used in one, appears in training data.
+
+A score of 100% is not the target. Some inputs are ambiguous even to a person, and the review screen exists to make the remaining errors cheap to fix.
+
+## Risks and open questions
+
+The biggest risk is that a phone-sized model can't structure long brain-dumps well enough. M2 benchmarks untuned models on a real phone to find that out before any fine-tuning or Flutter work.
+
+| Risk | Impact | Mitigation |
+| --- | --- | --- |
+| A 1.5B–3B model struggles with brain-dumps | Wrong trees, users stop trusting capture | Fine-tune on brain-dump examples; allow slow background processing for long inputs; the review screen catches errors |
+| Training labels are inconsistent or wrong | The model learns contradictory behaviour | Written decision rules; the answer is built before the sentence; three filters on every example |
+| Synthetic data doesn't sound like real speech | Good eval scores, poor real results | A speech style guide built from real dictated messages; real samples from existing chats and the correction log; speech-style errors added to synthetic inputs; corrections from `capture_log` |
+| The model is tuned to the golden set | The release score overstates real accuracy | A separate development set for everyday choices; the golden set runs once per release candidate |
+| The model learns to always pick a candidate, or the first one | Wrong parents whenever retrieval misses or ranks badly | Training candidates come from the real retrieval module, include misses and empty trees, and are shuffled |
+| The model asks too often | Capture feels slower than typing | Ask-examples are capped in training; unneeded questions are a tracked metric |
+| The model invents tasks or IDs | Items the user never said, links to nothing | Per-request grammar limited to candidate labels; `source_span` checked against the input |
+| Trained only on captures | Questions and edit requests get filed as tasks | Intent field, with non-capture examples in training |
+| The wrong base model is chosen | Weeks spent tuning a model that tops out early | Pilot fine-tune of each candidate before the full run |
+| Laptop speed hides phone limits | The model is too slow or too big on phones | M2 benchmarks untuned models on a real mid-range phone; M5 re-checks the fine-tuned model |
+| Quantization or a template mismatch lowers accuracy | The shipped model is worse than the tested one | All scores come from the quantized GGUF through llama.cpp, with the training chat template |
+| The cloud LLM's terms restrict training on its output | The model can't ship in a paid app | Check the terms before generating any data |
+| The speech recognizer mishears names (HYQE as "hike") | Retrieval misses the right project | Aliases on nodes and people; the user can add an alias from the review screen |
+| Embeddings miss names (HDFC, L1, SIO) | Wrong or duplicate placements | Hybrid search with FTS5; exact-name rule in the pre-pass |
+| The model over-creates domains and projects | A messy tree | Bias toward existing nodes; new domains always need confirmation |
+| Model license blocks commercial use | Can't ship in a paid app | Check licenses when picking the base model |
+| Prototype schema drifts from Sahai's real data model | Rework when porting | Map the schema to Sahai's existing Flutter data model in M0 |
+| Indian English and Malayalam-English mixing | Bad transcripts lead to bad output | Test speech input early; pick a multilingual embedding model |
+
+**Open questions**
+
+- [ ] Does Sahai's existing data model match Domain > Project or Stream > Task > Subtask exactly, or can levels nest deeper?
+- [ ] Can a task sit directly under a domain, or is it always inside a project or a stream?
+- [x] Do stream tasks repeat, for example a monthly bill?
+
+  Yes: daily, weekly, monthly or any other interval. See the time, people and dependencies part of the data model.
+- [x] Should tasks inside a project be able to repeat too?
+
+  No. Only stream tasks repeat.
+- [ ] Should marking done, rescheduling and handing a task to someone move from phase 2 into phase 1? In the owner's real dictated messages, most are updates to existing items and only a few add something new. Changing an item's time and handing it to a person are not in the output contract yet.
+- [ ] Is planning a timed day schedule part of this engine, or a separate feature?
+- [ ] Which base model: test 1.5B and 3B in M2 and decide from the numbers?
+- [ ] Which languages at launch: English only, or Malayalam-English mixing?
+- [ ] Which mid-range phone is the minimum target for the M2 and M5 benchmarks?
+- [ ] Which cloud LLM generates the synthetic data, what's the budget, and do its terms allow training a model for a paid product on its output?
+- [ ] Where does the prototype run: your laptop or your own server?
+- [ ] Which existing dictated chats can be exported as real samples, and how many messages do they hold?
+- [ ] Who hand-checks the golden cases and the 5% spot-check samples against the decision rules?
+
+## Path to the Flutter app
+
+The model files, prompt, grammar, schema and golden set carry over unchanged. Only the Python code around them gets rewritten in Dart, one module at a time behind the same interfaces. The STT module is replaced rather than ported: the app uses Android's built-in recognizer. Check which Flutter packages are actively maintained when porting.
+
+| Prototype piece | In the Flutter app |
+| --- | --- |
+| GGUF model + grammar + prompt | Same files, run through a llama.cpp binding for Flutter |
+| Embedding model | Same model, exported to ONNX or GGUF and run on-device |
+| SQLite + sqlite-vec + FTS5 | SQLite in Flutter with the vector extension, or ObjectBox vector search |
+| `rules.py`, `pipeline.py`, `validate.py` | Ported to Dart, tested against the same golden set |
+| Browser speech recognition | Android's on-device `SpeechRecognizer` through a Flutter speech plugin, with auto-restart on pauses |
+| Log scheduler | Android local notifications through a Flutter plugin |
+| Static review page | Flutter review screen |
+| `capture_log` | Local table; uploading corrections is opt-in only |
+
+On the phone, models load only when the capture screen opens and unload after about 30–60 seconds idle. Model files download after install, not inside the APK. Phones that can't run the model save the raw text to the Inbox for manual sorting.

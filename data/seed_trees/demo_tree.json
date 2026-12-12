@@ -1,0 +1,131 @@
+{
+  "name": "demo_tree",
+  "description": "Sample tree used by the starter cases. Invented data in the shape of a real user's tree.",
+  "tz": "Asia/Kolkata",
+  "nodes": [
+    {
+      "id": "D1",
+      "type": "domain",
+      "parent_id": null,
+      "title": "Personal",
+      "status": "open"
+    },
+    {
+      "id": "S1",
+      "type": "stream",
+      "parent_id": "D1",
+      "title": "Money admin",
+      "status": "open"
+    },
+    {
+      "id": "T88",
+      "type": "task",
+      "parent_id": "S1",
+      "title": "Open new bank account",
+      "status": "open"
+    },
+    {
+      "id": "T12",
+      "type": "task",
+      "parent_id": "S1",
+      "title": "Pay electricity bill",
+      "repeat": "FREQ=MONTHLY;BYMONTHDAY=10",
+      "due": "2027-01-10",
+      "status": "open"
+    },
+    {
+      "id": "P1",
+      "type": "project",
+      "parent_id": "D1",
+      "title": "Baby preparation",
+      "outcome": "Everything is ready before the baby arrives",
+      "status": "open"
+    },
+    {
+      "id": "T40",
+      "type": "task",
+      "parent_id": "P1",
+      "title": "Book hospital checkup",
+      "status": "open"
+    },
+    {
+      "id": "D2",
+      "type": "domain",
+      "parent_id": null,
+      "title": "PIH",
+      "aliases": [
+        "PAH"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "P2",
+      "type": "project",
+      "parent_id": "D2",
+      "title": "Server monitoring rollout",
+      "outcome": "Every server reports to the dashboard",
+      "status": "open"
+    },
+    {
+      "id": "T51",
+      "type": "task",
+      "parent_id": "P2",
+      "title": "Install the exporter on new servers",
+      "status": "open"
+    },
+    {
+      "id": "D3",
+      "type": "domain",
+      "parent_id": null,
+      "title": "Freelance",
+      "status": "open"
+    },
+    {
+      "id": "S2",
+      "type": "stream",
+      "parent_id": "D3",
+      "title": "Invoices",
+      "status": "open"
+    },
+    {
+      "id": "D4",
+      "type": "domain",
+      "parent_id": null,
+      "title": "HYQE",
+      "aliases": [
+        "hike",
+        "haiku"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "P3",
+      "type": "project",
+      "parent_id": "D4",
+      "title": "Phase 1 testing",
+      "outcome": "Phase 1 passes every test",
+      "status": "open"
+    },
+    {
+      "id": "T60",
+      "type": "task",
+      "parent_id": "P3",
+      "title": "Test login flow",
+      "status": "open"
+    },
+    {
+      "id": "IN",
+      "type": "inbox",
+      "parent_id": null,
+      "title": "Inbox",
+      "status": "open"
+    }
+  ],
+  "people": [
+    {
+      "id": "PE7",
+      "name": "Mr X",
+      "aliases": []
+    }
+  ]
+}
