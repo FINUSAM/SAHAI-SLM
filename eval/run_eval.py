@@ -1,6 +1,7 @@
 """Runs test cases through the pipeline and prints scores by case type.
 
     python -m eval.run_eval data/dev [--config config.yaml] [--json results.json]
+    python -m eval.run_eval data/dev --placer llamacpp --model qwen3-1.7b [--passes 2]
 
 Each case runs against a fresh copy of its seed tree, held in memory, with the modules that
 config.yaml picks. With `placer: mock` the scores only show that the harness works: the mock
@@ -20,7 +21,7 @@ from eval.cases import load_cases, tree_path
 from eval.score import CHECKS, score
 
 
-def run_case(engine: Engine, case: dict) -> dict[str, bool]:
+def run_case(engine: Engine, case: dict) -> tuple[dict[str, bool], dict]:
     previous = case.get("previous")
     result = engine.capture(
         text=case["input"],
@@ -30,22 +31,42 @@ def run_case(engine: Engine, case: dict) -> dict[str, bool]:
         previous=from_dict(Proposal, previous) if previous else None,
         answers=case.get("answers"),
     )
-    return score(case["expected"], to_dict(result.checked.proposal))
+    actual = to_dict(result.checked.proposal)
+    stats = getattr(engine.placer, "stats", None)
+    detail = {
+        "proposal": actual,
+        "flags": [to_dict(f) for f in result.checked.flags],
+        "stats": to_dict(stats) if stats is not None else None,
+    }
+    return score(case["expected"], actual), detail
 
 
-def run_all(cases: list[dict], config_path: str | None = None) -> list[dict]:
-    """Score every case. Returns one row per case: id, case_type, checks, passed."""
+def run_all(
+    cases: list[dict], config_path: str | None = None, placer: ModuleChoice | None = None
+) -> list[dict]:
+    """Score every case. Returns one row per case: id, case_type, checks, passed, detail.
+
+    `placer` replaces the placer config.yaml picks. A model is loaded once and shared by the
+    engines of all seed trees.
+    """
     engines: dict[str, Engine] = {}
+    shared_placer = None
     rows = []
     for case in cases:
         if case["tree"] not in engines:
             config = load_config(config_path)
             config.modules["store"] = ModuleChoice(use="memory")  # never touch the real database
+            if placer is not None:
+                config.modules["placer"] = placer
             config.seed_tree = str(tree_path(case["tree"]))
-            engines[case["tree"]] = build_engine(config)
-        checks = run_case(engines[case["tree"]], case)
+            engine = build_engine(config, placer=shared_placer)
+            shared_placer = engine.placer
+            engines[case["tree"]] = engine
+        checks, detail = run_case(engines[case["tree"]], case)
         rows.append({"id": case["id"], "case_type": case["case_type"], "checks": checks,
-                     "passed": all(checks.values())})  # fmt: skip
+                     "passed": all(checks.values()), **detail})  # fmt: skip
+        print(f"{case['id']:<6} {'pass' if rows[-1]['passed'] else 'FAIL'}  "
+              + " ".join(k for k, v in checks.items() if not v), flush=True)  # fmt: skip
     return rows
 
 
@@ -80,12 +101,32 @@ def main() -> None:
     parser.add_argument("folder", nargs="?", default="data/dev")
     parser.add_argument("--config", default=None)
     parser.add_argument("--json", default=None, help="also write one row per case to this file")
+    parser.add_argument("--placer", default=None, help="mock or llamacpp; default: config.yaml")
+    parser.add_argument("--model", default=None, help="with --placer llamacpp")
+    parser.add_argument("--passes", type=int, default=None, help="1 or 2")
+    parser.add_argument("--only", default=None, help="comma-separated case IDs")
     args = parser.parse_args()
-    rows = run_all(load_cases(args.folder), args.config)
-    print(report(rows, load_config(args.config).modules["placer"].use))
+    cases = load_cases(args.folder)
+    if args.only:
+        wanted = set(args.only.split(","))
+        cases = [c for c in cases if c["id"] in wanted]
+    placer = None
+    if args.placer or args.model or args.passes:
+        placer = load_config(args.config).modules["placer"]
+        placer = ModuleChoice(use=args.placer or placer.use, options=dict(placer.options))
+        if args.model:
+            placer.options["model"] = args.model
+        if args.passes:
+            placer.options["passes"] = args.passes
+    rows = run_all(cases, args.config, placer)
+    name = placer.use if placer else load_config(args.config).modules["placer"].use
+    print(report(rows, name))
     if args.json:
+        options = placer.options if placer else load_config(args.config).modules["placer"].options
+        run = {"placer": name, "model": options.get("model") if name == "llamacpp" else None,
+               "passes": int(options.get("passes", 1)), "rows": rows}  # fmt: skip
         with open(args.json, "w") as f:
-            json.dump(rows, f, indent=2)
+            json.dump(run, f, indent=1)
 
 
 if __name__ == "__main__":

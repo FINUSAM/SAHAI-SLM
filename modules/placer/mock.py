@@ -6,6 +6,7 @@ thing: it files the whole text as a single item in the Inbox, for the user to so
 """
 
 import json
+from datetime import datetime
 from pathlib import Path
 
 from core.types import INBOX_ID, Candidates, CaptureRecord, Hints, Item, Proposal, from_dict
@@ -32,6 +33,8 @@ class MockPlacer:
         text: str,
         hints: Hints,
         candidates: Candidates,
+        now: datetime,
+        tz: str,
         examples: list[CaptureRecord] = (),
         previous: Proposal | None = None,
         answers: dict[str, str] | None = None,

@@ -1,6 +1,7 @@
 # Picks one implementation for each module. core/pipeline.py reads this and wires them together.
-# M1: real embeddings and hybrid search. The rules module, the placer and the validator are
-# still stand-ins (M2). Download the embedding model first: make models
+# M2: real rules, retrieval and validation. The placer stays on mock here so `make run` and
+# `make eval` work without a 1-2 GB model; switch to llamacpp to use one. Download the
+# embedding model first: make models
 
 db_path: data/sahai.db                      # created by `make run` if missing
 seed_tree: data/seed_trees/demo_tree.json   # loaded into a new database
@@ -10,8 +11,9 @@ modules:
   store:
     use: sqlite            # sqlite | memory
   rules:
-    use: fake              # fake: replays the rules_hints written in the case files
-    cases: data/dev
+    use: default           # default: dates, repeats, contexts and names in plain code
+                           # fake: replays the rules_hints written in the case files
+    cases: data/dev        # read by fake only
   embedder:
     use: onnx              # onnx: a model from modules/embedder/known_models.py | fake: no model
     model: multilingual-e5-small
@@ -23,8 +25,13 @@ modules:
     done_days: 14          # a done item is still offered this many days after it was done
   placer:
     use: mock              # mock: replays the expected answer of a known case, else one Inbox item
-    cases: data/dev
+                           # llamacpp: a language model from modules/placer/known_models.py
+    cases: data/dev        # read by mock only
+    model: qwen3-1.7b      # llamacpp only; download first: make llm MODEL=qwen3-1.7b
+    passes: 1              # 2: the model splits the message first, each part is retrieved
+    n_ctx: 8192            # llamacpp only: context length in tokens
+    threads: 4             # llamacpp only: CPU threads
   validator:
-    use: passthrough       # passthrough: checks nothing, flags nothing
+    use: default           # default: the validation rules in docs/SPEC.md | passthrough: none
   scheduler:
     use: fake              # fake: remembers what it was asked to schedule

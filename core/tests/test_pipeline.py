@@ -83,8 +83,42 @@ def test_known_names_cover_titles_people_and_aliases():
 
 
 def test_an_implementation_that_does_not_exist_yet_is_a_clear_error():
-    with pytest.raises(ValueError, match="placer: llamacpp"):
-        build_engine(config(placer=ModuleChoice("llamacpp")))
+    with pytest.raises(ValueError, match="placer: magic"):
+        build_engine(config(placer=ModuleChoice("magic")))
+
+
+def test_config_yaml_uses_the_real_rules_and_validator():
+    cfg = load_config("config.yaml")
+    assert (cfg.modules["rules"].use, cfg.modules["validator"].use) == ("default", "default")
+
+
+def test_two_passes_retrieve_once_per_part():
+    engine = build_engine(config(placer=ModuleChoice("mock", {"cases": "data/dev", "passes": 2})))
+    asked = []
+
+    class Splitting:
+        def __init__(self, inner):
+            self.inner = inner
+
+        def split(self, text):
+            return ["buy a crib", "pay the electricity bill"]
+
+        def propose(self, *args, **kwargs):
+            return self.inner.propose(*args, **kwargs)
+
+    class Counting:
+        def __init__(self, inner):
+            self.inner = inner
+
+        def candidates(self, text, hints, now):
+            asked.append(text)
+            return self.inner.candidates(text, hints, now)
+
+    engine.placer, engine.retriever = Splitting(engine.placer), Counting(engine.retriever)
+    assert engine.passes == 2
+    engine.capture("buy a crib and pay the electricity bill", NOW, "Asia/Kolkata")
+    assert asked == ["buy a crib and pay the electricity bill", "buy a crib",
+                     "pay the electricity bill"]  # fmt: skip
 
 
 def test_a_new_database_gets_the_seed_tree_once(tmp_path):

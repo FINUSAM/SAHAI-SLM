@@ -31,10 +31,13 @@ from modules.embedder.interface import Embedder
 from modules.embedder.known_models import KNOWN_MODELS
 from modules.embedder.onnx import OnnxEmbedder
 from modules.placer.interface import Placer
+from modules.placer.known_models import KNOWN_LLMS
+from modules.placer.llamacpp import LlamaCppPlacer, fixed_prompt_tokens
 from modules.placer.mock import MockPlacer
 from modules.retrieval.fake import OfferEverything
 from modules.retrieval.hybrid import HybridRetriever, Settings
 from modules.retrieval.interface import Retriever
+from modules.rules.default import DefaultRules
 from modules.rules.fake import FakeRules
 from modules.rules.interface import RulesEngine
 from modules.scheduler.fake import FakeScheduler
@@ -42,6 +45,7 @@ from modules.scheduler.interface import Scheduler
 from modules.store.interface import Store
 from modules.store.memory_store import MemoryStore
 from modules.store.sqlite_store import SqliteStore
+from modules.validator.default import DefaultValidator
 from modules.validator.interface import Validator
 from modules.validator.passthrough import Passthrough
 
@@ -65,6 +69,7 @@ class Engine:
     placer: Placer
     validator: Validator
     scheduler: Scheduler
+    passes: int = 1  # 2: the placer splits the message first (config: placer: passes)
 
     # --- capture ---
 
@@ -87,12 +92,17 @@ class Engine:
         hints = self.rules.hints(
             everything_said, self.known_names(), self.store.contexts(), now, tz
         )
-        if candidate_ids is None:
-            candidates = self.retriever.candidates(everything_said, hints, now)
-        else:
+        if candidate_ids is not None:
             candidates = self.fixed_candidates(candidate_ids)
-        proposal = self.placer.propose(text, hints, candidates, [], previous, answers)
-        checked = self.validator.check(proposal, everything_said, hints, candidates, now)
+        elif self.passes == 2 and hasattr(self.placer, "split"):
+            # Two passes: the model cuts the message into parts, and each part gets its own
+            # retrieval, so a long message with several items finds a parent for each.
+            parts = [everything_said, *self.placer.split(text)]
+            candidates = _merge([self.retriever.candidates(p, hints, now) for p in parts])
+        else:
+            candidates = self.retriever.candidates(everything_said, hints, now)
+        proposal = self.placer.propose(text, hints, candidates, now, tz, [], previous, answers)
+        checked = self.validator.check(proposal, everything_said, hints, candidates, now, tz)
         return CaptureResult(text=text, hints=hints, candidates=candidates, checked=checked)
 
     def known_names(self) -> list[KnownName]:
@@ -163,8 +173,36 @@ def embedding_models() -> list[str]:
     return list(KNOWN_MODELS)
 
 
-def build_engine(config: Config, store: Store | None = None) -> Engine:
-    """Build an engine from the config. Pass `store` to reuse one that is already open."""
+def language_models() -> list[str]:
+    """The names config.yaml may give under `placer: model:`."""
+    return list(KNOWN_LLMS)
+
+
+def language_model_file(name: str) -> str:
+    return KNOWN_LLMS[name].file
+
+
+def language_model_prefix_tokens(name: str) -> int:
+    """Tokens in the fixed part of the placer's prompt, for the phone benchmark."""
+    return fixed_prompt_tokens(name)
+
+
+def _merge(found: list[Candidates]) -> Candidates:
+    """One candidate list from several retrievals: each node once, with its best score."""
+    best: dict[str, Hit] = {}
+    for candidates in found:
+        for hit in candidates.nodes:
+            if hit.node.id not in best or hit.score > best[hit.node.id].score:
+                best[hit.node.id] = hit
+    people = {p.id: p for candidates in found for p in candidates.people}
+    return Candidates(nodes=list(best.values()), people=list(people.values()))
+
+
+def build_engine(
+    config: Config, store: Store | None = None, placer: Placer | None = None
+) -> Engine:
+    """Build an engine from the config. Pass `store` or `placer` to reuse one already built
+    (a language model takes seconds to load and a gigabyte or more of memory)."""
     store = store or _build_store(config)
     embedder = _build_embedder(config)
     return Engine(
@@ -172,9 +210,10 @@ def build_engine(config: Config, store: Store | None = None) -> Engine:
         rules=_build_rules(config),
         embedder=embedder,
         retriever=_build_retriever(config, store, embedder),
-        placer=_build_placer(config),
+        placer=placer or _build_placer(config),
         validator=_build_validator(config),
         scheduler=_build_scheduler(config),
+        passes=int(config.modules["placer"].options.get("passes", 1)),
     )
 
 
@@ -199,7 +238,9 @@ def _build_rules(config: Config) -> RulesEngine:
     if choice.use == "fake":
         cases = choice.options.get("cases")
         return FakeRules.from_case_files(cases) if cases else FakeRules()
-    raise _unknown("rules", choice.use, ["fake"])
+    if choice.use == "default":
+        return DefaultRules()
+    raise _unknown("rules", choice.use, ["default", "fake"])
 
 
 def _build_embedder(config: Config) -> Embedder:
@@ -225,14 +266,19 @@ def _build_placer(config: Config) -> Placer:
     if choice.use == "mock":
         cases = choice.options.get("cases")
         return MockPlacer.from_case_files(cases) if cases else MockPlacer()
-    raise _unknown("placer", choice.use, ["mock"])
+    if choice.use == "llamacpp":
+        options = {k: v for k, v in choice.options.items() if k not in ("passes", "cases")}
+        return LlamaCppPlacer(**options)
+    raise _unknown("placer", choice.use, ["llamacpp", "mock"])
 
 
 def _build_validator(config: Config) -> Validator:
     choice = config.modules["validator"]
     if choice.use == "passthrough":
         return Passthrough()
-    raise _unknown("validator", choice.use, ["passthrough"])
+    if choice.use == "default":
+        return DefaultValidator()
+    raise _unknown("validator", choice.use, ["default", "passthrough"])
 
 
 def _build_scheduler(config: Config) -> Scheduler:

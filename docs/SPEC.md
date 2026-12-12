@@ -72,7 +72,7 @@ The engine is split into small modules, each behind one interface, so any implem
 | Module | Takes → gives | Prototype implementation | Flutter implementation |
 | --- | --- | --- | --- |
 | `stt` | audio → text | Browser speech recognition in the test page; optional local Whisper for accent tests | Android built-in `SpeechRecognizer` via a Flutter plugin |
-| `rules` | text, known names (each with its ID and aliases), time zone → hints (resolved dates, repeat rules, contexts, name matches) | Python: dateparser + patterns | Dart port |
+| `rules` | text, known names (each with its ID and aliases), time zone → hints (resolved dates, repeat rules, contexts, name matches) | Python: own patterns, no date library, so the Dart port can match it exactly | Dart port |
 | `embedder` | texts → vectors | Small multilingual embedding model | Same model via ONNX Runtime |
 | `store` | nodes, people, searches, capture logs | SQLite + sqlite-vec + FTS5 | Same schema in Flutter SQLite |
 | `retrieval` | text, hints → candidates (nodes and people) | Hybrid merge, active-only filter, top-k per level (uses `embedder` + `store`) | Dart port |
@@ -139,14 +139,17 @@ class Retriever(Protocol):        # modules/retrieval
 
 class Placer(Protocol):           # modules/placer
     def propose(self, text: str, hints: Hints, candidates: Candidates,
+                now: datetime, tz: str,                      # shown to the model
                 examples: list[CaptureRecord] = (),          # similar past corrections
                 previous: Proposal | None = None,            # set when answering a clarification
                 answers: dict[str, str] | None = None) -> Proposal: ...
+    # The llama.cpp placer also has split(text) -> list[str], used when config sets passes: 2.
 
 class Validator(Protocol):        # modules/validator
     def check(self, proposal: Proposal, text: str, hints: Hints, candidates: Candidates,
-              now: datetime) -> CheckedProposal: ...         # the corrected proposal plus a list of flags
-    # hints, candidates and now are needed for the checks on dates, IDs and type rules.
+              now: datetime, tz: str) -> CheckedProposal: ... # the corrected proposal plus a list of flags
+    # hints, candidates, now and tz are needed for the checks on dates, IDs and type rules.
+    # tz: dates are local, so "in the past" is judged in the user's time zone.
 
 class Scheduler(Protocol):        # modules/scheduler — outside the core, like stt
     def schedule(self, node_id: str, at: datetime, kind: str) -> None: ...  # kind: remind | follow_up | due | start
@@ -346,7 +349,7 @@ The stack is chosen so the parts that will run on the phone are the same here: G
 | Base model candidates | Small open instruct models, 1.5B–3B (e.g. Qwen, Llama 3.x small, Gemma); pick after the baseline test |
 | Embeddings | multilingual-e5-small (MIT), 384 dims, run with ONNX Runtime on the laptop as on the phone. Chosen in M1 over paraphrase-multilingual-MiniLM-L12-v2 and granite-embedding-97m-multilingual-r2 (both Apache-2.0): all three found every needed item in the development cases, and e5-small missed the fewest under stress |
 | Storage | SQLite + sqlite-vec + FTS5 |
-| Date parsing | dateparser, in the user's timezone |
+| Date parsing | Own patterns (`modules/rules/dates.py`, `repeats.py`), in the user's time zone. dateparser was planned; it was dropped in M2 because its results could not be reproduced in Dart |
 | Fine-tuning | LoRA via PEFT or Unsloth, export to GGUF, quantize to Q4 |
 | Frontend | Static HTML + JS page, browser speech recognition for the mic |
 | Packaging | Docker Compose |

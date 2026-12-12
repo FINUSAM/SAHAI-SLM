@@ -19,4 +19,5 @@ class Validator(Protocol):
         hints: Hints,
         candidates: Candidates,
         now: datetime,
+        tz: str,
     ) -> CheckedProposal: ...

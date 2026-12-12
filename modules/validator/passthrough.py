@@ -16,5 +16,6 @@ class Passthrough:
         hints: Hints,
         candidates: Candidates,
         now: datetime,
+        tz: str,
     ) -> CheckedProposal:
         return CheckedProposal(proposal=proposal, flags=[])

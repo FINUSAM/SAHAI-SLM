@@ -1,5 +1,6 @@
 # Sahai Capture Engine prototype. Needs uv (https://docs.astral.sh/uv/).
-.PHONY: setup models test lint check-cases coverage review run eval eval-retrieval
+.PHONY: setup models llm test lint check-cases coverage review run eval eval-retrieval \
+	eval-model bench-sizes
 
 PY := uv run --quiet python
 
@@ -11,6 +12,12 @@ MODEL ?= multilingual-e5-small
 
 models:           ## download the embedding model (about 470 MB) into models/embed; MODEL=... or --all
 	$(PY) -m modules.embedder.download $(MODEL)
+
+LLM ?= qwen3-1.7b
+PASSES ?= 1
+
+llm:              ## download a language model (1.3-2.3 GB) into models/llm; LLM=... or LLM=--all
+	$(PY) -m modules.placer.download $(LLM)
 
 test: lint check-cases   ## lint, check the cases, run the tests
 	uv run --quiet pytest
@@ -35,3 +42,11 @@ eval:             ## run the dev cases through the pipeline and print scores by 
 
 eval-retrieval:   ## M1 check: is every ID each answer needs among the candidates? ARGS=--all-models
 	$(PY) -m eval.retrieval_eval data/dev --misses $(ARGS)
+
+eval-model:       ## M2: the dev cases with a real model; LLM=qwen3-1.7b PASSES=1 (30-90 min on 4 cores)
+	mkdir -p results/m2
+	$(PY) -m eval.run_eval data/dev --placer llamacpp --model $(LLM) --passes $(PASSES) \
+		--json results/m2/$(LLM)_$(PASSES)pass.json
+
+bench-sizes:      ## M2: write bench/phone/sizes.env from the eval-model results
+	$(PY) -m eval.bench_sizes results/m2/*_1pass.json
