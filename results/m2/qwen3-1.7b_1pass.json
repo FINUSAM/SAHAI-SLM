@@ -43,7 +43,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "c22",
@@ -84,7 +85,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c23",
@@ -126,7 +128,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c24",
@@ -175,7 +178,14 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "needs_confirmation",
+     "message": "New domain: New area.",
+     "ref": "new_1"
+    }
+   ]
   },
   {
    "id": "c25",
@@ -216,7 +226,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c26",
@@ -257,7 +268,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c27",
@@ -304,7 +316,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "needs_confirmation",
+     "message": "New person: PIH."
+    }
+   ]
   },
   {
    "id": "c28",
@@ -345,7 +363,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c29",
@@ -390,7 +409,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "sent_to_inbox",
+     "message": "The proposal did not match the output format. The text was put in the Inbox."
+    }
+   ]
   },
   {
    "id": "c30",
@@ -431,7 +456,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "c31",
@@ -467,7 +493,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "c32",
@@ -512,7 +539,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "sent_to_inbox",
+     "message": "The proposal did not match the output format. The text was put in the Inbox."
+    }
+   ]
   },
   {
    "id": "c33",
@@ -549,7 +582,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c34",
@@ -591,7 +625,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c35",
@@ -625,7 +660,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c36",
@@ -667,7 +703,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "needs_confirmation",
+     "message": "New person: Mr X."
+    }
+   ]
   },
   {
    "id": "c37",
@@ -694,7 +736,7 @@
       "source_span": "I have given the login flow testing to Faiz",
       "parent_id": "P3",
       "title": "Test login flow",
-      "gtd_bucket": "next_action",
+      "gtd_bucket": "waiting_for",
       "is_suggested": false,
       "waiting_on_ref": "person_1"
      }
@@ -723,7 +765,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "needs_confirmation",
+     "message": "New person: Faiz."
+    }
+   ]
   },
   {
    "id": "c38",
@@ -760,7 +808,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "c39",
@@ -810,7 +859,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c40",
@@ -850,7 +900,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c41",
@@ -887,7 +938,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c42",
@@ -932,7 +984,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "sent_to_inbox",
+     "message": "The proposal did not match the output format. The text was put in the Inbox."
+    }
+   ]
   },
   {
    "id": "c43",
@@ -973,7 +1031,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "e01",
@@ -1013,7 +1072,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "s01",
@@ -1050,7 +1110,7 @@
       "source_span": "Bakery > Open second counter at Karama > Apply for the trade licence amendment > Collect a copy of the tenancy contract",
       "parent_ref": "new_1",
       "title": "Collect tenancy contract",
-      "gtd_bucket": "waiting_for",
+      "gtd_bucket": "next_action",
       "is_suggested": true
      },
      {
@@ -1101,7 +1161,29 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "link_not_applied",
+     "message": "Karama counter was not named in the input.",
+     "ref": "new_2"
+    },
+    {
+     "code": "link_not_applied",
+     "message": "Al Noor was not named in the input.",
+     "ref": "new_3"
+    },
+    {
+     "code": "marked_suggested",
+     "message": "Its words are not in the input.",
+     "ref": "new_1"
+    },
+    {
+     "code": "marked_suggested",
+     "message": "Its words are not in the input.",
+     "ref": "new_2"
+    }
+   ]
   },
   {
    "id": "s02",
@@ -1138,7 +1220,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "s03",
@@ -1215,7 +1298,24 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "link_not_applied",
+     "message": "Mr Menon was not named in the input.",
+     "ref": "new_1"
+    },
+    {
+     "code": "link_not_applied",
+     "message": "Mr Menon was not named in the input.",
+     "ref": "new_2"
+    },
+    {
+     "code": "marked_suggested",
+     "message": "Its words are not in the input.",
+     "ref": "new_2"
+    }
+   ]
   },
   {
    "id": "s04",
@@ -1257,7 +1357,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "s05",
@@ -1284,7 +1385,7 @@
       "source_span": "Rashid will send the tile samples on Tuesday",
       "parent_id": "S3",
       "title": "Get tile samples from Rashid",
-      "gtd_bucket": "waiting_for",
+      "gtd_bucket": "next_action",
       "is_suggested": false,
       "follow_up_at": "2026-12-15T09:00"
      }
@@ -1303,7 +1404,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "needs_confirmation",
+     "message": "New person: Rashid."
+    }
+   ]
   },
   {
    "id": "s06",
@@ -1339,7 +1446,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "s07",
@@ -1404,7 +1512,14 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "marked_suggested",
+     "message": "Its words are not in the input.",
+     "ref": "new_3"
+    }
+   ]
   },
   {
    "id": "b01",
@@ -1444,7 +1559,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b02",
@@ -1484,7 +1600,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b03",
@@ -1494,7 +1611,7 @@
     "intent": true,
     "split": true,
     "placement": true,
-    "fields": true,
+    "fields": false,
     "dates": true,
     "people": false,
     "suggested": true,
@@ -1511,7 +1628,7 @@
       "source_span": "for hi Q website relaunch I have to get the domain pointing to the new host",
       "parent_id": "P18",
       "title": "Get domain pointing to new host",
-      "gtd_bucket": "next_action",
+      "gtd_bucket": "waiting_for",
       "is_suggested": false,
       "waiting_on_ref": "person_1"
      }
@@ -1540,7 +1657,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "needs_confirmation",
+     "message": "New person: hi Q."
+    }
+   ]
   },
   {
    "id": "b04",
@@ -1581,7 +1704,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b05",
@@ -1618,7 +1742,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b06",
@@ -1659,7 +1784,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b07",
@@ -1687,7 +1813,7 @@
       "parent_id": "S2",
       "title": "Renew car insurance",
       "notes": "Need to renew car insurance",
-      "gtd_bucket": "next_action",
+      "gtd_bucket": "waiting_for",
       "is_suggested": false,
       "waiting_on_ref": "person_1"
      }
@@ -1716,7 +1842,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "needs_confirmation",
+     "message": "New person: insurance."
+    }
+   ]
   },
   {
    "id": "b08",
@@ -1743,7 +1875,7 @@
       "source_span": "I booked the eye test",
       "parent_id": "S3",
       "title": "Book the eye test",
-      "gtd_bucket": "waiting_for",
+      "gtd_bucket": "next_action",
       "is_suggested": false
      }
     ]
@@ -1762,7 +1894,14 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "link_not_applied",
+     "message": "P1 was not named in the input.",
+     "ref": "new_1"
+    }
+   ]
   },
   {
    "id": "b09",
@@ -1834,7 +1973,19 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "marked_suggested",
+     "message": "Its words are not in the input.",
+     "ref": "new_2"
+    },
+    {
+     "code": "marked_suggested",
+     "message": "Its words are not in the input.",
+     "ref": "new_3"
+    }
+   ]
   },
   {
    "id": "b10",
@@ -1874,7 +2025,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b11",
@@ -1911,7 +2063,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b12",
@@ -1953,7 +2106,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b13",
@@ -1990,7 +2144,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b14",
@@ -2032,7 +2187,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "needs_confirmation",
+     "message": "New person: Faiz."
+    }
+   ]
   },
   {
    "id": "b15",
@@ -2077,7 +2238,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "sent_to_inbox",
+     "message": "The proposal did not match the output format. The text was put in the Inbox."
+    }
+   ]
   },
   {
    "id": "b16",
@@ -2120,7 +2287,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b17",
@@ -2167,7 +2335,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "needs_confirmation",
+     "message": "New person: Shereef."
+    }
+   ]
   },
   {
    "id": "b18",
@@ -2177,13 +2351,13 @@
     "intent": true,
     "split": true,
     "placement": true,
-    "fields": false,
+    "fields": true,
     "dates": true,
     "people": true,
     "suggested": true,
     "questions": true
    },
-   "passed": false,
+   "passed": true,
    "proposal": {
     "intent": "capture",
     "items": [
@@ -2194,7 +2368,7 @@
       "source_span": "Imran from the kitchen studio will send the countertop samples",
       "parent_id": "P20",
       "title": "Get countertop samples",
-      "gtd_bucket": "next_action",
+      "gtd_bucket": "waiting_for",
       "is_suggested": false,
       "waiting_on_ref": "person_1"
      }
@@ -2223,7 +2397,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "needs_confirmation",
+     "message": "New person: Imran."
+    }
+   ]
   },
   {
    "id": "b19",
@@ -2263,7 +2443,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b20",
@@ -2305,7 +2486,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b21",
@@ -2347,7 +2529,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b22",
@@ -2388,7 +2571,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b23",
@@ -2429,7 +2613,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b24",
@@ -2467,7 +2652,7 @@
       "source_span": "book a venue",
       "parent_ref": "new_1",
       "title": "Book the venue",
-      "gtd_bucket": "waiting_for",
+      "gtd_bucket": "next_action",
       "is_suggested": false
      },
      {
@@ -2495,7 +2680,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "needs_confirmation",
+     "message": "New person: hike."
+    }
+   ]
   },
   {
    "id": "b25",
@@ -2535,7 +2726,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b26",
@@ -2575,7 +2767,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b27",
@@ -2623,7 +2816,7 @@
       "source_span": "ask Fortinet for a demo of the firewall",
       "parent_ref": "new_1",
       "title": "Ask Fortinet for a firewall demo",
-      "gtd_bucket": "waiting_for",
+      "gtd_bucket": "next_action",
       "is_suggested": false
      },
      {
@@ -2675,7 +2868,22 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "needs_confirmation",
+     "message": "New person: Ayesha."
+    },
+    {
+     "code": "needs_confirmation",
+     "message": "New person: Fortinet."
+    },
+    {
+     "code": "marked_suggested",
+     "message": "Its words are not in the input.",
+     "ref": "new_4"
+    }
+   ]
   },
   {
    "id": "b28",
@@ -2831,7 +3039,27 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "needs_confirmation",
+     "message": "New person: laptop refresh."
+    },
+    {
+     "code": "needs_confirmation",
+     "message": "New person: team."
+    },
+    {
+     "code": "needs_confirmation",
+     "message": "New domain: House.",
+     "ref": "new_1"
+    },
+    {
+     "code": "needs_confirmation",
+     "message": "New domain: PIH.",
+     "ref": "new_2"
+    }
+   ]
   },
   {
    "id": "b29",
@@ -2872,7 +3100,8 @@
     "attempts": 2,
     "fell_back": true
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b30",
@@ -2908,7 +3137,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b32",
@@ -2918,7 +3148,7 @@
     "intent": true,
     "split": true,
     "placement": true,
-    "fields": false,
+    "fields": true,
     "dates": false,
     "people": true,
     "suggested": true,
@@ -2935,7 +3165,7 @@
       "source_span": "remind me on Monday at 10 to send the payslips to the bank for the car loan",
       "parent_id": "P1",
       "title": "Send payslips to bank for car loan",
-      "gtd_bucket": "calendar",
+      "gtd_bucket": "next_action",
       "is_suggested": false,
       "follow_up_at": "2026-12-14T10:00"
      }
@@ -2949,7 +3179,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b33",
@@ -2991,7 +3222,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b34",
@@ -3032,7 +3264,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b35",
@@ -3074,7 +3307,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b36",
@@ -3115,7 +3349,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b37",
@@ -3142,7 +3377,7 @@
       "source_span": "the store screenshots Nisha will do them now",
       "parent_id": "S13",
       "title": "Do the store screenshots",
-      "gtd_bucket": "next_action",
+      "gtd_bucket": "waiting_for",
       "is_suggested": false,
       "waiting_on": "PE7"
      }
@@ -3161,7 +3396,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "needs_confirmation",
+     "message": "New person: Nisha."
+    }
+   ]
   },
   {
    "id": "b40",
@@ -3202,7 +3443,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b41",
@@ -3238,7 +3480,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b42",
@@ -3274,7 +3517,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b43",
@@ -3320,7 +3564,14 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": [
+    {
+     "code": "link_not_applied",
+     "message": "P1 was not named in the input.",
+     "ref": "new_1"
+    }
+   ]
   },
   {
    "id": "b44",
@@ -3389,7 +3640,14 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "marked_suggested",
+     "message": "Its words are not in the input.",
+     "ref": "new_3"
+    }
+   ]
   },
   {
    "id": "b45",
@@ -3416,7 +3674,7 @@
       "source_span": "Hiba's tuition is going to be an ongoing thing so keep track of it separately",
       "parent_id": "S6",
       "title": "Track Hiba's tuition",
-      "gtd_bucket": "inbox",
+      "gtd_bucket": "next_action",
       "is_suggested": true
      }
     ]
@@ -3429,7 +3687,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b47",
@@ -3491,7 +3750,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b48",
@@ -3531,7 +3791,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b49",
@@ -3573,7 +3834,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b53",
@@ -3614,7 +3876,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b54",
@@ -3659,7 +3922,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "sent_to_inbox",
+     "message": "The proposal did not match the output format. The text was put in the Inbox."
+    }
+   ]
   },
   {
    "id": "b55",
@@ -3686,7 +3955,7 @@
       "source_span": "the tenant says the bathroom door lock is broken",
       "parent_id": "P11",
       "title": "Fix the bathroom door lock",
-      "gtd_bucket": "next_action",
+      "gtd_bucket": "waiting_for",
       "is_suggested": false,
       "waiting_on_ref": "person_1"
      }
@@ -3715,7 +3984,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "needs_confirmation",
+     "message": "New person: Tenant."
+    }
+   ]
   },
   {
    "id": "b56",
@@ -3761,7 +4036,14 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "link_not_applied",
+     "message": "P1 was not named in the input.",
+     "ref": "new_1"
+    }
+   ]
   },
   {
    "id": "b57",
@@ -3801,7 +4083,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b58",
@@ -3828,7 +4111,7 @@
       "source_span": "Joseph will look after fixing the geyser at the flat",
       "parent_id": "P20",
       "title": "Fix the geyser at the flat",
-      "gtd_bucket": "next_action",
+      "gtd_bucket": "waiting_for",
       "is_suggested": false,
       "waiting_on": "PE8"
      }
@@ -3847,7 +4130,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "needs_confirmation",
+     "message": "New person: Joseph."
+    }
+   ]
   },
   {
    "id": "b59",
@@ -3911,7 +4200,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "needs_confirmation",
+     "message": "New person: Faiz."
+    }
+   ]
   },
   {
    "id": "b60",
@@ -3951,7 +4246,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b61",
@@ -3991,7 +4287,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b62",
@@ -4018,7 +4315,7 @@
       "source_span": "need to get the kids doctor sorted before the delivery",
       "parent_id": "S6",
       "title": "Sort out the kids doctor",
-      "gtd_bucket": "waiting_for",
+      "gtd_bucket": "next_action",
       "is_suggested": false
      }
     ]
@@ -4037,7 +4334,14 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "link_not_applied",
+     "message": "Uppa was not named in the input.",
+     "ref": "new_1"
+    }
+   ]
   },
   {
    "id": "b63",
@@ -4083,7 +4387,14 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": [
+    {
+     "code": "link_not_applied",
+     "message": "Lena was not named in the input.",
+     "ref": "new_1"
+    }
+   ]
   },
   {
    "id": "b64",
@@ -4110,7 +4421,7 @@
       "source_span": "the wife's name is added to the medical insurance",
       "parent_id": "S2",
       "title": "Add wife's name to medical insurance",
-      "gtd_bucket": "next_action",
+      "gtd_bucket": "waiting_for",
       "is_suggested": false,
       "waiting_on_ref": "person_1"
      }
@@ -4139,7 +4450,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "needs_confirmation",
+     "message": "New person: insurance."
+    }
+   ]
   },
   {
    "id": "b65",
@@ -4185,7 +4502,14 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "link_not_applied",
+     "message": "Unknown was not named in the input.",
+     "ref": "new_1"
+    }
+   ]
   },
   {
    "id": "b66",
@@ -4284,7 +4608,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b67",
@@ -4311,7 +4636,7 @@
       "source_span": "Faiz is ordering the extra disks for the backups",
       "parent_id": "P2",
       "title": "Order extra disks for backups",
-      "gtd_bucket": "next_action",
+      "gtd_bucket": "waiting_for",
       "is_suggested": false,
       "waiting_on": "PE1"
      }
@@ -4330,7 +4655,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "needs_confirmation",
+     "message": "New person: Faiz."
+    }
+   ]
   },
   {
    "id": "b68",
@@ -4366,7 +4697,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b69",
@@ -4403,7 +4735,7 @@
       "source_span": "transfer the broadband connection",
       "parent_id": "IN",
       "title": "Transfer the broadband connection",
-      "gtd_bucket": "next_action",
+      "gtd_bucket": "inbox",
       "is_suggested": true
      },
      {
@@ -4413,7 +4745,7 @@
       "source_span": "update the address with the bank",
       "parent_id": "IN",
       "title": "Update the address with the bank",
-      "gtd_bucket": "next_action",
+      "gtd_bucket": "inbox",
       "is_suggested": true
      }
     ]
@@ -4437,7 +4769,19 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "sent_to_inbox",
+     "message": "Its place in the tree was not valid. It was put in the Inbox.",
+     "ref": "new_2"
+    },
+    {
+     "code": "sent_to_inbox",
+     "message": "Its place in the tree was not valid. It was put in the Inbox.",
+     "ref": "new_3"
+    }
+   ]
   },
   {
    "id": "b70",
@@ -4477,7 +4821,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b71",
@@ -4517,7 +4862,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b72",
@@ -4557,7 +4903,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b73",
@@ -4598,7 +4945,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b74",
@@ -4639,7 +4987,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b75",
@@ -4675,7 +5024,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b76",
@@ -4716,7 +5066,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b77",
@@ -4756,7 +5107,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b78",
@@ -4783,7 +5135,7 @@
       "source_span": "the vehicle insurance renewal push it to the end of January",
       "parent_id": "S2",
       "title": "Renew vehicle insurance",
-      "gtd_bucket": "calendar",
+      "gtd_bucket": "next_action",
       "is_suggested": false,
       "due": "2027-01-31"
      }
@@ -4797,7 +5149,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b79",
@@ -4824,7 +5177,7 @@
       "source_span": "spoke to the heart specialist and fixed the appointment for my father",
       "parent_id": "S5",
       "title": "Fix father's heart specialist appointment",
-      "gtd_bucket": "waiting_for",
+      "gtd_bucket": "next_action",
       "is_suggested": false
      }
     ]
@@ -4843,7 +5196,14 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "link_not_applied",
+     "message": "Lena was not named in the input.",
+     "ref": "new_1"
+    }
+   ]
   },
   {
    "id": "b80",
@@ -4883,7 +5243,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b81",
@@ -4929,7 +5290,14 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "link_not_applied",
+     "message": "Lena was not named in the input.",
+     "ref": "new_1"
+    }
+   ]
   },
   {
    "id": "b82",
@@ -4970,7 +5338,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b83",
@@ -5011,7 +5380,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b84",
@@ -5047,7 +5417,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b85",
@@ -5088,7 +5459,8 @@
     "attempts": 2,
     "fell_back": true
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b86",
@@ -5122,7 +5494,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b87",
@@ -5162,7 +5535,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b88",
@@ -5199,7 +5573,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c01",
@@ -5240,7 +5615,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "c02",
@@ -5281,7 +5657,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "c03",
@@ -5327,7 +5704,14 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "repeat_removed",
+     "message": "The repeat was removed: only a task inside a stream can repeat.",
+     "ref": "new_1"
+    }
+   ]
   },
   {
    "id": "c04",
@@ -5368,7 +5752,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c05",
@@ -5409,7 +5794,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c06",
@@ -5450,7 +5836,8 @@
     "attempts": 2,
     "fell_back": true
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c07",
@@ -5491,7 +5878,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c08",
@@ -5532,7 +5920,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c09",
@@ -5560,7 +5949,7 @@
       "parent_id": "P3",
       "title": "Test login flow for hike",
       "notes": "Testing login flow for hike",
-      "gtd_bucket": "next_action",
+      "gtd_bucket": "waiting_for",
       "is_suggested": false,
       "waiting_on_ref": "person_1"
      }
@@ -5589,7 +5978,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "needs_confirmation",
+     "message": "New person: hike."
+    }
+   ]
   },
   {
    "id": "c10",
@@ -5629,7 +6024,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c11",
@@ -5671,7 +6067,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c12",
@@ -5712,7 +6109,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "c13",
@@ -5722,7 +6120,7 @@
     "intent": true,
     "split": true,
     "placement": true,
-    "fields": false,
+    "fields": true,
     "dates": false,
     "people": true,
     "suggested": true,
@@ -5739,7 +6137,7 @@
       "source_span": "remind me at 5 pm to send the invoice to the client",
       "parent_id": "S2",
       "title": "Send invoice to client",
-      "gtd_bucket": "calendar",
+      "gtd_bucket": "next_action",
       "is_suggested": false,
       "remind_at": "2026-12-11T17:00",
       "follow_up_at": "2026-12-11T17:00"
@@ -5754,7 +6152,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c14",
@@ -5795,7 +6194,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c15",
@@ -5839,7 +6239,18 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "needs_confirmation",
+     "message": "New person: Mr X."
+    },
+    {
+     "code": "link_not_applied",
+     "message": "\"Server monitoring rollout\" cannot move there.",
+     "ref": "new_1"
+    }
+   ]
   },
   {
    "id": "c16",
@@ -5879,7 +6290,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c17",
@@ -5920,7 +6332,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c18",
@@ -5958,7 +6371,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c19",
@@ -5994,7 +6408,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "c20",
@@ -6035,7 +6450,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   }
  ]
 }

@@ -38,6 +38,9 @@ from modules.validator.times import (
     with_default_time,
 )
 
+# Buckets that only the user's wording can choose, so they are left to the model.
+WORDING_BUCKETS = ("someday_maybe", "reference")
+
 
 class DefaultValidator:
     def check(
@@ -143,6 +146,7 @@ class _Run:
         self.check_dates(item, target=None)
         self.check_context(item)
         self.check_waiting_on(item)
+        self.set_bucket(item)
 
     def check_link(self, item: Item) -> None:
         moved = self.known.node(item.existing_id)
@@ -226,6 +230,23 @@ class _Run:
             item.gtd_bucket = "project"
         elif item.gtd_bucket == "project":
             item.gtd_bucket = "next_action"
+
+    def set_bucket(self, item: Item) -> None:
+        """A task's bucket follows from its other fields (decision rules, section 10), so the
+        model's choice is replaced. Only "someday" and "reference" wording is the model's call."""
+        if item.type not in ("task", "subtask"):
+            return
+        if item.waiting_on or item.waiting_on_ref:
+            bucket = "waiting_for"
+        elif item.starts_at:
+            bucket = "calendar"
+        elif item.parent_id == INBOX_ID:
+            bucket = "inbox"
+        else:
+            bucket = "next_action"
+        if bucket in ("next_action", "inbox") and item.gtd_bucket in WORDING_BUCKETS:
+            bucket = item.gtd_bucket
+        item.gtd_bucket = bucket
 
     def check_repeat(self, item: Item) -> None:
         if not item.repeat:

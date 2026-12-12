@@ -28,7 +28,7 @@
       "source_span": "call the bank Monday at 11",
       "parent_id": "S1",
       "title": "Call the bank",
-      "gtd_bucket": "calendar",
+      "gtd_bucket": "next_action",
       "is_suggested": false,
       "remind_at": "2026-12-14T11:00"
      }
@@ -42,7 +42,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c22",
@@ -69,7 +70,7 @@
       "source_span": "Thursday at 4 p.m. there is the vendor demo for the monitoring dashboard",
       "parent_id": "S1",
       "title": "Vendor demo for the monitoring dashboard",
-      "gtd_bucket": "calendar",
+      "gtd_bucket": "next_action",
       "is_suggested": false,
       "remind_at": "2026-12-17T16:00"
      }
@@ -83,7 +84,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c23",
@@ -110,7 +112,7 @@
       "source_span": "tomorrow at 2 p.m. AC serviceman will come",
       "parent_id": "S1",
       "title": "AC serviceman appointment",
-      "gtd_bucket": "calendar",
+      "gtd_bucket": "next_action",
       "is_suggested": false,
       "remind_at": "2026-12-12T14:00"
      }
@@ -124,7 +126,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c24",
@@ -173,7 +176,14 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": [
+    {
+     "code": "needs_confirmation",
+     "message": "New domain: Mosque committee.",
+     "ref": "new_1"
+    }
+   ]
   },
   {
    "id": "c25",
@@ -213,7 +223,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c26",
@@ -249,7 +260,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c27",
@@ -285,7 +297,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c28",
@@ -312,6 +325,7 @@
       "source_span": "for haiku phase 1 testing add test the signup page",
       "parent_id": "T60",
       "title": "Test the signup page",
+      "gtd_bucket": "next_action",
       "is_suggested": false
      }
     ]
@@ -324,7 +338,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c29",
@@ -364,7 +379,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c30",
@@ -404,7 +420,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "c31",
@@ -440,7 +457,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "c32",
@@ -485,7 +503,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "sent_to_inbox",
+     "message": "The proposal did not match the output format. The text was put in the Inbox."
+    }
+   ]
   },
   {
    "id": "c33",
@@ -522,7 +546,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "c34",
@@ -560,7 +585,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c35",
@@ -597,7 +623,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "c36",
@@ -633,7 +660,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c37",
@@ -674,7 +702,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "needs_confirmation",
+     "message": "New person: Faiz."
+    }
+   ]
   },
   {
    "id": "c38",
@@ -715,7 +749,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c39",
@@ -748,7 +783,7 @@
       "source_span": "add a task to order the cheque book",
       "parent_id": "IN",
       "title": "Order the cheque book",
-      "gtd_bucket": "next_action",
+      "gtd_bucket": "inbox",
       "is_suggested": false
      }
     ]
@@ -761,7 +796,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c40",
@@ -797,7 +833,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c41",
@@ -835,7 +872,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c42",
@@ -871,7 +909,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c43",
@@ -905,7 +944,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "e01",
@@ -915,13 +955,13 @@
     "intent": true,
     "split": true,
     "placement": true,
-    "fields": false,
+    "fields": true,
     "dates": true,
     "people": true,
     "suggested": true,
     "questions": true
    },
-   "passed": false,
+   "passed": true,
    "proposal": {
     "intent": "capture",
     "items": [
@@ -932,7 +972,7 @@
       "source_span": "renew my passport",
       "parent_id": "IN",
       "title": "Renew my passport",
-      "gtd_bucket": "next_action",
+      "gtd_bucket": "inbox",
       "is_suggested": false
      }
     ]
@@ -945,7 +985,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "s01",
@@ -985,7 +1026,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "s02",
@@ -1021,7 +1063,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "s03",
@@ -1057,7 +1100,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "s04",
@@ -1099,7 +1143,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "s05",
@@ -1156,7 +1201,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "needs_confirmation",
+     "message": "New person: Rashid."
+    }
+   ]
   },
   {
    "id": "s06",
@@ -1192,7 +1243,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "s07",
@@ -1228,7 +1280,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b01",
@@ -1268,7 +1321,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b02",
@@ -1308,7 +1362,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b03",
@@ -1348,7 +1403,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b04",
@@ -1384,7 +1440,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b05",
@@ -1421,7 +1478,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b06",
@@ -1461,7 +1519,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b07",
@@ -1497,7 +1556,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b08",
@@ -1533,7 +1593,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b09",
@@ -1569,7 +1630,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b10",
@@ -1605,7 +1667,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b11",
@@ -1641,7 +1704,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b12",
@@ -1678,7 +1742,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b13",
@@ -1716,7 +1781,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b14",
@@ -1752,7 +1818,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b15",
@@ -1788,7 +1855,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b16",
@@ -1828,7 +1896,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b17",
@@ -1864,7 +1933,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b18",
@@ -1904,7 +1974,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b19",
@@ -1944,7 +2015,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b20",
@@ -1980,7 +2052,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b21",
@@ -2022,7 +2095,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b22",
@@ -2062,7 +2136,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b23",
@@ -2103,7 +2178,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b24",
@@ -2143,7 +2219,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b25",
@@ -2179,7 +2256,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b26",
@@ -2189,13 +2267,13 @@
     "intent": true,
     "split": true,
     "placement": true,
-    "fields": false,
+    "fields": true,
     "dates": true,
     "people": true,
     "suggested": true,
     "questions": true
    },
-   "passed": false,
+   "passed": true,
    "proposal": {
     "intent": "capture",
     "items": [
@@ -2206,6 +2284,7 @@
       "source_span": "under moving billing to kubernetes add a step to update the DNS records",
       "parent_id": "T63",
       "title": "Update the DNS records",
+      "gtd_bucket": "next_action",
       "is_suggested": false
      }
     ]
@@ -2218,7 +2297,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b27",
@@ -2305,7 +2385,19 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "marked_suggested",
+     "message": "Its words are not in the input.",
+     "ref": "new_4"
+    },
+    {
+     "code": "marked_suggested",
+     "message": "Its words are not in the input.",
+     "ref": "new_5"
+    }
+   ]
   },
   {
    "id": "b28",
@@ -2351,7 +2443,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "sent_to_inbox",
+     "message": "The proposal did not match the output format. The text was put in the Inbox."
+    }
+   ]
   },
   {
    "id": "b29",
@@ -2444,7 +2542,24 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "marked_suggested",
+     "message": "Its words are not in the input.",
+     "ref": "new_1"
+    },
+    {
+     "code": "marked_suggested",
+     "message": "Its words are not in the input.",
+     "ref": "new_4"
+    },
+    {
+     "code": "marked_suggested",
+     "message": "Its words are not in the input.",
+     "ref": "new_5"
+    }
+   ]
   },
   {
    "id": "b30",
@@ -2481,7 +2596,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b32",
@@ -2508,7 +2624,7 @@
       "source_span": "remind me on Monday at 10 to send the payslips to the bank for the car loan",
       "parent_id": "S1",
       "title": "Remind me to send the payslips to the bank for the car loan",
-      "gtd_bucket": "calendar",
+      "gtd_bucket": "next_action",
       "is_suggested": false,
       "remind_at": "2026-12-14T10:00"
      }
@@ -2522,7 +2638,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b33",
@@ -2558,7 +2675,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b34",
@@ -2598,7 +2716,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b35",
@@ -2626,7 +2745,7 @@
       "parent_id": "P11",
       "title": "Meeting with firewall vendors at the office",
       "notes": "at the office",
-      "gtd_bucket": "calendar",
+      "gtd_bucket": "waiting_for",
       "is_suggested": false,
       "starts_at": "2026-12-14T11:00",
       "follow_up_at": "2026-12-14T11:00",
@@ -2657,7 +2776,13 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "needs_confirmation",
+     "message": "New person: firewall vendors."
+    }
+   ]
   },
   {
    "id": "b36",
@@ -2693,7 +2818,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b37",
@@ -2729,7 +2855,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b40",
@@ -2769,7 +2896,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b41",
@@ -2805,7 +2933,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b42",
@@ -2841,7 +2970,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b43",
@@ -2881,7 +3011,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b44",
@@ -2917,7 +3048,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b45",
@@ -2957,7 +3089,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b47",
@@ -2999,7 +3132,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b48",
@@ -3035,7 +3169,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b49",
@@ -3075,7 +3210,14 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "link_not_applied",
+     "message": "The person it waits on is not known.",
+     "ref": "new_1"
+    }
+   ]
   },
   {
    "id": "b53",
@@ -3115,7 +3257,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b54",
@@ -3151,7 +3294,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b55",
@@ -3191,7 +3335,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b56",
@@ -3227,7 +3372,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b57",
@@ -3263,7 +3409,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b58",
@@ -3305,7 +3452,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b59",
@@ -3344,7 +3492,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b60",
@@ -3384,7 +3533,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b61",
@@ -3420,7 +3570,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b62",
@@ -3460,7 +3611,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b63",
@@ -3496,7 +3648,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b64",
@@ -3531,7 +3684,14 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "link_not_applied",
+     "message": "\"Claim the hospital bill from insurance\" cannot move there.",
+     "ref": "new_1"
+    }
+   ]
   },
   {
    "id": "b65",
@@ -3571,7 +3731,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b66",
@@ -3611,7 +3772,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b67",
@@ -3647,7 +3809,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b68",
@@ -3687,7 +3850,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b69",
@@ -3727,7 +3891,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b70",
@@ -3767,7 +3932,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b71",
@@ -3796,7 +3962,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b72",
@@ -3832,7 +3999,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b73",
@@ -3873,7 +4041,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b74",
@@ -3913,7 +4082,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b75",
@@ -3949,7 +4119,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b76",
@@ -3989,7 +4160,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b77",
@@ -4029,7 +4201,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b78",
@@ -4065,7 +4238,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b79",
@@ -4105,7 +4279,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b80",
@@ -4141,7 +4316,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b81",
@@ -4181,7 +4357,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b82",
@@ -4217,7 +4394,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b83",
@@ -4257,7 +4435,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b84",
@@ -4293,7 +4472,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b85",
@@ -4333,7 +4513,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b86",
@@ -4367,7 +4548,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "b87",
@@ -4407,7 +4589,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "b88",
@@ -4445,7 +4628,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c01",
@@ -4485,7 +4669,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c02",
@@ -4525,7 +4710,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "c03",
@@ -4561,7 +4747,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c04",
@@ -4600,7 +4787,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "c05",
@@ -4671,7 +4859,14 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": [
+    {
+     "code": "marked_suggested",
+     "message": "Its words are not in the input.",
+     "ref": "new_3"
+    }
+   ]
   },
   {
    "id": "c06",
@@ -4712,7 +4907,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c07",
@@ -4749,7 +4945,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c08",
@@ -4790,7 +4987,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c09",
@@ -4830,7 +5028,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c10",
@@ -4866,7 +5065,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c11",
@@ -4894,7 +5094,7 @@
       "parent_id": "IN",
       "title": "Remind me to call the bank",
       "notes": "no wait Tuesday at 11",
-      "gtd_bucket": "next_action",
+      "gtd_bucket": "inbox",
       "is_suggested": false,
       "remind_at": "2026-12-14T09:00"
      }
@@ -4908,7 +5108,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c12",
@@ -4935,7 +5136,7 @@
       "source_span": "add a task to download the bank statement",
       "parent_id": "IN",
       "title": "Download the bank statement",
-      "gtd_bucket": "next_action",
+      "gtd_bucket": "inbox",
       "is_suggested": false
      }
     ]
@@ -4948,7 +5149,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c13",
@@ -4989,7 +5191,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c14",
@@ -5029,7 +5232,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c15",
@@ -5058,7 +5262,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c16",
@@ -5098,7 +5303,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c17",
@@ -5138,7 +5344,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   },
   {
    "id": "c18",
@@ -5167,7 +5374,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "c19",
@@ -5203,7 +5411,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": true
+   "passed_as_run": true,
+   "flags_as_run": []
   },
   {
    "id": "c20",
@@ -5244,7 +5453,8 @@
     "attempts": 1,
     "fell_back": false
    },
-   "passed_as_run": false
+   "passed_as_run": false,
+   "flags_as_run": []
   }
  ]
 }

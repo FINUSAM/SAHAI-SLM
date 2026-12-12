@@ -222,3 +222,23 @@ def test_a_new_person_who_is_already_known_becomes_the_known_person():
     item = checked.proposal.items[0]
     assert (item.waiting_on, item.waiting_on_ref) == ("PE1", None)
     assert checked.proposal.new_people == [] and checked.flags == []
+
+
+
+
+def bucket_of(**fields) -> str | None:
+    hints = Hints(dates=[DateHint("Monday at 11", "2026-12-14T11:00", True)], repeats=[],
+                  names=[], contexts=[])  # fmt: skip
+    return check([task(**fields)], "do it Monday at 11", hints).proposal.items[0].gtd_bucket
+
+
+def test_the_bucket_follows_from_the_other_fields():
+    assert bucket_of(gtd_bucket="calendar") == "next_action"
+    assert bucket_of(parent_id="IN", gtd_bucket="calendar") == "inbox"
+    assert bucket_of(starts_at="2026-12-14T11:00", gtd_bucket="next_action") == "calendar"
+    assert bucket_of(waiting_on="PE1", starts_at="2026-12-14T11:00") == "waiting_for"
+
+
+def test_someday_wording_is_kept_but_a_time_wins():
+    assert bucket_of(gtd_bucket="someday_maybe") == "someday_maybe"
+    assert bucket_of(gtd_bucket="reference", starts_at="2026-12-14T11:00") == "calendar"
