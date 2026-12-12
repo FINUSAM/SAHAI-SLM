@@ -12,6 +12,7 @@ import argparse
 import json
 from collections import defaultdict
 from datetime import datetime
+from pathlib import Path
 
 from core.config import ModuleChoice, load_config
 from core.pipeline import Engine, build_engine
@@ -42,17 +43,30 @@ def run_case(engine: Engine, case: dict) -> tuple[dict[str, bool], dict]:
 
 
 def run_all(
-    cases: list[dict], config_path: str | None = None, placer: ModuleChoice | None = None
+    cases: list[dict],
+    config_path: str | None = None,
+    placer: ModuleChoice | None = None,
+    partial: str | None = None,
 ) -> list[dict]:
     """Score every case. Returns one row per case: id, case_type, checks, passed, detail.
 
     `placer` replaces the placer config.yaml picks. A model is loaded once and shared by the
-    engines of all seed trees.
+    engines of all seed trees. With `partial`, each row is appended to that file as soon as it
+    is scored, and cases already in it are not run again: a long model run can resume.
     """
+    done = {}
+    if partial and Path(partial).exists():
+        for line in Path(partial).read_text().splitlines():
+            if line.strip():
+                row = json.loads(line)
+                done[row["id"]] = row
     engines: dict[str, Engine] = {}
     shared_placer = None
     rows = []
     for case in cases:
+        if case["id"] in done:
+            rows.append(done[case["id"]])
+            continue
         if case["tree"] not in engines:
             config = load_config(config_path)
             config.modules["store"] = ModuleChoice(use="memory")  # never touch the real database
@@ -65,6 +79,9 @@ def run_all(
         checks, detail = run_case(engines[case["tree"]], case)
         rows.append({"id": case["id"], "case_type": case["case_type"], "checks": checks,
                      "passed": all(checks.values()), **detail})  # fmt: skip
+        if partial:
+            with open(partial, "a") as f:
+                f.write(json.dumps(rows[-1]) + "\n")
         print(f"{case['id']:<6} {'pass' if rows[-1]['passed'] else 'FAIL'}  "
               + " ".join(k for k, v in checks.items() if not v), flush=True)  # fmt: skip
     return rows
@@ -118,7 +135,8 @@ def main() -> None:
             placer.options["model"] = args.model
         if args.passes:
             placer.options["passes"] = args.passes
-    rows = run_all(cases, args.config, placer)
+    partial = args.json + ".partial" if args.json else None
+    rows = run_all(cases, args.config, placer, partial)
     name = placer.use if placer else load_config(args.config).modules["placer"].use
     print(report(rows, name))
     if args.json:
@@ -127,6 +145,7 @@ def main() -> None:
                "passes": int(options.get("passes", 1)), "rows": rows}  # fmt: skip
         with open(args.json, "w") as f:
             json.dump(run, f, indent=1)
+        Path(partial).unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

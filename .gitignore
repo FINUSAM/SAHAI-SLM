@@ -13,3 +13,4 @@ __pycache__/
 
 # progress output of make eval-model; the .json beside it is the result
 results/**/*.log
+results/**/*.partial
