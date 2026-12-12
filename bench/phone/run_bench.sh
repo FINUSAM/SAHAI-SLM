@@ -8,15 +8,20 @@ MODELS_DIR="${1:?give the folder that holds the .gguf files}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 source "$HERE/sizes.env"
 THREADS="${THREADS:-4}"
-BENCH=./build/bin/llama-bench
+BENCH="${BENCH:-./build/bin/llama-bench}"
+REPS="${REPS:-3}"
 OUT=./sahai_bench
 mkdir -p "$OUT"
 [ -x "$BENCH" ] || { echo "llama-bench not found: build llama.cpp first (see README.md)"; exit 1; }
-command -v /data/data/com.termux/files/usr/bin/time >/dev/null || { echo "run: pkg install time"; exit 1; }
-TIME=/data/data/com.termux/files/usr/bin/time
+TIME="${TIME:-/data/data/com.termux/files/usr/bin/time}"  # GNU time; /usr/bin/time on a laptop
+[ -x "$TIME" ] || { echo "run: pkg install time"; exit 1; }
 
-{ echo "device: $(getprop ro.product.manufacturer) $(getprop ro.product.model)"
-  echo "android: $(getprop ro.build.version.release)  soc: $(getprop ro.soc.model)"
+{ if command -v getprop >/dev/null; then
+    echo "device: $(getprop ro.product.manufacturer) $(getprop ro.product.model)"
+    echo "android: $(getprop ro.build.version.release)  soc: $(getprop ro.soc.model)"
+  else
+    echo "device: $(uname -srm), not a phone"
+  fi
   echo "ram: $(grep MemTotal /proc/meminfo)"
   echo "llama.cpp: $(git rev-parse --short HEAD 2>/dev/null)  threads: $THREADS"; } > "$OUT/device.txt"
 
@@ -34,9 +39,9 @@ for name in $MODELS; do
     "$BENCH" -m "$file" -p 0 -n 1 -r 1 -t "$THREADS" -o md >> "$log" 2>> "$log"
   # 2. cold request: the whole prompt (instructions + examples + request), then the answer
   $TIME -f "cold_peak_rss_kb=%M" \
-    "$BENCH" -m "$file" -p "$full" -n "$output" -r 3 -t "$THREADS" -o md >> "$log" 2>> "$log"
+    "$BENCH" -m "$file" -p "$full" -n "$output" -r "$REPS" -t "$THREADS" -o md >> "$log" 2>> "$log"
   # 3. warm request: the fixed part is already in the cache (depth), only the request is read
-  "$BENCH" -m "$file" -d "$prefix" -p "$request" -n "$output" -r 3 -t "$THREADS" -o md \
+  "$BENCH" -m "$file" -d "$prefix" -p "$request" -n "$output" -r "$REPS" -t "$THREADS" -o md \
     >> "$log" 2>> "$log"
   echo "done $name"
 done

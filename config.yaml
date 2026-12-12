@@ -27,8 +27,8 @@ modules:
     use: mock              # mock: replays the expected answer of a known case, else one Inbox item
                            # llamacpp: a language model from modules/placer/known_models.py
     cases: data/dev        # read by mock only
-    model: qwen3-1.7b      # llamacpp only; download first: make llm MODEL=qwen3-1.7b
-    passes: 1              # 2: the model splits the message first, each part is retrieved
+    model: granite-4.2-3b  # llamacpp only; best M2 baseline. Download first: make llm LLM=granite-4.2-3b
+    passes: 1              # chosen in M2. 2: the model splits the message first, each part is retrieved
     n_ctx: 8192            # llamacpp only: context length in tokens
     threads: 4             # llamacpp only: CPU threads
   validator:
