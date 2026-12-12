@@ -42,7 +42,8 @@
     "seconds": 103.91065236799932,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "c22",
@@ -82,7 +83,8 @@
     "seconds": 17.298995804000697,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c23",
@@ -123,7 +125,8 @@
     "seconds": 19.97882781000044,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c24",
@@ -158,6 +161,11 @@
      "code": "needs_confirmation",
      "message": "New domain: New area.",
      "ref": "new_1"
+    },
+    {
+     "code": "needs_confirmation",
+     "message": "New domain: New area.",
+     "ref": "new_1"
     }
    ],
    "stats": {
@@ -166,7 +174,8 @@
     "seconds": 15.197906299000351,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c25",
@@ -206,7 +215,8 @@
     "seconds": 16.397747127000002,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c26",
@@ -246,7 +256,8 @@
     "seconds": 15.190247655999883,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c27",
@@ -278,12 +289,6 @@
       "question": "What is the specific task you need to write the alert rules for?",
       "ref": "new_1"
      }
-    ],
-    "new_people": [
-     {
-      "ref": "person_1",
-      "name": "PIH"
-     }
     ]
    },
    "flags": [
@@ -298,7 +303,8 @@
     "seconds": 20.08270137799991,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c28",
@@ -338,7 +344,8 @@
     "seconds": 20.0284432819999,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c29",
@@ -382,7 +389,8 @@
     "seconds": 18.030133350999677,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c30",
@@ -422,7 +430,8 @@
     "seconds": 18.983535732000746,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "c31",
@@ -457,7 +466,8 @@
     "seconds": 12.682290954000564,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "c32",
@@ -501,7 +511,8 @@
     "seconds": 22.261002086999724,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c33",
@@ -537,7 +548,8 @@
     "seconds": 14.562338556000213,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c34",
@@ -578,7 +590,8 @@
     "seconds": 22.483566973999586,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c35",
@@ -611,7 +624,8 @@
     "seconds": 14.987113222000517,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c36",
@@ -638,12 +652,6 @@
      {
       "question": "Did you mean to change \"Book hospital checkup\"?"
      }
-    ],
-    "new_people": [
-     {
-      "ref": "person_1",
-      "name": "Mr X"
-     }
     ]
    },
    "flags": [
@@ -658,7 +666,8 @@
     "seconds": 25.290418337999654,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c37",
@@ -701,6 +710,10 @@
     {
      "code": "needs_confirmation",
      "message": "New person: Faiz."
+    },
+    {
+     "code": "needs_confirmation",
+     "message": "New person: Faiz."
     }
    ],
    "stats": {
@@ -709,7 +722,8 @@
     "seconds": 22.02806411399979,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c38",
@@ -745,7 +759,8 @@
     "seconds": 17.10322001700024,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "c39",
@@ -794,7 +809,8 @@
     "seconds": 24.74017092699978,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c40",
@@ -833,7 +849,8 @@
     "seconds": 16.8462366269996,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c41",
@@ -869,7 +886,8 @@
     "seconds": 14.31639043999985,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c42",
@@ -913,7 +931,8 @@
     "seconds": 13.49696838700038,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c43",
@@ -953,7 +972,8 @@
     "seconds": 19.544329734999337,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "e01",
@@ -992,7 +1012,8 @@
     "seconds": 10.553271777999726,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "s01",
@@ -1079,7 +1100,8 @@
     "seconds": 56.48323133100075,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "s02",
@@ -1115,7 +1137,8 @@
     "seconds": 22.627309697999408,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "s03",
@@ -1191,7 +1214,8 @@
     "seconds": 41.93351951599925,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "s04",
@@ -1232,7 +1256,8 @@
     "seconds": 19.261860650000017,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "s05",
@@ -1263,12 +1288,6 @@
       "is_suggested": false,
       "follow_up_at": "2026-12-15T09:00"
      }
-    ],
-    "new_people": [
-     {
-      "ref": "person_1",
-      "name": "Rashid"
-     }
     ]
    },
    "flags": [
@@ -1283,7 +1302,8 @@
     "seconds": 21.402203050000026,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "s06",
@@ -1318,7 +1338,8 @@
     "seconds": 14.032639145000758,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "s07",
@@ -1382,7 +1403,8 @@
     "seconds": 34.823825673999636,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b01",
@@ -1421,7 +1443,8 @@
     "seconds": 18.803999982999812,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "b02",
@@ -1460,7 +1483,8 @@
     "seconds": 17.962032430000363,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "b03",
@@ -1503,6 +1527,10 @@
     {
      "code": "needs_confirmation",
      "message": "New person: hi Q."
+    },
+    {
+     "code": "needs_confirmation",
+     "message": "New person: hi Q."
     }
    ],
    "stats": {
@@ -1511,7 +1539,8 @@
     "seconds": 23.17230192399984,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b04",
@@ -1551,7 +1580,8 @@
     "seconds": 21.844488077999813,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "b05",
@@ -1587,7 +1617,8 @@
     "seconds": 16.362508064000394,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b06",
@@ -1627,7 +1658,8 @@
     "seconds": 20.25061932999961,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b07",
@@ -1671,6 +1703,10 @@
     {
      "code": "needs_confirmation",
      "message": "New person: insurance."
+    },
+    {
+     "code": "needs_confirmation",
+     "message": "New person: insurance."
     }
    ],
    "stats": {
@@ -1679,7 +1715,8 @@
     "seconds": 21.891079502999673,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b08",
@@ -1724,7 +1761,8 @@
     "seconds": 20.144857309000145,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b09",
@@ -1795,7 +1833,8 @@
     "seconds": 39.269311175999974,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b10",
@@ -1834,7 +1873,8 @@
     "seconds": 17.225686645999303,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b11",
@@ -1870,7 +1910,8 @@
     "seconds": 16.82201825300035,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b12",
@@ -1911,7 +1952,8 @@
     "seconds": 20.47573486700003,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b13",
@@ -1947,7 +1989,8 @@
     "seconds": 15.022339040000588,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b14",
@@ -1974,12 +2017,6 @@
      {
       "question": "Did you mean to change \"Get the cholesterol test done\"?"
      }
-    ],
-    "new_people": [
-     {
-      "ref": "person_1",
-      "name": "Faiz"
-     }
     ]
    },
    "flags": [
@@ -1994,7 +2031,8 @@
     "seconds": 23.027041613999245,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b15",
@@ -2038,7 +2076,8 @@
     "seconds": 22.200183052000284,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b16",
@@ -2080,7 +2119,8 @@
     "seconds": 22.027962299000137,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b17",
@@ -2092,11 +2132,11 @@
     "placement": true,
     "fields": true,
     "dates": true,
-    "people": false,
+    "people": true,
     "suggested": true,
     "questions": true
    },
-   "passed": false,
+   "passed": true,
    "proposal": {
     "intent": "capture",
     "items": [
@@ -2112,12 +2152,6 @@
       "follow_up_at": "2026-12-16T09:00",
       "waiting_on": "PE2"
      }
-    ],
-    "new_people": [
-     {
-      "ref": "person_1",
-      "name": "Shereef"
-     }
     ]
    },
    "flags": [
@@ -2132,7 +2166,8 @@
     "seconds": 25.601673191000373,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b18",
@@ -2175,6 +2210,10 @@
     {
      "code": "needs_confirmation",
      "message": "New person: Imran."
+    },
+    {
+     "code": "needs_confirmation",
+     "message": "New person: Imran."
     }
    ],
    "stats": {
@@ -2183,7 +2222,8 @@
     "seconds": 21.6537815340007,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b19",
@@ -2222,7 +2262,8 @@
     "seconds": 19.55851727800018,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b20",
@@ -2263,7 +2304,8 @@
     "seconds": 21.675256679000086,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b21",
@@ -2304,7 +2346,8 @@
     "seconds": 19.670702239999628,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "b22",
@@ -2344,7 +2387,8 @@
     "seconds": 21.10924183499992,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "b23",
@@ -2384,7 +2428,8 @@
     "seconds": 23.290436911000143,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "b24",
@@ -2435,12 +2480,6 @@
       "gtd_bucket": "next_action",
       "is_suggested": true
      }
-    ],
-    "new_people": [
-     {
-      "ref": "person_1",
-      "name": "hike"
-     }
     ]
    },
    "flags": [
@@ -2455,7 +2494,8 @@
     "seconds": 41.72255572500035,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b25",
@@ -2494,7 +2534,8 @@
     "seconds": 19.56499673899998,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b26",
@@ -2533,7 +2574,8 @@
     "seconds": 20.275447557000007,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b27",
@@ -2609,16 +2651,6 @@
       "question": "What needs to be sorted out?",
       "ref": "new_5"
      }
-    ],
-    "new_people": [
-     {
-      "ref": "person_1",
-      "name": "Ayesha"
-     },
-     {
-      "ref": "person_2",
-      "name": "Fortinet"
-     }
     ]
    },
    "flags": [
@@ -2642,7 +2674,8 @@
     "seconds": 66.12803139399966,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b28",
@@ -2759,16 +2792,6 @@
       "gtd_bucket": "next_action",
       "is_suggested": true
      }
-    ],
-    "new_people": [
-     {
-      "ref": "person_1",
-      "name": "laptop refresh"
-     },
-     {
-      "ref": "person_2",
-      "name": "team"
-     }
     ]
    },
    "flags": [
@@ -2789,6 +2812,16 @@
      "code": "needs_confirmation",
      "message": "New domain: PIH.",
      "ref": "new_2"
+    },
+    {
+     "code": "needs_confirmation",
+     "message": "New domain: House.",
+     "ref": "new_1"
+    },
+    {
+     "code": "needs_confirmation",
+     "message": "New domain: PIH.",
+     "ref": "new_2"
     }
    ],
    "stats": {
@@ -2797,7 +2830,8 @@
     "seconds": 102.20068544300011,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b29",
@@ -2837,7 +2871,8 @@
     "seconds": 211.78929521999999,
     "attempts": 2,
     "fell_back": true
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b30",
@@ -2872,7 +2907,8 @@
     "seconds": 13.441345121000268,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b32",
@@ -2912,7 +2948,8 @@
     "seconds": 21.684300639999492,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b33",
@@ -2953,7 +2990,8 @@
     "seconds": 22.174479772000268,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b34",
@@ -2993,7 +3031,8 @@
     "seconds": 20.81497395400038,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b35",
@@ -3034,7 +3073,8 @@
     "seconds": 22.596228190000147,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "b36",
@@ -3074,7 +3114,8 @@
     "seconds": 23.95444032099931,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b37",
@@ -3103,13 +3144,7 @@
       "title": "Do the store screenshots",
       "gtd_bucket": "next_action",
       "is_suggested": false,
-      "waiting_on_ref": "person_1"
-     }
-    ],
-    "new_people": [
-     {
-      "ref": "person_1",
-      "name": "Nisha"
+      "waiting_on": "PE7"
      }
     ]
    },
@@ -3125,7 +3160,8 @@
     "seconds": 20.765313355000217,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b40",
@@ -3165,7 +3201,8 @@
     "seconds": 23.2855780660002,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b41",
@@ -3200,7 +3237,8 @@
     "seconds": 14.772803812000348,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "b42",
@@ -3235,7 +3273,8 @@
     "seconds": 13.124117741999726,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "b43",
@@ -3280,7 +3319,8 @@
     "seconds": 21.7687683690001,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "b44",
@@ -3348,7 +3388,8 @@
     "seconds": 35.499825935000445,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b45",
@@ -3387,7 +3428,8 @@
     "seconds": 20.279253534999953,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b47",
@@ -3448,7 +3490,8 @@
     "seconds": 40.1526047440002,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b48",
@@ -3487,7 +3530,8 @@
     "seconds": 19.822086352000042,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b49",
@@ -3528,7 +3572,8 @@
     "seconds": 18.994037565000326,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b53",
@@ -3568,7 +3613,8 @@
     "seconds": 21.1735673510002,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "b54",
@@ -3612,7 +3658,8 @@
     "seconds": 40.96069532199999,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b55",
@@ -3655,6 +3702,10 @@
     {
      "code": "needs_confirmation",
      "message": "New person: Tenant."
+    },
+    {
+     "code": "needs_confirmation",
+     "message": "New person: Tenant."
     }
    ],
    "stats": {
@@ -3663,7 +3714,8 @@
     "seconds": 21.007634671999767,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b56",
@@ -3708,7 +3760,8 @@
     "seconds": 23.258415645999776,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b57",
@@ -3747,7 +3800,8 @@
     "seconds": 17.940193521000765,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b58",
@@ -3776,13 +3830,7 @@
       "title": "Fix the geyser at the flat",
       "gtd_bucket": "next_action",
       "is_suggested": false,
-      "waiting_on_ref": "person_1"
-     }
-    ],
-    "new_people": [
-     {
-      "ref": "person_1",
-      "name": "Joseph"
+      "waiting_on": "PE8"
      }
     ]
    },
@@ -3798,7 +3846,8 @@
     "seconds": 22.713459259000047,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b59",
@@ -3847,12 +3896,6 @@
      {
       "question": "Did you mean to change \"Move the billing service to Kubernetes\"?"
      }
-    ],
-    "new_people": [
-     {
-      "ref": "person_1",
-      "name": "Faiz"
-     }
     ]
    },
    "flags": [
@@ -3867,7 +3910,8 @@
     "seconds": 39.285294265999255,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b60",
@@ -3906,7 +3950,8 @@
     "seconds": 17.57533298100043,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b61",
@@ -3945,7 +3990,8 @@
     "seconds": 17.292958078000083,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b62",
@@ -3990,7 +4036,8 @@
     "seconds": 21.3904200220004,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b63",
@@ -4035,7 +4082,8 @@
     "seconds": 24.78098699599923,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "b64",
@@ -4078,6 +4126,10 @@
     {
      "code": "needs_confirmation",
      "message": "New person: insurance."
+    },
+    {
+     "code": "needs_confirmation",
+     "message": "New person: insurance."
     }
    ],
    "stats": {
@@ -4086,7 +4138,8 @@
     "seconds": 21.40472067200062,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b65",
@@ -4131,7 +4184,8 @@
     "seconds": 22.010905993998676,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b66",
@@ -4229,7 +4283,8 @@
     "seconds": 76.21724922199974,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b67",
@@ -4260,12 +4315,6 @@
       "is_suggested": false,
       "waiting_on": "PE1"
      }
-    ],
-    "new_people": [
-     {
-      "ref": "person_1",
-      "name": "Faiz"
-     }
     ]
    },
    "flags": [
@@ -4280,7 +4329,8 @@
     "seconds": 22.610075835000316,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b68",
@@ -4315,7 +4365,8 @@
     "seconds": 15.464029805998507,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b69",
@@ -4385,7 +4436,8 @@
     "seconds": 36.244291144999806,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b70",
@@ -4424,7 +4476,8 @@
     "seconds": 19.308417174999704,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b71",
@@ -4463,7 +4516,8 @@
     "seconds": 19.023766680000335,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b72",
@@ -4502,7 +4556,8 @@
     "seconds": 20.11606252999991,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b73",
@@ -4542,7 +4597,8 @@
     "seconds": 19.56266569500076,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b74",
@@ -4582,7 +4638,8 @@
     "seconds": 20.850794306999887,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "b75",
@@ -4617,7 +4674,8 @@
     "seconds": 14.087370244998965,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "b76",
@@ -4657,7 +4715,8 @@
     "seconds": 21.027708349000022,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b77",
@@ -4696,7 +4755,8 @@
     "seconds": 18.321198685000127,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b78",
@@ -4736,7 +4796,8 @@
     "seconds": 20.242931673001294,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b79",
@@ -4781,7 +4842,8 @@
     "seconds": 21.016513333999683,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b80",
@@ -4820,7 +4882,8 @@
     "seconds": 19.33180834599989,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "b81",
@@ -4865,7 +4928,8 @@
     "seconds": 21.17823118800152,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b82",
@@ -4905,7 +4969,8 @@
     "seconds": 21.592959085000984,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b83",
@@ -4945,7 +5010,8 @@
     "seconds": 22.798945078000543,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "b84",
@@ -4980,7 +5046,8 @@
     "seconds": 15.841304143999878,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "b85",
@@ -5020,7 +5087,8 @@
     "seconds": 211.42728104100024,
     "attempts": 2,
     "fell_back": true
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b86",
@@ -5053,7 +5121,8 @@
     "seconds": 13.299991273999694,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "b87",
@@ -5092,7 +5161,8 @@
     "seconds": 18.19614344600086,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "b88",
@@ -5128,7 +5198,8 @@
     "seconds": 19.42565647000083,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c01",
@@ -5168,7 +5239,8 @@
     "seconds": 19.244807822999064,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "c02",
@@ -5208,7 +5280,8 @@
     "seconds": 19.794081883999752,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "c03",
@@ -5253,7 +5326,8 @@
     "seconds": 19.25183835899952,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c04",
@@ -5293,7 +5367,8 @@
     "seconds": 19.72845682300067,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c05",
@@ -5333,7 +5408,8 @@
     "seconds": 23.507846181000787,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c06",
@@ -5373,7 +5449,8 @@
     "seconds": 217.04840859599972,
     "attempts": 2,
     "fell_back": true
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c07",
@@ -5413,7 +5490,8 @@
     "seconds": 19.86196641099923,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c08",
@@ -5453,7 +5531,8 @@
     "seconds": 19.375410583999837,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c09",
@@ -5497,6 +5576,10 @@
     {
      "code": "needs_confirmation",
      "message": "New person: hike."
+    },
+    {
+     "code": "needs_confirmation",
+     "message": "New person: hike."
     }
    ],
    "stats": {
@@ -5505,7 +5588,8 @@
     "seconds": 22.029755531000774,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c10",
@@ -5544,7 +5628,8 @@
     "seconds": 15.08665309800017,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c11",
@@ -5585,7 +5670,8 @@
     "seconds": 21.462102569001217,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c12",
@@ -5625,7 +5711,8 @@
     "seconds": 20.625403637999625,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "c13",
@@ -5666,7 +5753,8 @@
     "seconds": 20.03185429899895,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c14",
@@ -5706,7 +5794,8 @@
     "seconds": 18.239399988000514,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c15",
@@ -5730,12 +5819,6 @@
      {
       "question": "What is the update on the monitoring rollout?"
      }
-    ],
-    "new_people": [
-     {
-      "ref": "person_1",
-      "name": "Mr X"
-     }
     ]
    },
    "flags": [
@@ -5755,7 +5838,8 @@
     "seconds": 21.507389655000225,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c16",
@@ -5794,7 +5878,8 @@
     "seconds": 17.256179891999636,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c17",
@@ -5834,7 +5919,8 @@
     "seconds": 17.557129816999804,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c18",
@@ -5871,7 +5957,8 @@
     "seconds": 14.771765817000414,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   },
   {
    "id": "c19",
@@ -5906,7 +5993,8 @@
     "seconds": 12.685975524000241,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": true
   },
   {
    "id": "c20",
@@ -5946,7 +6034,8 @@
     "seconds": 18.66676563600049,
     "attempts": 1,
     "fell_back": false
-   }
+   },
+   "passed_as_run": false
   }
  ]
 }
