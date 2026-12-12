@@ -61,6 +61,7 @@ class LlamaCppPlacer:
                          verbose=False)  # fmt: skip
         self.template = _chat_template(self.llm)
         self.stats = CallStats()
+        self._split_stats: CallStats | None = None
         self._prefix = [{"role": "system", "content": INSTRUCTIONS}]
         for request, answer in EXAMPLES:
             self._prefix += [{"role": "user", "content": request},
@@ -88,7 +89,9 @@ class LlamaCppPlacer:
             encode(previous, labels) if previous else None, answers,
         )  # fmt: skip
         messages = [*self._prefix, {"role": "user", "content": request}]
-        self.stats = CallStats()
+        # After `split`, its call is counted with this one: together they are one capture.
+        self.stats = self._split_stats or CallStats()
+        self._split_stats = None
         for attempt in range(2):
             raw = self._complete(messages, grammar, 0.0 if attempt == 0 else self.retry_temperature)
             try:
@@ -103,13 +106,20 @@ class LlamaCppPlacer:
         from llama_cpp import LlamaGrammar
 
         grammar = LlamaGrammar.from_string(SPLIT_GRAMMAR, verbose=False)
-        messages = [{"role": "system", "content": SPLIT_INSTRUCTIONS},
-                    {"role": "user", "content": text}]  # fmt: skip
+        # The split request comes after the same fixed prefix as `propose`, so the prefix's
+        # cached state is reused by both calls instead of being computed again for each.
+        request = f"{SPLIT_INSTRUCTIONS}\n\nMessage: {text}"
+        messages = [*self._prefix, {"role": "user", "content": request}]
+        self.stats = CallStats()
         try:
             parts = json.loads(self._complete(messages, grammar, 0.0))["parts"]
         except (json.JSONDecodeError, KeyError):
-            return [text]
-        return [p for p in parts if p.strip()] or [text]
+            parts = []
+        finally:
+            self.stats.attempts = 0  # attempts and retries are counted for the proposal only
+            self._split_stats = self.stats
+        parts = [p.strip().strip('"').strip() for p in parts]  # models often quote each part
+        return [p for p in parts if p] or [text]
 
     def _complete(self, messages: list[dict], grammar, temperature: float) -> str:
         started = time.perf_counter()
