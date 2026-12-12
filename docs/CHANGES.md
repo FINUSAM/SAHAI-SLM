@@ -215,9 +215,73 @@ The database schema and the output contract are unchanged.
 | 81 new cases, 132 in all. Three carry a `review` note | `data/dev/m1_cases.jsonl`, `docs/case_review.md` |
 | Shop tree: T8 done 6 Dec 2026, T9 done 20 Oct 2026 | `shop_owner_tree.json` |
 
+## 12 Dec 2026: M2
+
+No question was put to the owner in M2: every choice below took the recommended option, as the
+owner asked. The results are in `docs/m2_results.md`.
+
+### Changes to the spec
+
+| Change | Why | Files |
+| --- | --- | --- |
+| The rules module uses its own date and repeat patterns; dateparser is dropped | Its results depend on its version and settings and could not be reproduced in the Dart port. The patterns give the written hints for all 132 cases | SPEC (modules table, stack table), `modules/rules/` |
+| `Placer.propose` takes `now` and `tz` | The model has to see today's date to tell "Monday" from "last Monday" | SPEC, `modules/placer/interface.py` |
+| `Validator.check` takes `tz` | "In the past" is judged in the user's time zone | SPEC, `modules/validator/interface.py` |
+| The llama.cpp placer has `split(text)`, used when `passes: 2` | The spec's two-pass mode needs a first call that only splits | SPEC, `modules/placer/llamacpp.py`, `core/pipeline.py` |
+| In two-pass mode the split request comes after the same fixed prompt as the proposal | A separate short split prompt threw away the cached fixed part, so the proposal paid for 3,200 tokens again: about 100 s more a case here, and the same on a phone. Now the split adds about 5 s | `modules/placer/llamacpp.py` |
+| The validator sets a task's bucket from its other fields | Decision rules section 10 fixes the bucket from `waiting_on`, `starts_at` and the parent, so it is a rule, not a judgement. All 143 expected items follow it. Only `someday_maybe` and `reference`, which come from wording, are left to the model. It raised the baseline by 2 to 8 cases per model | `modules/validator/default.py` |
+
+### The model's raw format and grammar
+
+The output contract is unchanged. What the model writes is a shorter form that the placer maps
+to it (`modules/placer/codec.py`):
+
+| Choice | Why |
+| --- | --- |
+| Short labels for everything stored: C1… candidates (shuffled per request), INBOX, P1… people, T1… dates, R1… repeats, new_1… new items, person_1… new people | As the spec says; also keeps answers short |
+| `"count"` is written before the items, and the grammar then allows exactly that many (at most 10) | Without it, the small models kept listing candidates as new items until the token limit (565 to 1,400 tokens). With it, about 100 |
+| The parent a new item may take depends on its type, in the grammar | A task directly under a domain can no longer be written |
+| Strings in the grammar have no length limit | A limit (`{1,300}`) made sampling many times slower in llama.cpp |
+| Prompt text lives in `modules/placer/prompt_files/`: instructions, split instructions and 6 worked examples as chat turns, before the request | The fixed part comes first so llama.cpp can keep it cached between requests |
+| Temperature 0; one retry at 0.4; then the Inbox fallback | A retry was needed in 3 of 396 one-pass calls, all with Qwen3 |
+| Thinking is switched off in the chat template | The grammar forbids it, and models that expect to think first did worse when cut off |
+
+### Models
+
+| Model | Licence (checked 12 Dec 2026) | File | Kept for |
+| --- | --- | --- | --- |
+| Qwen3-1.7B | Apache-2.0 | Q4_K_M, 1.28 GB | the 1.5B size class |
+| SmolLM3-3B | Apache-2.0 | Q4_K_M, 1.92 GB | 3B |
+| Granite 4.2 3B | Apache-2.0 | Q4_K_M, 2.24 GB | 3B |
+
+Left out: Llama 3.2 (licence conditions on commercial use), LFM 1.7B (revenue limit), Qwen2.5-3B
+(no commercial use), Gemma 4 E2B (smallest file 3.35 GB, over the download limit), Phi-4-mini
+(3.8B, over the size range). Details in `modules/placer/known_models.py`.
+
+### Validator behaviour added beyond the spec's list
+
+| Case | Result |
+| --- | --- |
+| A new person nothing waits on | Dropped quietly |
+| A "new" person whose name matches a known one | Becomes the known person |
+| A date-only reminder or follow-up | 09:00 is added before the schema check, since the schema needs a time |
+| An update whose every change the validator removed | Becomes `capture` if new items remain, otherwise `unclear` with the questions it asked. An update with no items that the model wrote itself stays `update` (phase 2 edits such as c42) |
+
+### Tools
+
+| Tool | What it does |
+| --- | --- |
+| `make llm LLM=...` | Downloads a pinned model and checks its size |
+| `make eval-model LLM=... PASSES=1` | Runs the development cases with a real model into `results/m2/`. It saves each case as it goes and resumes after a restart |
+| `python -m eval.revalidate results/m2/*.json` | Scores stored runs again with the current validator, without running the model |
+| `make m2-report` | Tables by case type, by check, and speed, for every run |
+| `make bench-sizes`, `bench/phone/run_bench.sh`, `make bench-report` | The phone benchmark: token counts from the laptop runs, the script for Termux, and the table from its results |
+
 ## Still open
 
 - What counts as "fits no existing domain" for a new domain.
 - Who checks the golden set and the 5% spot-check samples.
-- The spec's later questions: day planning, base model, target phone, cloud LLM and budget,
-  which chats to export.
+- The spec's later questions: day planning, base model, cloud LLM and budget, which chats to
+  export.
+- Which phone the benchmark runs on, and the bar a model must pass on it (M2; see
+  `docs/m2_results.md`).
