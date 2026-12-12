@@ -1,6 +1,6 @@
 # Sahai Capture Engine prototype. Needs uv (https://docs.astral.sh/uv/).
 .PHONY: setup models llm test lint check-cases coverage review run eval eval-retrieval \
-	eval-model bench-sizes
+	eval-model bench-sizes bench-report m2-report
 
 PY := uv run --quiet python
 
@@ -50,3 +50,9 @@ eval-model:       ## M2: the dev cases with a real model; LLM=qwen3-1.7b PASSES=
 
 bench-sizes:      ## M2: write bench/phone/sizes.env from the eval-model results
 	$(PY) -m eval.bench_sizes results/m2/*_1pass.json
+
+bench-report:     ## M2: the phone speed table from the files run_bench.sh wrote (DIR=bench/phone/results)
+	$(PY) -m eval.bench_report $(or $(DIR),bench/phone/results)
+
+m2-report:        ## M2: score tables by case type, by check and speed, for every run in results/m2
+	$(PY) -m eval.m2_report results/m2/*.json

@@ -25,6 +25,7 @@ What it does with each problem:
 | An unknown person, a blocker loop, a second blocker, an impossible move | The link is not applied | `link_not_applied` |
 | A new domain or a new person | Kept | `needs_confirmation` |
 | A context not offered, an outcome on a non-project, a bucket the type cannot have | Quietly fixed | none |
+| A task's bucket that its other fields contradict | Set by the rule in `docs/decision_rules.md` section 10: `waiting_for`, then `calendar`, then `inbox`, then `next_action`. Only `someday_maybe` and `reference`, which come from the user's wording, are left to the model | none |
 | Nothing usable left in a capture | The whole text goes to the Inbox | `sent_to_inbox` |
 
 The IDs it accepts are the candidates the placer was shown (and the Inbox), because the placer

@@ -34,8 +34,8 @@ them with `make bench-sizes` after the prompt changes.
 
    Set `THREADS=6` (or another count) in front to try more cores. Keep the phone plugged in,
    screen on, and nothing else running.
-4. Send back the files in `llama.cpp/sahai_bench/`. Then `make bench-report` turns them into
-   the table in `docs/m2_results.md`.
+4. Send back the files in `llama.cpp/sahai_bench/`. Put them in `bench/phone/results/` on the
+   laptop; `make bench-report` then prints the speed table for `docs/m2_results.md`.
 
 ## The bar a model must pass
 
