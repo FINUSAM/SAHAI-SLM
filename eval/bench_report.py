@@ -29,7 +29,7 @@ class Speeds:
     load_seconds: float | None
     peak_gb: float | None
     prompt: float | None  # prompt tokens a second, from an empty cache
-    output: float | None  # answer tokens a second, from an empty cache
+    output: float | None  # answer tokens a second, from an empty cache (not used: optimistic)
     warm_prompt: float | None  # prompt tokens a second after the cached fixed part
     warm_output: float | None  # answer tokens a second after the cached fixed part
 
@@ -92,7 +92,10 @@ def report(folder: Path, sizes: dict[str, dict[str, int]]) -> str:
             lines.append(f"| {name} | not run | | | | | |")
             continue
         s = parse_log(path.read_text())
-        cold = seconds(size["prefix"] + size["request"], s.prompt, size["output"], s.output)
+        # llama-bench times answer tokens from an empty context, which is faster than after a
+        # 3,700-token prompt; the answer always comes after the prompt, so both requests use the
+        # speed measured after the fixed part.
+        cold = seconds(size["prefix"] + size["request"], s.prompt, size["output"], s.warm_output)
         warm = seconds(size["request"], s.warm_prompt, size["output"], s.warm_output)
         split = seconds(SPLIT_REQUEST_TOKENS, s.warm_prompt, SPLIT_OUTPUT_TOKENS, s.warm_output)
         two = warm + split if warm is not None and split is not None else None

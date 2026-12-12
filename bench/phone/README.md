@@ -34,11 +34,17 @@ them with `make bench-sizes` after the prompt changes.
 
    Set `THREADS=6` (or another count) in front to try more cores. Keep the phone plugged in,
    screen on, and nothing else running.
-4. Send back the files in `llama.cpp/sahai_bench/`. Put them in `bench/phone/results/` on the
-   laptop; `make bench-report` then prints the speed table for `docs/m2_results.md`.
+4. Run it once more without llama.cpp's faster copy of the weights, which doubled peak memory
+   on the laptop:
+
+       EXTRA="--repack 0" OUT=./sahai_bench_norepack bash ~/phone/run_bench.sh ~/models
+
+5. Send back both folders, `llama.cpp/sahai_bench/` and `llama.cpp/sahai_bench_norepack/`. On
+   the laptop, `make bench-report DIR=<folder>` prints the speed table for each.
 
 ## The bar a model must pass
 
-`docs/SPEC.md` gives no number. Proposed here, for the owner's OK: a warm request finishes in
+`docs/SPEC.md` gives no number. Proposed here, for the owner's OK (but see
+`docs/m2_results.md`: on 4 laptop cores no model came near 10 seconds): a warm request finishes in
 under 10 seconds, and peak memory stays under 2.5 GB on a phone with 8 GB, so the app and the
 OS keep room. A model over either limit is dropped.

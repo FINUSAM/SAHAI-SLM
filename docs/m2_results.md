@@ -152,7 +152,32 @@ starts to miss, this is worth measuring again; the code stays (`passes: 2` in `c
 | SmolLM3-3B | 19 | 28 | 88 |
 | Qwen3-1.7B | 20 | 66 | 107 |
 
-LAPTOP_BENCH
+**The phone kit, run on this machine** as a check (`REPS=1`; this is not a phone). Seconds are
+for the 95th-percentile request and answer of the development runs (`bench/phone/sizes.env`):
+
+| Model | Load (s) | Peak memory (GB) | Cold request (s) | Warm request (s) | Warm, two passes (s) |
+| --- | --- | --- | --- | --- | --- |
+| Granite 4.2 3B | 1.0 | 4.28 | 84 | 41 | 49 |
+| Qwen3-1.7B | 33 | 2.51 | 63 | 44 | 48 |
+| SmolLM3-3B | 51 | 3.99 | 53 | 22 | 27 |
+
+Three things this shows:
+
+1. **The answer, not the prompt, is the slow part.** With the fixed part cached, reading the
+   request takes 5 to 13 s here; writing the answer takes the rest, at 6.6 to 9.2 tokens a
+   second. Qwen3's warm time is high because its longest answers are long (356 tokens at the
+   95th percentile, against 128 for SmolLM3).
+2. **No model meets the proposed bar of 10 s, even on this machine.** A mid-range phone is
+   unlikely to be faster than 4 laptop cores. A 100-token answer at about 8 tokens a second is
+   already over 10 s. So either the bar moves, or the answers get much shorter (see "Proposed
+   for M4"), or both. This needs the owner's decision; it is in the report.
+3. **Peak memory counts the model twice.** llama.cpp makes a faster copy of the weights
+   ("repack") while the original file stays mapped: Granite peaks at 4.28 GB with it and
+   2.26 GB without (`--repack 0`). The phone run should be done both ways
+   (`EXTRA="--repack 0"`) to see what the copy costs in memory and buys in speed there.
+
+Load times here depend on whether the file was already in the disk cache (Granite's was), so
+they say little about the phone.
 
 **On a phone:** not measured yet. The spec drops any model too slow for a mid-range Android
 phone, and that needs a real phone. The kit is in `bench/phone/`: it measures load time, a cold
@@ -160,8 +185,9 @@ request, a warm request and peak memory with prompts of the real length (`sizes.
 these runs), and `make bench-report` turns its output into the table. It was checked end to end
 on this machine.
 
-The proposed bar, for the owner to confirm or change, since the spec gives no number: a warm
-request under 10 seconds, and peak memory under 2.5 GB on a phone with 8 GB.
+The bar proposed before these numbers, since the spec gives none: a warm request under 10
+seconds, and peak memory under 2.5 GB on a phone with 8 GB. The laptop check above suggests
+10 seconds cannot be met by any of these models in their current form.
 
 ## Which models go on to M4
 
@@ -186,6 +212,10 @@ Both are rules the decision rules already state, so they belong in code, not in 
 
 ## Proposed for M4 (not done)
 
+- **Shorter answers.** Answer tokens dominate the time (see "Speed"). Shorter keys, no
+  `source_span` repeated in full where a start and end would do, and fewer optional fields
+  would all cut them. To be measured against accuracy, since `source_span` is the model's
+  evidence.
 - **Drop `bucket` from the model's raw output.** The validator now sets it, except for
   "someday" and "reference", which could become a yes-or-no flag. Shorter answers, one less
   thing to learn.

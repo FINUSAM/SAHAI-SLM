@@ -10,7 +10,8 @@ source "$HERE/sizes.env"
 THREADS="${THREADS:-4}"
 BENCH="${BENCH:-./build/bin/llama-bench}"
 REPS="${REPS:-3}"
-OUT=./sahai_bench
+EXTRA="${EXTRA:-}"  # more llama-bench options, for example EXTRA="--repack 0"
+OUT="${OUT:-./sahai_bench}"
 mkdir -p "$OUT"
 [ -x "$BENCH" ] || { echo "llama-bench not found: build llama.cpp first (see README.md)"; exit 1; }
 TIME="${TIME:-/data/data/com.termux/files/usr/bin/time}"  # GNU time; /usr/bin/time on a laptop
@@ -36,12 +37,12 @@ for name in $MODELS; do
   echo "== $name  prefix=$prefix request=$request output=$output" | tee "$log"
   # 1. load time: a run that reads the model and makes one token
   $TIME -f "load_and_one_token_seconds=%e peak_rss_kb=%M" \
-    "$BENCH" -m "$file" -p 0 -n 1 -r 1 -t "$THREADS" -o md >> "$log" 2>> "$log"
+    "$BENCH" -m "$file" -p 0 -n 1 -r 1 -t "$THREADS" $EXTRA -o md >> "$log" 2>> "$log"
   # 2. cold request: the whole prompt (instructions + examples + request), then the answer
   $TIME -f "cold_peak_rss_kb=%M" \
-    "$BENCH" -m "$file" -p "$full" -n "$output" -r "$REPS" -t "$THREADS" -o md >> "$log" 2>> "$log"
+    "$BENCH" -m "$file" -p "$full" -n "$output" -r "$REPS" -t "$THREADS" $EXTRA -o md >> "$log" 2>> "$log"
   # 3. warm request: the fixed part is already in the cache (depth), only the request is read
-  "$BENCH" -m "$file" -d "$prefix" -p "$request" -n "$output" -r "$REPS" -t "$THREADS" -o md \
+  "$BENCH" -m "$file" -d "$prefix" -p "$request" -n "$output" -r "$REPS" -t "$THREADS" $EXTRA -o md \
     >> "$log" 2>> "$log"
   echo "done $name"
 done
