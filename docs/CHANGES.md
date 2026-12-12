@@ -228,8 +228,8 @@ owner asked. The results are in `docs/m2_results.md`.
 | `Placer.propose` takes `now` and `tz` | The model has to see today's date to tell "Monday" from "last Monday" | SPEC, `modules/placer/interface.py` |
 | `Validator.check` takes `tz` | "In the past" is judged in the user's time zone | SPEC, `modules/validator/interface.py` |
 | The llama.cpp placer has `split(text)`, used when `passes: 2` | The spec's two-pass mode needs a first call that only splits | SPEC, `modules/placer/llamacpp.py`, `core/pipeline.py` |
-| In two-pass mode the split request comes after the same fixed prompt as the proposal | A separate short split prompt threw away the cached fixed part, so the proposal paid for 3,200 tokens again: about 100 s more a case here, and the same on a phone. Now the split adds about 5 s | `modules/placer/llamacpp.py` |
-| The validator sets a task's bucket from its other fields | Decision rules section 10 fixes the bucket from `waiting_on`, `starts_at` and the parent, so it is a rule, not a judgement. All 143 expected items follow it. Only `someday_maybe` and `reference`, which come from wording, are left to the model. It raised the baseline by 2 to 8 cases per model | `modules/validator/default.py` |
+| In two-pass mode the split request comes after the same fixed prompt as the proposal | A separate short split prompt threw away the cached fixed part, so the proposal paid for 3,200 tokens again: about 100 s more a case here, and the same on a phone. Now the split adds about 5 s | SPEC (model call), `modules/placer/llamacpp.py` |
+| The validator sets a task's bucket from its other fields | Decision rules section 10 fixes the bucket from `waiting_on`, `starts_at` and the parent, so it is a rule, not a judgement. All 143 expected items follow it. Only `someday_maybe` and `reference`, which come from wording, are left to the model. It raised the baseline by 2 to 8 cases per model | SPEC (validation rule 8), `modules/validator/default.py` |
 
 ### The model's raw format and grammar
 
