@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "capture_record.schema.json",
+  "title": "CaptureRecord",
+  "description": "One row of capture_log: everything about one capture, kept on the device.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "raw_text",
+    "now",
+    "tz",
+    "rules_hints",
+    "candidates",
+    "created_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "raw_text": {
+      "type": "string"
+    },
+    "now": {
+      "type": "string",
+      "description": "When the user spoke, ISO 8601 with offset."
+    },
+    "tz": {
+      "type": "string",
+      "description": "IANA time zone name."
+    },
+    "rules_hints": {
+      "$ref": "hints.schema.json"
+    },
+    "candidates": {
+      "$ref": "candidates.schema.json"
+    },
+    "examples_used": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "IDs of the past captures shown to the model as examples."
+    },
+    "model_output": {
+      "$ref": "proposal.schema.json"
+    },
+    "answers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Clarification answers, keyed by item ref."
+    },
+    "final_output": {
+      "$ref": "proposal.schema.json"
+    },
+    "embedding": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "description": "UTC, ISO 8601."
+    }
+  }
+}

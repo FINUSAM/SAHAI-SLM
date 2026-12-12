@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "candidates.schema.json",
+  "title": "Candidates",
+  "description": "The nodes and people retrieval offers the model for one input. The model may name only these.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "nodes",
+    "people"
+  ],
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/hit"
+      }
+    },
+    "people": {
+      "type": "array",
+      "items": {
+        "$ref": "person.schema.json"
+      }
+    }
+  },
+  "$defs": {
+    "hit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node",
+        "score",
+        "source"
+      ],
+      "properties": {
+        "node": {
+          "$ref": "node.schema.json"
+        },
+        "score": {
+          "type": "number",
+          "description": "Higher is a better match."
+        },
+        "source": {
+          "enum": [
+            "vector",
+            "keyword",
+            "both",
+            "alias",
+            "fixed"
+          ],
+          "description": "Which search found it. fixed: always offered, or set by a test case."
+        }
+      }
+    }
+  }
+}

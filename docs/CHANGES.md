@@ -74,8 +74,8 @@ Rules marked **(proposed)** in the documents are defaults the owner has not conf
 ## 12 Dec 2026: the owner's answers
 
 Recorded under the open questions in the spec and in section 13 of the decision rules. The
-contract, the body of the spec, the rules and the cases are updated for them in M0, after the M0
-plan is approved.
+contract, the body of the spec, the rules and the cases were updated for them in M0 (next
+section).
 
 | Question | Answer |
 | --- | --- |
@@ -93,10 +93,69 @@ plan is approved.
 | Checking hand-written dev cases | Automatic check on every case; the owner reads judgement calls and a sample |
 | Rules marked (proposed) | All accepted for M0; the marks stay so they can still be changed |
 
+## 12 Dec 2026: M0
+
+### The owner's answers, written into the documents
+
+| Change | Files |
+| --- | --- |
+| Intent `feedback`. Actions `complete`, `reschedule`, `hand_over`, `add_note`, each with `target_id`. Field `starts_at` | contract; SPEC (scope, intents, output contract, "Updates to existing items") |
+| New section 15, "Updates to existing items": marking done, partly done, rescheduling, handing over, add and update together | decision rules |
+| New section 16, "Contexts": the starter list and how a trigger word sets a context | decision rules; SPEC |
+| Section 1 rewritten for five intents. An input that adds and updates is `update` | decision rules |
+| A new stream needs no confirmation | decision rules 3 |
+| Tables `edit_log`, `contexts` and `meta` (the tree's time zone) | SPEC (data model) |
+| Scheduler kind `start`, for `starts_at` | SPEC (interfaces) |
+| Evaluation table: 24 case types become 32. Two metrics for updates | SPEC (evaluation) |
+| Phase 2 keeps only the voice edits that are not in phase 1 | SPEC (phase 2) |
+
+### New rules marked (proposed)
+
+The owner accepted all proposed rules for M0. These three were written after that answer, so
+they are listed here to be read.
+
+| Rule | Where |
+| --- | --- |
+| A day or time with no "remind me", "by" or "follow up" goes in `starts_at` ("call the bank Monday at 11") | decision rules 7 |
+| Bucket order: `waiting_for` when the item waits on a person; else `calendar` when it has `starts_at`; else `inbox` in the Inbox; else `next_action` | decision rules 10 |
+| Reschedule changes the field the user names; if none is named, the time field the item already has; otherwise the wording table decides, or the engine asks | decision rules 15 |
+
+### Interfaces and code structure
+
+| Change | Why |
+| --- | --- |
+| `Store` gains `tz`, `load_seed`, `get_node`, `add_node`, `update_node`, `drop_node`, `delete_node`, `people`, `contexts`, `edits` | `/tree` and `/nodes` need them; the spec's interface had only search and save |
+| `RulesEngine.hints` also takes the tree's `contexts` | Contexts are stored per tree |
+| New file `core/tree_rules.py`: what may sit under what, what can be done, what can repeat | One copy of the type rules, for manual edits now and the validator in M2 |
+| New file `modules/store/tree_ops.py` | Both stores apply the same checks, so the stand-in cannot drift from the real store |
+| New contracts beside the proposal: node, person, context, known name, hints, candidates, checked proposal, capture record, seed tree, dev case | "Shared types are defined once as JSON Schema" |
+| `make setup`, `make coverage`, `make review` beside the three commands the spec names | Environment check; generated documents |
+| uv is required | The Python that ships with macOS cannot load SQLite extensions |
+
+### Data
+
+| Change | Files |
+| --- | --- |
+| Demo tree: contexts added; T40 has a reminder; T51 has a due date; new T52 "Get firewall approval from Mr X", waiting on PE7 | `demo_tree.json` |
+| New invented trees: empty (Inbox only) and shop owner (37 nodes, Asia/Dubai) | `data/seed_trees/` |
+| 31 new cases; 51 in all over 32 case types. Seven carry a `review` note for the owner | `m0_cases.jsonl`, `docs/case_review.md` |
+| c19 is now a real `complete` action on T60, case type "Mark done" | `starter_cases.jsonl` |
+| Every case has a `contexts` list in its hints. c11 sets the `calls` context. c13's hint is marked time-only | `starter_cases.jsonl` |
+
+### Left for later milestones, on purpose
+
+| What | When |
+| --- | --- |
+| Marking a repeating task done by hand is refused, because working out the next date is the rules module's job | M2 |
+| Store search, saving a reviewed proposal, the capture log | M1 and M3. The tables exist; the methods say which milestone |
+| A large seed tree of hundreds of nodes | M1, when search needs it |
+| Docker Compose | After there is a model and a page to package |
+
 ## Still open
 
 - When to use the `someday_maybe` and `reference` buckets.
 - What counts as "fits no existing domain" for a new domain.
+- What to do when the user says a stream is done (decision rules 13).
 - Who checks the golden set and the 5% spot-check samples.
 - The spec's later questions: day planning, base model, target phone, cloud LLM and budget,
   which chats to export.

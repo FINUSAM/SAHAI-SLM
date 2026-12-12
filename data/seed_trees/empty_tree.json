@@ -1,0 +1,54 @@
+{
+  "name": "empty_tree",
+  "description": "A new user: only the Inbox and the starter contexts. Invented.",
+  "tz": "Asia/Kolkata",
+  "nodes": [
+    {
+      "id": "IN",
+      "type": "inbox",
+      "parent_id": null,
+      "title": "Inbox",
+      "status": "open"
+    }
+  ],
+  "people": [],
+  "contexts": [
+    {
+      "name": "calls",
+      "aliases": [
+        "call",
+        "phone",
+        "ring"
+      ]
+    },
+    {
+      "name": "computer",
+      "aliases": [
+        "email",
+        "online"
+      ]
+    },
+    {
+      "name": "errands",
+      "aliases": [
+        "pick up",
+        "drop off",
+        "shopping"
+      ]
+    },
+    {
+      "name": "home",
+      "aliases": [
+        "at home",
+        "reach home"
+      ]
+    },
+    {
+      "name": "office",
+      "aliases": [
+        "at the office",
+        "in the office"
+      ]
+    }
+  ]
+}

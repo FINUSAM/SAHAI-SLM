@@ -29,49 +29,61 @@
       "type": "task",
       "parent_id": "S1",
       "title": "Pay electricity bill",
+      "status": "open",
       "repeat": "FREQ=MONTHLY;BYMONTHDAY=10",
-      "due": "2027-01-10",
-      "status": "open"
+      "due": "2027-01-10"
     },
     {
       "id": "P1",
       "type": "project",
       "parent_id": "D1",
       "title": "Baby preparation",
-      "outcome": "Everything is ready before the baby arrives",
-      "status": "open"
+      "status": "open",
+      "outcome": "Everything is ready before the baby arrives"
     },
     {
       "id": "T40",
       "type": "task",
       "parent_id": "P1",
       "title": "Book hospital checkup",
-      "status": "open"
+      "status": "open",
+      "remind_at": "2026-12-11T16:00"
     },
     {
       "id": "D2",
       "type": "domain",
       "parent_id": null,
       "title": "PIH",
+      "status": "open",
       "aliases": [
         "PAH"
-      ],
-      "status": "open"
+      ]
     },
     {
       "id": "P2",
       "type": "project",
       "parent_id": "D2",
       "title": "Server monitoring rollout",
-      "outcome": "Every server reports to the dashboard",
-      "status": "open"
+      "status": "open",
+      "outcome": "Every server reports to the dashboard"
     },
     {
       "id": "T51",
       "type": "task",
       "parent_id": "P2",
       "title": "Install the exporter on new servers",
-      "status": "open"
+      "status": "open",
+      "due": "2026-12-18"
+    },
+    {
+      "id": "T52",
+      "type": "task",
+      "parent_id": "P2",
+      "title": "Get firewall approval from Mr X",
+      "status": "open",
+      "gtd_bucket": "waiting_for",
+      "waiting_on": "PE7",
+      "follow_up_at": "2026-12-12T09:00"
     },
     {
       "id": "D3",
@@ -92,19 +104,19 @@
       "type": "domain",
       "parent_id": null,
       "title": "HYQE",
+      "status": "open",
       "aliases": [
         "hike",
         "haiku"
-      ],
-      "status": "open"
+      ]
     },
     {
       "id": "P3",
       "type": "project",
       "parent_id": "D4",
       "title": "Phase 1 testing",
-      "outcome": "Phase 1 passes every test",
-      "status": "open"
+      "status": "open",
+      "outcome": "Phase 1 passes every test"
     },
     {
       "id": "T60",
@@ -126,6 +138,45 @@
       "id": "PE7",
       "name": "Mr X",
       "aliases": []
+    }
+  ],
+  "contexts": [
+    {
+      "name": "calls",
+      "aliases": [
+        "call",
+        "phone",
+        "ring"
+      ]
+    },
+    {
+      "name": "computer",
+      "aliases": [
+        "email",
+        "online"
+      ]
+    },
+    {
+      "name": "errands",
+      "aliases": [
+        "pick up",
+        "drop off",
+        "shopping"
+      ]
+    },
+    {
+      "name": "home",
+      "aliases": [
+        "at home",
+        "reach home"
+      ]
+    },
+    {
+      "name": "office",
+      "aliases": [
+        "at the office",
+        "in the office"
+      ]
     }
   ]
 }

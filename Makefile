@@ -1,0 +1,29 @@
+# Sahai Capture Engine prototype. Needs uv (https://docs.astral.sh/uv/).
+.PHONY: setup test lint check-cases coverage review run eval
+
+PY := uv run --quiet python
+
+setup:            ## create the Python 3.12 environment and check SQLite can load sqlite-vec
+	uv sync
+	$(PY) -m core.selfcheck
+
+test: lint check-cases   ## lint, check the cases, run the tests
+	uv run --quiet pytest
+
+lint:
+	uv run --quiet ruff check .
+
+check-cases:      ## every dev case against the schema, its tree and the decision rules
+	$(PY) -m eval.check_cases data/dev
+
+coverage:         ## rewrite docs/coverage.md: case type -> decision rules -> cases
+	$(PY) -m eval.coverage --write
+
+review:           ## rewrite docs/case_review.md: the cases in a form the owner can read
+	$(PY) -m eval.review_sheet data/dev
+
+run:              ## start the API on http://127.0.0.1:8000 (loads the seed tree into a new database)
+	uv run --quiet uvicorn apps.api.main:create_app --factory --host 127.0.0.1 --port 8000
+
+eval:             ## run the dev cases through the pipeline and print scores by case type
+	$(PY) -m eval.run_eval data/dev

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "checked_proposal.schema.json",
+  "title": "CheckedProposal",
+  "description": "What the validator returns: the corrected proposal and what it changed or wants confirmed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "proposal",
+    "flags"
+  ],
+  "properties": {
+    "proposal": {
+      "$ref": "proposal.schema.json"
+    },
+    "flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "ref": {
+            "type": "string",
+            "description": "The item or new person the flag is about. Left out when it concerns the whole input."
+          },
+          "code": {
+            "enum": [
+              "needs_confirmation",
+              "marked_suggested",
+              "date_removed",
+              "repeat_removed",
+              "link_not_applied",
+              "sent_to_inbox"
+            ]
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

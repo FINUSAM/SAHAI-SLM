@@ -1,0 +1,40 @@
+[project]
+name = "sahai-capture-engine"
+version = "0.0.1"
+description = "Laptop prototype of the Sahai capture engine: dictated text in, proposed GTD items out."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.168",
+    "uvicorn>=0.56",
+    "pyyaml>=6.0",
+    "jsonschema>=4.26",
+    "sqlite-vec>=0.1.9,<0.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9",
+    "ruff>=0.17",
+    "httpx2>=2.18",  # FastAPI's test client needs it
+]
+
+[tool.uv]
+package = false  # run from the repo root; nothing is installed as a package
+# Use uv's own Python build. Some system Pythons (macOS) cannot load SQLite extensions.
+python-preference = "only-managed"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["core", "modules", "apps", "eval"]
+addopts = "--import-mode=importlib -q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["*.md"]  # the spec's code samples are documentation, not code to format
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/*" = ["E501"]  # test data reads better on one line

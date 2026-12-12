@@ -14,14 +14,14 @@ Decide the intent of the whole input first.
 
 | Intent | When | Output |
 | --- | --- | --- |
-| `capture` | The input adds at least one new thing to do, track or remember | Items |
-| `update` | The input only changes things that already exist: done, move, rename, reschedule | Phase 1: no items. Phase 2: edit items |
+| `capture` | The input only adds new things to do, track or remember | New items |
+| `update` | The input changes things that already exist, alone or together with new things | Update items for done, reschedule, hand over and progress (section 15), plus any new items. No items when it asks only for a phase 2 edit: move, rename, convert, merge, drop |
 | `query` | The input asks about what exists ("what's due Monday") | No items |
+| `feedback` | The input corrects the assistant's last answer ("make it one line it is very big") | No items |
 | `unclear` | No action can be identified, or the only reference is "this" or "that" with nothing to point at | No items, one clarification question |
 
-An input that both adds and edits is `capture` in phase 1 (the edits are ignored and reported)
-and `update` with mixed items in phase 2. **(proposed)** How an ignored edit is reported is an
-open point in section 13, so no case covers a mixed input yet.
+- An input that both adds and updates has intent `update`, and every part gets its own item.
+- A phase 2 edit inside a mixed input is left out. The rest of the input is handled as usual.
 
 ## 2. Splitting
 
@@ -49,6 +49,8 @@ Apply the first test that matches.
 - If no project or stream fits, the task goes to the Inbox. Do not create a project just to hold one task.
 - A new project needs an `outcome`: one sentence describing "done".
 - A new domain is rare. Prefer an existing domain when one is a reasonable fit.
+- A new domain always needs the user's confirmation. A new stream does not: it is a normal
+  stated item, like a new project.
 
 ## 4. Existing or new
 
@@ -98,6 +100,8 @@ The rules module resolves every time phrase. The model only chooses the field an
 | "by", "before", "due", "deadline", "should be done before …" | `due` |
 | "check with X on …", "follow up on …" | `follow_up_at` |
 | "not before …", "start after …", "from January" | `defer_until` |
+| an appointment: something that happens at a set time ("the AC serviceman will come at 2 p.m.") | `starts_at` |
+| a day or time with none of the wording above ("call the bank Monday at 11") | `starts_at` **(proposed)** |
 | "today" with no other wording | a hint only; no field is set **(proposed)** |
 
 - A reminder or follow-up with a date but no time uses 09:00. The rules module's hint is the
@@ -107,6 +111,10 @@ The rules module resolves every time phrase. The model only chooses the field an
 - "By Wednesday" and "before Wednesday" both set `due` to that Wednesday. **(proposed)**
 - An hour with no "a.m." or "p.m." is read as: 7 to 11 in the morning, 12 as noon, 1 to 6 in
   the afternoon. The review screen shows the exact time. **(proposed)**
+- An item with `starts_at` has the `calendar` bucket. `starts_at` keeps a date without a time
+  when no time was said.
+- When the user says only a time ("at 5 pm"), a new item gets today's date. In a reschedule
+  the item keeps its own day and only the time changes (section 15).
 - A date belongs to the nearest item it was said with. If that is ambiguous, ask.
 - `remind_at` is never after `due`. A `due` with no time counts as the end of that day. No time
   is in the past.
@@ -138,9 +146,10 @@ The rules module resolves every time phrase. The model only chooses the field an
 - Subtask under task. Task under project, stream or Inbox. Project and stream under domain. Domain at the top.
 - A stream has no `due` and no `outcome`, and is never marked done.
 - A project can be marked done. Marking a repeating task done moves it to its next date.
-- `gtd_bucket`: a domain and a stream have none. A project's is `project`. A task or subtask is
-  `next_action` by default, `waiting_for` under section 9, and `inbox` when it is filed in the
-  Inbox. No rule produces `calendar`, `someday_maybe` or `reference` yet (see section 13).
+- `gtd_bucket`: a domain and a stream have none. A project's is `project`. For a task or
+  subtask the first that applies wins: `waiting_for` under section 9; `calendar` when it has
+  `starts_at`; `inbox` when it is filed in the Inbox; otherwise `next_action`. **(proposed)**
+  No rule produces `someday_maybe` or `reference` yet (see section 13).
 
 ## 11. Titles and notes
 
@@ -160,32 +169,19 @@ When two rules conflict, the earlier one in this list wins.
 
 ## 13. Open points
 
-### Decided on 12 Dec 2026
-
-The owner decided these in the kickoff session. The rules and cases for them are written in M0,
-together with the contract changes they need.
-
-- **Appointments.** "Tomorrow at 2 p.m. the AC serviceman will come" gets a new `starts_at`
-  field for the event's own time, with the `calendar` bucket.
-- **Marking done, rescheduling and handing over.** All three are part of phase 1, with their own
-  actions in the contract. This also settles how a mixed input is handled: its edits are
-  returned as items, so nothing is "ignored and reported" any more.
-- **Partly done.** "80% is done" leaves the item open and adds the user's words to its notes.
-- **New streams.** A new stream needs no extra confirmation. It is a normal stated item.
-- **Contexts.** A starter list (calls, computer, errands, home, office), each with trigger
-  words, stored with the user's tree. The rules module matches them the way it matches names.
-- **Corrections addressed to the assistant.** "Make it one line it is very big" gets a new
-  intent, `feedback`. Phase 1 reports it and saves nothing.
-- **Tasks under a domain.** Never. A task is always in a project, a stream or the Inbox.
-
-### Still open
-
-Raise these with the owner; do not invent a rule.
+These have no rule yet. Raise them with the owner; do not invent a rule.
 
 - **Unused buckets.** `someday_maybe` and `reference` are in the contract, but no rule says when
   to use them.
 - **New domain.** Section 3 says a new domain is for something that "fits no existing domain",
-  with no test for what counts as a reasonable fit. The first new-domain cases will need one.
+  with no test for what counts as a reasonable fit. Until there is one, a domain is created only
+  when the user asks for a new area in so many words.
+- **Completing a stream.** "Money admin is done" names something that cannot be done. No rule
+  says whether to ask or to ignore it.
+
+The points the owner decided on 12 Dec 2026 (appointments, marking done, rescheduling, handing
+over, partly done, new streams, contexts, corrections to the assistant, tasks under a domain) now
+have rules in sections 1, 3, 7, 10, 15 and 16.
 
 ## 14. Clarification rounds
 
@@ -196,5 +192,51 @@ The model gets the previous proposal and the user's answers, and returns a full 
 - An answered question is removed. The item it was about is updated: parent, type, title or
   bucket, as the answer decides.
 - If the answer adds something new, it becomes a new item with the next free ref.
+- A `source_span` may quote the answer as well as the original input.
 - If the answer does not settle the question, the item stays as it was and the question is not
   asked again. The review screen is where the user fixes it.
+
+## 15. Updates to existing items
+
+An update changes an item that is already in the tree. It names the item with `target_id` and
+quotes the user in `source_span`. An update is never suggested.
+
+| The user says | Action | Result |
+| --- | --- | --- |
+| "bank done", "the domain is done" | `complete` | The item is done |
+| "let's move the laptop drop to Monday" | `reschedule` | One time field gets the new date |
+| "now it is Faiz's work, tomorrow there should be a follow-up" | `hand_over` | The item waits on that person |
+| "80% is done, 20% is remaining" | `add_note` | The item stays open; the progress goes into its notes |
+
+- **Finding the target.** The target is a retrieved item that means the same thing as what the
+  user named. If two items fit equally, or nothing does, ask. Never guess a target: a wrong
+  update changes the user's data.
+- **Done.** A project, task or subtask can be completed. Completing a repeating task logs the
+  completion and moves it to its next date. "Still pending" or "not done yet" about an open item
+  changes nothing, so it produces no item.
+- **Partly done.** A share of the work ("80% done", "almost done") is not done. The output is
+  `add_note` with the progress in a few words, and nothing else changes.
+- **Reschedule.** The field that changes is the one the user names ("move the reminder", "move
+  the follow-up"). If the user names none, it is the time field the item already has. If the
+  item has several or none and the wording does not decide it, the wording table in section 7
+  applies; if that does not decide it either, ask. **(proposed)**
+- **Reschedule to a time only.** "Move it to 2 p.m." keeps the item's own day and changes the
+  time.
+- **Hand over.** The item gets `waiting_on`, or `waiting_on_ref` and an entry in `new_people`
+  when the person is not in the people list. A date said with it ("I'll check tomorrow") goes in
+  `follow_up_at`. The bucket becomes `waiting_for`.
+- **Update or new item.** If the item the user talks about exists, the output is an update, even
+  when the wording sounds like a new request ("remind me tomorrow at 10 instead" about a task
+  that already has a reminder). If it does not exist, it is a new item under sections 3 and 4.
+- **Several updates in one message** each get their own item.
+
+## 16. Contexts
+
+A context says where or with what an action is done. Each user has a list of contexts with
+trigger words; the starter list is calls, computer, errands, home and office.
+
+- The rules module finds trigger words ("call", "phone", "ring" point to calls) and offers the
+  context as a hint. The model never invents a context.
+- Attach the context when the trigger word describes how the action is done: "call the bank"
+  is a call. Leave it off when the word is only the thing acted on: "buy a phone" is not a call.
+- A context goes on tasks and subtasks only, one per item, on the item the word was said with.

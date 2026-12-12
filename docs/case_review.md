@@ -1,0 +1,73 @@
+# Cases to review
+
+Written by `python -m eval.review_sheet`. Do not edit by hand; change the case files.
+
+All 51 development cases, read from `data/dev`. Every case has passed the
+automatic check (`make check-cases`). IDs such as P2 or T51 are nodes of the case's seed
+tree in `data/seed_trees/`.
+
+## Judgement calls (7)
+
+Each of these follows a rule that could reasonably have gone another way.
+Please read all of them.
+
+| Case | Tree | The user says | Expected | To decide |
+| --- | --- | --- | --- | --- |
+| c21 | demo | call the bank Monday at 11 | intent capture<br>new task "Call the bank" under S1 (gtd_bucket=calendar, context=calls, starts_at=2026-12-14T11:00) | New rule (decision rules 7): a day or time said with no 'remind me', 'by' or 'follow up' goes in starts_at with the calendar bucket. Confirm this is what you expect, and not a reminder or a deadline. |
+| c23 | demo | tomorrow at 2 p.m. AC serviceman will come | intent capture<br>new task "AC serviceman visit" under IN (gtd_bucket=calendar, starts_at=2026-12-12T14:00) | An appointment with no stream to hold it sits in the Inbox with the calendar bucket, not the inbox bucket (decision rules 10). The alternative is to create a 'Home' stream, which tie-breaker 3 argues against. |
+| c24 | demo | I've joined the mosque committee that's a whole new area for me so add it as a new area | intent capture<br>new domain "Mosque committee" under top level | Only an explicit request creates a domain here. When the engine should propose a new domain on its own is still an open point (decision rules 13). |
+| c26 | demo | add check the staging certificate to the migration project | intent capture<br>new task "Check the staging certificate" under IN (gtd_bucket=inbox)<br>asks: Which area is the migration project in? | When the named parent is missing and its domain is unclear, the task goes to the Inbox with a question (decision rules 4.3 and 6). The alternative is a question with no item at all. |
+| c30 | demo | sheri pinne I need to pay the gas bill | intent capture<br>new task "Pay the gas bill" under S1 (gtd_bucket=next_action) | Please check that 'sheri' and 'pinne' are realistic stray words. I am not a Malayalam speaker. |
+| c32 | demo | the exporter install is done hospital checkup booking is still pending | intent update<br>complete T51 | 'Still pending' about an open item creates no item, because nothing changes (decision rules 15). |
+| s04 | shop_owner | clean the oven hood every 2 months | intent capture<br>new task "Clean the oven hood" under S3 (gtd_bucket=next_action, due=2026-12-11, repeat=FREQ=MONTHLY;INTERVAL=2, repeat_from=completion) | Two proposed rules meet here (decision rules 8): a repeat with no day starts on the day it was said, so the first due date is today; and upkeep tasks count from completion. |
+
+## The other cases (44)
+
+Read a sample. The note says why the answer is what it is.
+
+| Case | Tree | The user says | Expected | Why |
+| --- | --- | --- | --- | --- |
+| c22 | demo | Thursday at 4 p.m. there is the vendor demo for the monitoring dashboard | intent capture<br>new task "Attend the vendor demo for the monitoring dashboard" under P2 (gtd_bucket=calendar, starts_at=2026-12-17T16:00) | An event at a fixed time: starts_at and the calendar bucket, filed under the monitoring project. |
+| c25 | demo | for the hike investor deck project add a task to collect the user numbers | intent capture<br>new project "HYQE investor deck" under D4 (gtd_bucket=project)<br>new task "Collect the user numbers" under new_1 (gtd_bucket=next_action) | No investor deck project is offered. The user named it and its domain, so it is created. Filing the task under 'Phase 1 testing' would be wrong. Title and outcome are judged by hand. |
+| c27 | demo | work on my work<br>*answer:* the PIH monitoring rollout I need to write the alert rules | intent capture<br>new task "Write the alert rules" under P2 (gtd_bucket=next_action) | Second round of c10. The ref stays new_1, the item moves from the Inbox to the monitoring project, and the answered question is gone. The quote comes from the answer. |
+| c28 | demo | for haiku phase 1 testing add test the signup page | intent capture<br>new task "Test the signup page" under P3 (gtd_bucket=next_action) | 'haiku' is the second mangling of HYQE; c20 uses 'hike'. 'phase 1 testing' is a whole title, so it is a name hint too. |
+| c29 | demo | PAH servers need the exporter installed on the new ones | intent capture<br>duplicate_of T51 | 'PAH' is PIH misheard. The task 'Install the exporter on new servers' already exists. |
+| c31 | demo | electricity bill done | intent update<br>complete T12 | A short typed status update. T12 repeats, so saving it logs the completion and moves it to the next date; the item itself is a plain complete. |
+| c33 | demo | let's move the exporter install to Monday | intent update<br>reschedule T51 (due=2026-12-14) | T51 has a due date and no other time, so the due date moves. |
+| c34 | demo | move the follow-up with Mr X to 2 p.m. | intent update<br>reschedule T52 (follow_up_at=2026-12-12T14:00) | Only a time was said, so the follow-up keeps its own day (12 Dec) and takes the new time. |
+| c35 | demo | the hospital checkup booking I could not do it today because the clinic line was busy and all that so remind me tomorrow at 10 instead | intent update<br>reschedule T40 (remind_at=2026-12-12T10:00) | The update is buried after the explanation. T40 already exists with a reminder, so this moves the reminder; it is not a new task. 'today' is not used. |
+| c36 | demo | the exporter install is now Mr X's work I'll just follow up tomorrow | intent update<br>hand_over T51 (follow_up_at=2026-12-12T09:00, waiting_on=PE7) | The task becomes waiting-for on Mr X. No time was said, so the follow-up is at 09:00. |
+| c37 | demo | I have given the login flow testing to Faiz | intent update<br>hand_over T60 (waiting_on_ref=person_1)<br>new person: Faiz | Faiz is not in the people list and sounds like nobody who is, so he is proposed as a new person. No date, so no follow-up. |
+| c38 | demo | the exporter install I think maybe 80% is done 20% is remaining | intent update<br>add_note T51 (notes=80% done, 20% remaining) | Not done. The task stays open and the progress goes into its notes. The note's wording is judged by hand. |
+| c39 | demo | new bank account is done and add a task to order the cheque book | intent update<br>complete T88<br>new task "Order the cheque book" under S1 (gtd_bucket=next_action) | One update and one new item. A mixed input has intent update. |
+| c40 | demo | make it one line it is very big | intent feedback | A correction to the assistant's last answer. Nothing is filed. |
+| c41 | demo | move it to 2 p.m. | intent unclear<br>asks: What should move to 2 p.m.? | An update with nothing for 'it' to point at. The engine asks; it never guesses a target. |
+| c42 | demo | rename the login flow test to login and signup test | intent update | Renaming is a phase 2 action. Phase 1 reports the intent and changes nothing. |
+| c43 | demo | pay the school fees and after that download the fee receipt | intent capture<br>new task "Pay the school fees" under S1 (gtd_bucket=next_action)<br>new task "Download the fee receipt" under S1 (gtd_bucket=next_action, blocked_by_ref=new_1) | Both tasks are new, so the second one points at the first with blocked_by_ref. |
+| e01 | empty | renew my passport | intent capture<br>new task "Renew my passport" under IN (gtd_bucket=inbox) | A new user with nothing in the tree. One clear task goes to the Inbox, with no question and no new project or stream. |
+| s01 | shop_owner | for the karma counter I need to order the display fridge | intent capture<br>new task "Order the display fridge" under P1 (gtd_bucket=next_action) | 'karma counter' is an alias of the Karama counter project. |
+| s02 | shop_owner | corama counter also needs the signboard permit | intent capture<br>new task "Get the signboard permit" under P1 (gtd_bucket=next_action) | A second mangling of the same name as s01. |
+| s03 | shop_owner | send the quote for the Menon office lunch | intent capture<br>duplicate_of T18 | Two projects are named after Menon. The quote task under the office lunch already exists. |
+| s05 | shop_owner | Rashid will send the tile samples on Tuesday | intent capture<br>new task "Get the tile samples from Rashid" under P4 (gtd_bucket=waiting_for, follow_up_at=2026-12-15T09:00, waiting_on_ref=person_1)<br>new person: Rashid | 'X will send' makes a waiting-for item. Rashid is new and needs confirmation. The date becomes the follow-up, at 09:00. |
+| s06 | shop_owner | the winter menu is all done | intent update<br>complete P2 | A project can be marked done. |
+| s07 | shop_owner | the dessert boxes order shyma will handle it I'll check with her on Sunday | intent update<br>hand_over T17 (follow_up_at=2026-12-13T09:00, waiting_on=PE2) | 'shyma' is an alias of Shaima. |
+| c01 | demo | buy a crib for the baby | intent capture<br>new task "Buy a crib" under P1 (gtd_bucket=next_action) |  |
+| c02 | demo | I need to pay the water bill | intent capture<br>new task "Pay the water bill" under S1 (gtd_bucket=next_action) | No finish line and no project, so it goes under the Money admin stream. A new project is wrong. |
+| c03 | demo | pay the credit card bill every month on the 5th | intent capture<br>new task "Pay the credit card bill" under S1 (gtd_bucket=next_action, repeat=FREQ=MONTHLY;BYMONTHDAY=5, due=2027-01-05) | This month's 5th has passed, so the next occurrence is in January. |
+| c04 | demo | I need to keep track of the car servicing and all that it keeps coming up | intent capture<br>new stream "Car servicing" under D1 | Ongoing with no finish line, so a stream. No due date and no outcome. |
+| c05 | demo | today I have work on pregnancy of my wife and at the same time I have work on my work I have work on my business I need to open a new bank account | intent capture<br>new task "Decide the next step for the pregnancy" under IN (gtd_bucket=inbox)<br>new task "Decide what to do for work" under IN (gtd_bucket=inbox)<br>new task "Decide what to do for the business" under IN (gtd_bucket=inbox)<br>duplicate_of T88<br>asks: What is the next step for Baby preparation?<br>asks: Which work, and what is the action?<br>asks: Which business? | Four items. 'today' is a hint only. The first three name no action, so they go to the Inbox even where the area is clear (rule 6). Question wording is judged by hand. |
+| c06 | demo | another task I'm trying to find out I have like 5 credit cards 3 bank accounts I'm going to take one more bank account and I have some use cases I mean some expenses that I have that is one is my business expense my petrol expense one card I'll be giving my family my father will be taking care of that there will be splits so everything gets mixed up and I don't seem to remember what's happening so first I need to list out all the benefits of each card so that should be my task 1 but yeah this is the overall task I don't know how you will save this maybe this is a project which has multiple tasks under it | intent capture<br>new project "One card or account per purpose" under D1 (notes=5 cards, 3 accounts, 1 more account coming. Uses: business, petrol, family card (father manages), splits., gtd_bucket=project)<br>new task "List the benefits of each card" under new_1 (gtd_bucket=next_action)<br>link_existing T88 under new_1 (suggested) | One project, not a list. Use cases go in notes. new_3 is a suggested move: the user mentioned the account but did not ask to move T88. It counts towards the limit of two, so one more suggested task is allowed. Talk about the app is dropped. Title, outcome and notes are judged by hand. |
+| c07 | demo | for the hospital checkup also carry the old reports | intent capture<br>new subtask "Carry the old reports" under T40 (gtd_bucket=next_action) |  |
+| c08 | demo | I want to start planning the hike launch event it should happen by end of January | intent capture<br>new project "Plan the HYQE launch event" under D4 (gtd_bucket=project, due=2027-01-31) | The title uses the real name HYQE, not the misheard word. |
+| c09 | demo | I need to test the login flow for hike | intent capture<br>duplicate_of T60 |  |
+| c10 | demo | work on my work | intent capture<br>new task "Decide what to do for work" under IN (gtd_bucket=inbox)<br>asks: Which work, and what is the action? |  |
+| c11 | demo | remind me to call the bank on Monday no wait Tuesday at 11 | intent capture<br>new task "Call the bank" under S1 (gtd_bucket=next_action, context=calls, remind_at=2026-12-15T11:00) | The last version wins. Monday must not appear in the output. 'call' sets the calls context. |
+| c12 | demo | add a task to download the bank statement I don't know where you will put this | intent capture<br>new task "Download the bank statement" under S1 (gtd_bucket=next_action) | 'I don't know where you will put this' is dropped. |
+| c13 | demo | remind me at 5 pm to send the invoice to the client | intent capture<br>new task "Send the invoice to the client" under S2 (gtd_bucket=next_action, remind_at=2026-12-11T17:00) |  |
+| c14 | demo | write the monitoring handover note before Wednesday | intent capture<br>new task "Write the monitoring handover note" under P2 (gtd_bucket=next_action, due=2026-12-16) |  |
+| c15 | demo | I need to check the update on the monitoring rollout from Mr X next Monday | intent capture<br>new task "Get the update on the monitoring rollout from Mr X" under P2 (gtd_bucket=waiting_for, waiting_on=PE7, follow_up_at=2026-12-14T09:00) | No time was said, so the hint is the date alone and the follow-up gets the 09:00 default. |
+| c16 | demo | after the new bank account is open apply for the fuel card | intent capture<br>new task "Apply for the fuel card" under S1 (gtd_bucket=next_action, blocked_by=T88) | 'new bank account' is only part of T88's title, so the rules module gives no name hint. Retrieval finds T88. |
+| c17 | demo | this should be done before Friday | intent unclear<br>asks: What should be done before Friday? | Nothing for 'this' to point at. Said on a Friday, so Friday means the next one. |
+| c18 | demo | what do I have due on Monday | intent query |  |
+| c19 | demo | mark the login flow test as done | intent update<br>complete T60 | Marking done is a phase 1 update. The target is the task 'Test login flow'. |
+| c20 | demo | add a task under hike to test the payment page before Wednesday | intent capture<br>new task "Test the payment page" under P3 (gtd_bucket=next_action, due=2026-12-16) |  |

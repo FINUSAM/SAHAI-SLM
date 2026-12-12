@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dev_case.schema.json",
+  "title": "DevCase",
+  "description": "One worked example in data/dev or data/golden.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "case_type",
+    "tree",
+    "now",
+    "tz",
+    "input",
+    "rules_hints",
+    "expected"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "case_type": {
+      "type": "string",
+      "description": "A case type from eval/case_types.py."
+    },
+    "tree": {
+      "type": "string",
+      "description": "File name in data/seed_trees, without .json."
+    },
+    "now": {
+      "type": "string",
+      "description": "When the user spoke, ISO 8601 with offset."
+    },
+    "tz": {
+      "type": "string"
+    },
+    "input": {
+      "type": "string"
+    },
+    "rules_hints": {
+      "$ref": "hints.schema.json"
+    },
+    "expected": {
+      "$ref": "proposal.schema.json"
+    },
+    "scoring_note": {
+      "type": "string"
+    },
+    "review": {
+      "type": "string",
+      "description": "Set on a judgement call the owner should read: what was decided and why."
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Node and person IDs to offer the placer in place of real retrieval."
+    },
+    "previous": {
+      "$ref": "proposal.schema.json"
+    },
+    "answers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "The user's answers, keyed by item ref."
+    }
+  }
+}

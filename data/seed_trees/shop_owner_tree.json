@@ -1,0 +1,366 @@
+{
+  "name": "shop_owner_tree",
+  "description": "An invented bakery owner in Dubai who also takes catering jobs. Has look-alike project names, names the recognizer mangles, done and dropped items, and repeating stream tasks.",
+  "tz": "Asia/Dubai",
+  "nodes": [
+    {
+      "id": "D1",
+      "type": "domain",
+      "parent_id": null,
+      "title": "Bakery",
+      "status": "open"
+    },
+    {
+      "id": "S1",
+      "type": "stream",
+      "parent_id": "D1",
+      "title": "Supplier orders",
+      "status": "open"
+    },
+    {
+      "id": "T1",
+      "type": "task",
+      "parent_id": "S1",
+      "title": "Order flour from Al Noor",
+      "status": "open",
+      "repeat": "FREQ=WEEKLY;BYDAY=SU",
+      "due": "2026-12-13"
+    },
+    {
+      "id": "T2",
+      "type": "task",
+      "parent_id": "S1",
+      "title": "Pay the gas supplier",
+      "status": "open",
+      "repeat": "FREQ=MONTHLY;BYMONTHDAY=1",
+      "due": "2027-01-01"
+    },
+    {
+      "id": "S2",
+      "type": "stream",
+      "parent_id": "D1",
+      "title": "Staff rota",
+      "status": "open"
+    },
+    {
+      "id": "T3",
+      "type": "task",
+      "parent_id": "S2",
+      "title": "Post next week's rota",
+      "status": "open",
+      "repeat": "FREQ=WEEKLY;BYDAY=TH",
+      "due": "2026-12-17"
+    },
+    {
+      "id": "S3",
+      "type": "stream",
+      "parent_id": "D1",
+      "title": "Equipment upkeep",
+      "status": "open"
+    },
+    {
+      "id": "T4",
+      "type": "task",
+      "parent_id": "S3",
+      "title": "Descale the coffee machine",
+      "status": "open",
+      "repeat": "FREQ=MONTHLY;INTERVAL=3",
+      "repeat_from": "completion",
+      "due": "2027-02-01"
+    },
+    {
+      "id": "P1",
+      "type": "project",
+      "parent_id": "D1",
+      "title": "Open second counter at Karama",
+      "status": "open",
+      "aliases": [
+        "Karama counter",
+        "karma counter",
+        "corama counter"
+      ],
+      "outcome": "The Karama counter is open and selling"
+    },
+    {
+      "id": "T5",
+      "type": "task",
+      "parent_id": "P1",
+      "title": "Get the fit-out quote",
+      "status": "open",
+      "gtd_bucket": "waiting_for",
+      "waiting_on": "PE1",
+      "follow_up_at": "2026-12-14T09:00"
+    },
+    {
+      "id": "T6",
+      "type": "task",
+      "parent_id": "P1",
+      "title": "Apply for the trade licence amendment",
+      "status": "open"
+    },
+    {
+      "id": "ST1",
+      "type": "subtask",
+      "parent_id": "T6",
+      "title": "Collect a copy of the tenancy contract",
+      "status": "open"
+    },
+    {
+      "id": "T7",
+      "type": "task",
+      "parent_id": "P1",
+      "title": "Hire two counter staff",
+      "status": "open"
+    },
+    {
+      "id": "P2",
+      "type": "project",
+      "parent_id": "D1",
+      "title": "New winter menu",
+      "status": "open",
+      "outcome": "The winter menu is priced and on the board"
+    },
+    {
+      "id": "T8",
+      "type": "task",
+      "parent_id": "P2",
+      "title": "Cost the saffron milk cake",
+      "status": "done"
+    },
+    {
+      "id": "T9",
+      "type": "task",
+      "parent_id": "P2",
+      "title": "Print the new menu boards",
+      "status": "done"
+    },
+    {
+      "id": "P3",
+      "type": "project",
+      "parent_id": "D1",
+      "title": "Website refresh",
+      "status": "dropped",
+      "outcome": "The new website is live"
+    },
+    {
+      "id": "T10",
+      "type": "task",
+      "parent_id": "P3",
+      "title": "Choose a web designer",
+      "status": "open"
+    },
+    {
+      "id": "D2",
+      "type": "domain",
+      "parent_id": null,
+      "title": "Home",
+      "status": "open"
+    },
+    {
+      "id": "S4",
+      "type": "stream",
+      "parent_id": "D2",
+      "title": "Bills",
+      "status": "open"
+    },
+    {
+      "id": "T11",
+      "type": "task",
+      "parent_id": "S4",
+      "title": "Pay the DEWA bill",
+      "status": "open",
+      "aliases": [
+        "diva bill",
+        "dewar bill"
+      ],
+      "repeat": "FREQ=MONTHLY;BYMONTHDAY=20",
+      "due": "2026-12-20"
+    },
+    {
+      "id": "T12",
+      "type": "task",
+      "parent_id": "S4",
+      "title": "Renew the car registration",
+      "status": "open",
+      "due": "2027-01-15"
+    },
+    {
+      "id": "P4",
+      "type": "project",
+      "parent_id": "D2",
+      "title": "Kitchen renovation",
+      "status": "open",
+      "outcome": "The new kitchen is finished and in use"
+    },
+    {
+      "id": "T13",
+      "type": "task",
+      "parent_id": "P4",
+      "title": "Choose the tiles",
+      "status": "open"
+    },
+    {
+      "id": "T14",
+      "type": "task",
+      "parent_id": "P4",
+      "title": "Get quotes from two contractors",
+      "status": "open"
+    },
+    {
+      "id": "S5",
+      "type": "stream",
+      "parent_id": "D2",
+      "title": "School",
+      "status": "open"
+    },
+    {
+      "id": "T15",
+      "type": "task",
+      "parent_id": "S5",
+      "title": "Pay the term fees",
+      "status": "open",
+      "due": "2027-01-05"
+    },
+    {
+      "id": "D3",
+      "type": "domain",
+      "parent_id": null,
+      "title": "Catering jobs",
+      "status": "open"
+    },
+    {
+      "id": "P5",
+      "type": "project",
+      "parent_id": "D3",
+      "title": "Menon wedding",
+      "status": "open",
+      "outcome": "The Menon wedding is catered and paid"
+    },
+    {
+      "id": "T16",
+      "type": "task",
+      "parent_id": "P5",
+      "title": "Confirm the headcount",
+      "status": "open",
+      "gtd_bucket": "waiting_for",
+      "waiting_on": "PE2",
+      "follow_up_at": "2026-12-13T09:00"
+    },
+    {
+      "id": "T17",
+      "type": "task",
+      "parent_id": "P5",
+      "title": "Order 300 dessert boxes",
+      "status": "open",
+      "due": "2026-12-16"
+    },
+    {
+      "id": "P6",
+      "type": "project",
+      "parent_id": "D3",
+      "title": "Menon office lunch",
+      "status": "open",
+      "outcome": "The Menon office lunch is delivered and paid"
+    },
+    {
+      "id": "T18",
+      "type": "task",
+      "parent_id": "P6",
+      "title": "Send the quote",
+      "status": "open"
+    },
+    {
+      "id": "S6",
+      "type": "stream",
+      "parent_id": "D3",
+      "title": "Enquiries",
+      "status": "open"
+    },
+    {
+      "id": "T19",
+      "type": "task",
+      "parent_id": "S6",
+      "title": "Reply to the school fair enquiry",
+      "status": "open"
+    },
+    {
+      "id": "IN",
+      "type": "inbox",
+      "parent_id": null,
+      "title": "Inbox",
+      "status": "open"
+    },
+    {
+      "id": "T20",
+      "type": "task",
+      "parent_id": "IN",
+      "title": "Look into the card machine fees",
+      "status": "open",
+      "gtd_bucket": "inbox"
+    }
+  ],
+  "people": [
+    {
+      "id": "PE1",
+      "name": "Imran",
+      "aliases": [
+        "Emran"
+      ],
+      "domain_id": "D1"
+    },
+    {
+      "id": "PE2",
+      "name": "Shaima",
+      "aliases": [
+        "Shyma",
+        "Shima"
+      ],
+      "domain_id": "D3"
+    },
+    {
+      "id": "PE3",
+      "name": "Mr Menon",
+      "aliases": [],
+      "domain_id": "D3"
+    }
+  ],
+  "contexts": [
+    {
+      "name": "calls",
+      "aliases": [
+        "call",
+        "phone",
+        "ring"
+      ]
+    },
+    {
+      "name": "computer",
+      "aliases": [
+        "email",
+        "online"
+      ]
+    },
+    {
+      "name": "errands",
+      "aliases": [
+        "pick up",
+        "drop off",
+        "shopping"
+      ]
+    },
+    {
+      "name": "home",
+      "aliases": [
+        "at home",
+        "reach home"
+      ]
+    },
+    {
+      "name": "office",
+      "aliases": [
+        "at the office",
+        "in the office"
+      ]
+    }
+  ]
+}

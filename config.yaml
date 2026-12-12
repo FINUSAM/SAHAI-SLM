@@ -1,0 +1,24 @@
+# Picks one implementation for each module. core/pipeline.py reads this and wires them together.
+# M0 runs on fakes and the mock placer: no model, no embeddings, no real rules.
+
+db_path: data/sahai.db                      # created by `make run` if missing
+seed_tree: data/seed_trees/demo_tree.json   # loaded into a new database
+tz: Asia/Kolkata                            # default only; every capture request carries its own
+
+modules:
+  store:
+    use: sqlite            # sqlite | memory
+  rules:
+    use: fake              # fake: replays the rules_hints written in the case files
+    cases: data/dev
+  embedder:
+    use: fake              # fake: repeatable vectors made from a hash, no model
+  retrieval:
+    use: fake              # fake: offers every open node and every person
+  placer:
+    use: mock              # mock: replays the expected answer of a known case, else one Inbox item
+    cases: data/dev
+  validator:
+    use: passthrough       # passthrough: checks nothing, flags nothing
+  scheduler:
+    use: fake              # fake: remembers what it was asked to schedule
