@@ -2,11 +2,11 @@
 
 Written by `python -m eval.review_sheet`. Do not edit by hand; change the case files.
 
-All 51 development cases, read from `data/dev`. Every case has passed the
+All 132 development cases, read from `data/dev`. Every case has passed the
 automatic check (`make check-cases`). IDs such as P2 or T51 are nodes of the case's seed
 tree in `data/seed_trees/`.
 
-## Judgement calls (7)
+## Judgement calls (10)
 
 Each of these follows a rule that could reasonably have gone another way.
 Please read all of them.
@@ -20,8 +20,11 @@ Please read all of them.
 | c30 | demo | sheri pinne I need to pay the gas bill | intent capture<br>new task "Pay the gas bill" under S1 (gtd_bucket=next_action) | Please check that 'sheri' and 'pinne' are realistic stray words. I am not a Malayalam speaker. |
 | c32 | demo | the exporter install is done hospital checkup booking is still pending | intent update<br>complete T51 | 'Still pending' about an open item creates no item, because nothing changes (decision rules 15). |
 | s04 | shop_owner | clean the oven hood every 2 months | intent capture<br>new task "Clean the oven hood" under S3 (gtd_bucket=next_action, due=2026-12-11, repeat=FREQ=MONTHLY;INTERVAL=2, repeat_from=completion) | Two proposed rules meet here (decision rules 8): a repeat with no day starts on the day it was said, so the first due date is today; and upkeep tasks count from completion. |
+| b33 | busy | the asset register has to be updated by Wednesday | intent update<br>reschedule T70 (due=2026-12-16) | Giving an existing task its first due date is treated as a reschedule (decision rules 15). The alternative is a separate action for setting a date. |
+| b86 | busy | money admin is all done | intent unclear<br>asks: Money admin is ongoing. Did you finish a task in it, or do you want to close the whole area? | New rule from the owner's choice: a stream said to be done changes nothing, and one question asks what was meant. |
+| b88 | busy | for reference the society office number is 0484 2345678 | intent capture<br>new task "Society office phone number" under S12 (gtd_bucket=reference, notes=0484 2345678) | A reference item is stored as a task with the reference bucket, because the tree has no other kind of leaf. Say if Sahai keeps reference notes elsewhere. |
 
-## The other cases (44)
+## The other cases (122)
 
 Read a sample. The note says why the answer is what it is.
 
@@ -51,6 +54,84 @@ Read a sample. The note says why the answer is what it is.
 | s05 | shop_owner | Rashid will send the tile samples on Tuesday | intent capture<br>new task "Get the tile samples from Rashid" under P4 (gtd_bucket=waiting_for, follow_up_at=2026-12-15T09:00, waiting_on_ref=person_1)<br>new person: Rashid | 'X will send' makes a waiting-for item. Rashid is new and needs confirmation. The date becomes the follow-up, at 09:00. |
 | s06 | shop_owner | the winter menu is all done | intent update<br>complete P2 | A project can be marked done. |
 | s07 | shop_owner | the dessert boxes order shyma will handle it I'll check with her on Sunday | intent update<br>hand_over T17 (follow_up_at=2026-12-13T09:00, waiting_on=PE2) | 'shyma' is an alias of Shaima. |
+| b01 | busy | in the kubernetes migration add a task to test the failover of the cluster | intent capture<br>new task "Test the cluster failover" under P10 (gtd_bucket=next_action) | Named by its whole title. |
+| b02 | busy | cube migration also need to document the rollback steps | intent capture<br>new task "Document the rollback steps" under P10 (gtd_bucket=next_action) | 'cube migration' is an alias of the Kubernetes migration. |
+| b03 | busy | for hi Q website relaunch I have to get the domain pointing to the new host | intent capture<br>new task "Point the domain to the new host" under P18 (gtd_bucket=next_action) | 'hi Q' is HYQE. The website relaunch, not 'Renew the domain name' in company admin. |
+| b04 | busy | backup rollout we need to check the backup of the file server also | intent capture<br>new task "Check the file server backup" under P8 (gtd_bucket=next_action) | The backup rollout, not the monitoring or log shipping rollouts. |
+| b05 | busy | log shipping I need to add the firewall logs too | intent capture<br>new task "Ship the firewall logs" under P9 (gtd_bucket=next_action) | Log shipping, not the firewall replacement project. |
+| b06 | busy | I have to build the graphana dashboard for the servers | intent capture<br>duplicate_of T56 | Alias of the Grafana dashboard task. |
+| b07 | busy | I need to renew the car insurance | intent capture<br>duplicate_of T9 | Car insurance, not health or bike insurance. |
+| b08 | busy | I booked the eye test | intent update<br>complete T28 | The task is to book it, so booking it completes it. |
+| b09 | busy | packers and movers are booked | intent update<br>complete T19 |  |
+| b10 | busy | took the iPhone screenshots for the store | intent update<br>complete ST8 | A subtask, two levels below the project. |
+| b11 | busy | the billing service is containerised now | intent update<br>complete ST5 | A subtask deep in the Kubernetes migration. |
+| b12 | busy | push the car insurance renewal to January 25 | intent update<br>reschedule T9 (due=2027-01-25) | The task already has a due date, so that is the field that moves. |
+| b13 | busy | the firewall approval follow up move it to Wednesday | intent update<br>reschedule T57 (follow_up_at=2026-12-16T09:00) | The follow-up is named. No time said, so 09:00. |
+| b14 | busy | the printer in the pharmacy Faiz will handle it check with him on Monday | intent update<br>hand_over T77 (waiting_on=PE1, follow_up_at=2026-12-14T09:00) | Handed to Faiz, follow-up Monday at 09:00. |
+| b15 | busy | Fayas is taking over the VPN reset for radiology | intent update<br>hand_over T78 (waiting_on=PE1) | 'Fayas' is an alias of Faiz. |
+| b16 | busy | the L1 troubleshooting guide is about half done | intent update<br>add_note T80 (notes=About half done) |  |
+| b17 | busy | Shereef will send me the revised projections for the investor deck on Wednesday | intent capture<br>new task "Get the revised projections from Shereef" under P16 (gtd_bucket=waiting_for, waiting_on=PE2, follow_up_at=2026-12-16T09:00) | 'X will send' is a waiting-for item; the day becomes the follow-up. |
+| b18 | busy | Imran from the kitchen studio will send the countertop samples | intent capture<br>new task "Get the countertop samples from Imran" under P20 (gtd_bucket=waiting_for, waiting_on_ref=person_1)<br>new person: Imran | Imran is new and needs confirmation. |
+| b19 | busy | once the Umrah visas are done book the airport pickup in Jeddah | intent capture<br>new task "Book the airport pickup in Jeddah" under P5 (gtd_bucket=next_action, blocked_by=T44) | Blocked by the visa task, which retrieval must find. |
+| b20 | busy | pay the internet bill on the 12th of every month | intent capture<br>new task "Pay the internet bill" under S1 (gtd_bucket=next_action, repeat=FREQ=MONTHLY;BYMONTHDAY=12, due=2026-12-12) |  |
+| b21 | busy | every Sunday water the balcony plants | intent capture<br>new task "Water the balcony plants" under S12 (gtd_bucket=next_action, repeat=FREQ=WEEKLY;BYDAY=SU, due=2026-12-13) | Home maintenance is the stream for the house. |
+| b22 | busy | I need to get the car's wheel alignment done | intent capture<br>new task "Get the wheel alignment done" under S3 (gtd_bucket=next_action) | Car upkeep, not the project to buy a new car. |
+| b23 | busy | I want to start a project to set up proper wifi in every room of the house | intent capture<br>new project "Set up wifi in every room" under D5 (gtd_bucket=project) | Title and outcome are judged by hand. |
+| b24 | busy | for hike we need to plan the launch event in Kochi first thing is to book a venue | intent capture<br>new project "Plan the launch event in Kochi" under D4 (gtd_bucket=project)<br>new task "Book a venue" under new_1 (gtd_bucket=next_action) | A new project with its first task. |
+| b25 | busy | for the admission form also get Hiba's Aadhaar copy | intent capture<br>new subtask "Get Hiba's Aadhaar copy" under T37 (gtd_bucket=next_action) | A step of filling the form. |
+| b26 | busy | under moving billing to kubernetes add a step to update the DNS records | intent capture<br>new subtask "Update the DNS records" under T63 (gtd_bucket=next_action) |  |
+| b27 | busy | few things buy a gift for Ayesha's birthday and pay the alumni fee and ask Fortinet for a demo of the firewall | intent capture<br>new task "Buy a gift for Ayesha" under P6 (gtd_bucket=next_action)<br>duplicate_of T118<br>new task "Ask Fortinet for a firewall demo" under P11 (gtd_bucket=next_action) | Three topics in three domains. The alumni fee already exists. |
+| b28 | busy | okay so for the laptop refresh there's a lot basically we have to back up the data from the old laptops first then wipe them properly and the finance team also needs the new laptops with the accounting software installed and someone has to do the asset tags | intent capture<br>new task "Back up the data from the old laptops" under P14 (gtd_bucket=next_action)<br>new task "Wipe the old laptops" under P14 (gtd_bucket=next_action)<br>new task "Install the accounting software on the new laptops" under P14 (gtd_bucket=next_action)<br>new task "Put asset tags on the new laptops" under P14 (gtd_bucket=next_action) | One project, four stated steps. |
+| b29 | busy | so for the umrah trip I still have to buy travel insurance for umma and uppa and then for the baby stuff we need to buy diapers and wet wipes in bulk and also at work the SIO audit needs the backup policy document updated | intent capture<br>new task "Buy travel insurance for Umma and Uppa" under P5 (gtd_bucket=next_action)<br>new task "Buy diapers and wet wipes in bulk" under P3 (gtd_bucket=next_action)<br>new task "Update the backup policy document" under P12 (gtd_bucket=next_action) | A long input across three projects; word windows matter here. |
+| b30 | busy | sort out the thing with the bank | intent capture<br>new task "Sort out the thing with the bank" under IN (gtd_bucket=inbox)<br>asks: Which bank matter is this? | Several bank tasks could be meant; it waits in the Inbox with a question. |
+| b32 | busy | remind me on Monday at 10 to send the payslips to the bank for the car loan | intent capture<br>new task "Send the payslips to the bank for the car loan" under P1 (gtd_bucket=next_action, remind_at=2026-12-14T10:00) | Part of buying the car. 10 with no a.m. or p.m. is morning. |
+| b34 | busy | I need to submit the AWS exam voucher form before the end of the month | intent capture<br>new task "Submit the AWS exam voucher form" under P22 (gtd_bucket=next_action, due=2026-12-31) |  |
+| b35 | busy | Monday at 11 there is a meeting with the firewall vendors at the office | intent capture<br>new task "Meet the firewall vendors" under P11 (gtd_bucket=calendar, context=office, starts_at=2026-12-14T11:00) |  |
+| b36 | busy | Menon sir will approve the training budget I'll check with him on Thursday | intent capture<br>new task "Get the training budget approved by Mr Menon" under S8 (gtd_bucket=waiting_for, waiting_on=PE4, follow_up_at=2026-12-17T09:00) | A new waiting-for item next to 'Plan the team training budget'. |
+| b37 | busy | the store screenshots Nisha will do them now | intent update<br>hand_over T91 (waiting_on=PE7) |  |
+| b40 | busy | the alert rules are written and add a task to test the alerts with a fake outage | intent update<br>complete T55<br>new task "Test the alerts with a fake outage" under P7 (gtd_bucket=next_action) | One update and one new task in the monitoring rollout. |
+| b41 | busy | property tax for the Kozhikode flat is paid | intent update<br>complete T128 | The stream is found by its alias; the task inside it is the target. |
+| b42 | busy | the Kreta test drive is done | intent update<br>complete T15 | 'Kreta' is an alias of 'Test drive the Creta'. |
+| b43 | busy | for the masjid fundraiser make a WhatsApp group for the volunteers | intent capture<br>new task "Make a WhatsApp group for the volunteers" under P21 (gtd_bucket=next_action) |  |
+| b44 | busy | Heba school admission we need to attend the interview on Thursday | intent capture<br>new task "Attend the admission interview" under P4 (gtd_bucket=calendar, starts_at=2026-12-17) | Alias of Hiba's school admission. A bare day goes in starts_at. |
+| b45 | busy | Hiba's tuition is going to be an ongoing thing so keep track of it separately | intent capture<br>new stream "Hiba's tuition" under D2 | Ongoing with no end: a stream in Family. |
+| b47 | busy | call the travel agent on Monday at 12 about the Jeddah flights | intent capture<br>new task "Call the travel agent about the Jeddah flights" under P5 (gtd_bucket=calendar, context=calls, starts_at=2026-12-14T12:00) | A new task next to 'Book flights to Jeddah'. 12 is noon. |
+| b48 | busy | under log shipping no actually under the backup rollout add test the restore of the mail server | intent capture<br>new task "Test restoring the mail server" under P8 (gtd_bucket=next_action) | The correction wins: backup rollout. |
+| b49 | busy | fix the thing at the house<br>*answer:* the gate at Umma's house | intent capture<br>duplicate_of T43 | Second round: the answer names an existing task, so the Inbox item becomes a duplicate. |
+| b53 | busy | for the AWS thing I need to watch the networking videos | intent capture<br>new task "Watch the networking videos" under P22 (gtd_bucket=next_action) | 'AWS' is only part of the title, so no name hint. Retrieval finds the AWS certification. |
+| b54 | busy | radiology team also complaining about the shared drive being slow | intent capture<br>new task "Look into the slow shared drive for radiology" under S9 (gtd_bucket=next_action) | A helpdesk escalation. Not the slow email task or the radiology VPN task. |
+| b55 | busy | the tenant says the bathroom door lock is broken | intent capture<br>new task "Fix the bathroom door lock at the Calicut flat" under S16 (gtd_bucket=next_action) | 'The tenant' points to the rental flat, not home maintenance. |
+| b56 | busy | uppa's cardiology review needs the old ECG reports so collect them | intent capture<br>new subtask "Collect Uppa's old ECG reports" under T42 (gtd_bucket=next_action) |  |
+| b57 | busy | sent the job post for the flutter developer | intent update<br>complete T102 |  |
+| b58 | busy | Joseph will look after fixing the geyser at the flat | intent update<br>hand_over T126 (waiting_on=PE8) |  |
+| b59 | busy | move the one-to-one with Faiz to 4 pm | intent update<br>reschedule T74 (due=2026-12-15T16:00) | Time only: the task keeps its own day, Tuesday, and gets the time. |
+| b60 | busy | need to buy a mattress for the crib | intent capture<br>duplicate_of ST1 | Already a subtask of 'Set up the crib'. |
+| b61 | busy | paid the current bill | intent update<br>complete T1 | 'Current bill' is how the owner's region says electricity bill. |
+| b62 | busy | need to get the kids doctor sorted before the delivery | intent capture<br>duplicate_of T36 | The kids' doctor is the paediatrician. |
+| b63 | busy | for the pilgrimage we need to get the passports renewed for umma and uppa | intent capture<br>new task "Renew Umma and Uppa's passports" under P5 (gtd_bucket=next_action) | The pilgrimage is the Umrah trip. 'Umma' and 'Uppa' also match tasks in the Parents stream. |
+| b64 | busy | the wife's name is added to the medical insurance | intent update<br>complete T12 | Ayesha is the wife; the medical insurance is the family health policy. |
+| b65 | busy | the cooling in our bedroom is not working properly | intent capture<br>new task "Get the bedroom AC checked" under S12 (gtd_bucket=next_action) | A repair, not the routine AC service. Home maintenance. |
+| b66 | busy | I have to book tickets to Saudi for umma and uppa | intent capture<br>duplicate_of T45 | Saudi is Jeddah; tickets are flights. |
+| b67 | busy | Faiz is ordering the extra disks for the backups | intent update<br>hand_over T60 (waiting_on=PE1) | Disks are the extra storage. |
+| b68 | busy | finished teaching the helpdesk guys how to use the cluster commands | intent update<br>complete T66 | The support team and kubectl, in other words. 'Helpdesk' also matches the escalations stream. |
+| b69 | busy | before we shift houses get the gas connection transferred | intent capture<br>new task "Transfer the gas connection" under P2 (gtd_bucket=next_action) | Shifting houses is the move to the new flat. |
+| b70 | busy | for the fundraising pitch add a slide about competitors | intent capture<br>new task "Add a slide about competitors" under P16 (gtd_bucket=next_action) | The pitch is the investor deck, not the mosque fundraiser. |
+| b71 | busy | the lab app pods keep crashing on the new cluster | intent capture<br>new task "Fix the crashing lab app pods" under P10 (gtd_bucket=next_action) | Pods and the cluster point to the Kubernetes migration. |
+| b72 | busy | for the cot setup also buy the mosquito net | intent capture<br>new subtask "Buy a mosquito net for the crib" under T34 (gtd_bucket=next_action) | A cot is the crib. |
+| b73 | busy | I should pick up the old laptops from accounts | intent capture<br>duplicate_of T82 | Accounts is the finance team. |
+| b74 | busy | something for the school thing my daughter needs a medical fitness certificate | intent capture<br>new task "Get Hiba's medical fitness certificate" under P4 (gtd_bucket=next_action) | The daughter's school is Hiba's admission. Other certificates sit elsewhere in the tree. |
+| b75 | busy | renewed the smoke test certificate for the car | intent update<br>complete T26 | The smoke test is the pollution certificate. 'Test' matches many unrelated tasks. |
+| b76 | busy | I have to do the yearly tax filing | intent capture<br>duplicate_of T4 | The income tax return, not property tax or the tax summary. |
+| b77 | busy | the pharmacy billing PCs are very slow | intent capture<br>new task "Look into the slow pharmacy billing PCs" under S9 (gtd_bucket=next_action) | A helpdesk escalation. 'Billing' also matches the billing service in the Kubernetes migration. |
+| b78 | busy | the vehicle insurance renewal push it to the end of January | intent update<br>reschedule T9 (due=2027-01-31) | The vehicle is the car; health insurance is the look-alike. |
+| b79 | busy | spoke to the heart specialist and fixed the appointment for my father | intent update<br>complete T42 | The father is Uppa; the heart specialist is the cardiology review, which is now booked. |
+| b80 | busy | add to the learning stuff I want to finish the Atomic Habits book | intent capture<br>new task "Finish reading Atomic Habits" under S15 (gtd_bucket=next_action) | The Reading stream. |
+| b81 | busy | get the blinds for the new place before we move in | intent capture<br>new task "Buy blinds for the new flat" under P2 (gtd_bucket=next_action) |  |
+| b82 | busy | remember to pay the building maintenance charges | intent capture<br>duplicate_of T109 | The building maintenance is the society maintenance. |
+| b83 | busy | for the release on play store we need a feature graphic | intent capture<br>new task "Make the Play Store feature graphic" under P17 (gtd_bucket=next_action) | The release is the app store launch. |
+| b84 | busy | the fire wall bids from the three companies have come | intent update<br>complete T67 | The recognizer split 'firewall'. Bids are quotes; companies are vendors. |
+| b85 | busy | for the cuber net is move write the health checks for each service | intent capture<br>new task "Write health checks for each service" under P10 (gtd_bucket=next_action) | 'Cuber net is' is a mangled 'Kubernetes' with no alias yet. 'Health' and 'service' match unrelated items. |
+| b87 | busy | maybe one day I'll read the whole Quran tafsir | intent capture<br>new task "Read the whole Quran tafsir" under S15 (gtd_bucket=someday_maybe) | 'Maybe one day' gives the someday_maybe bucket (decision rules 10). |
 | c01 | demo | buy a crib for the baby | intent capture<br>new task "Buy a crib" under P1 (gtd_bucket=next_action) |  |
 | c02 | demo | I need to pay the water bill | intent capture<br>new task "Pay the water bill" under S1 (gtd_bucket=next_action) | No finish line and no project, so it goes under the Money admin stream. A new project is wrong. |
 | c03 | demo | pay the credit card bill every month on the 5th | intent capture<br>new task "Pay the credit card bill" under S1 (gtd_bucket=next_action, repeat=FREQ=MONTHLY;BYMONTHDAY=5, due=2027-01-05) | This month's 5th has passed, so the next occurrence is in January. |

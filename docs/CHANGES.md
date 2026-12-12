@@ -151,11 +151,73 @@ they are listed here to be read.
 | A large seed tree of hundreds of nodes | M1, when search needs it |
 | Docker Compose | After there is a model and a page to package |
 
+## 12 Dec 2026: M1
+
+### The owner's answers
+
+| Question | Answer |
+| --- | --- |
+| More development cases | About 50 by hand, no cloud LLM. 81 were written: 53, then 25 paraphrases once the first 53 proved too easy for keyword search, then 3 for the two rules below |
+| What counts as an M1 pass | Every stored ID the expected answer uses is among the candidates: parents, targets, duplicates, links, blockers, people |
+| Recently completed | 14 days |
+| Embedding model | Compare three, keep the best: multilingual-e5-small |
+| Embedding runtime | ONNX Runtime, as on the phone |
+| Reaching the model host | huggingface.co allowed in a new cloud environment for this repo; models are downloaded into `models/` and never committed |
+| Unused buckets | Only on clear wording ("someday", "for reference"). Decision rules 10 |
+| A stream said to be done | Nothing changes; one question asks what was meant. Decision rules 15 |
+
+The owner asked on 12 Dec 2026 that recommended options be taken without asking, and that only
+questions that truly need the owner be asked. The last three answers above were taken that way.
+
+### Model choice
+
+Licences read from each model's own page on 12 Dec 2026. Each model is pinned to one revision.
+
+| Model | Licence | Size | Default settings | Vector only | Smaller lists (2/3/4), vector only, no name hints |
+| --- | --- | --- | --- | --- | --- |
+| multilingual-e5-small | MIT | 470 MB | 78 of 78 | 77 | 76 |
+| paraphrase-multilingual-MiniLM-L12-v2 | Apache-2.0 | 470 MB | 78 of 78 | 76 | 74 |
+| granite-embedding-97m-multilingual-r2 | Apache-2.0 | 390 MB | 78 of 78 | 76 | 75 |
+| no model (keyword search only) | | | 70 of 78 | | |
+
+Counts are the busy-tree cases b01 to b85, before b86 to b88 were added. All three models pass
+with the default settings, so the choice rests on the stress columns.
+
+### Design decisions taken in M1
+
+| Change | Why |
+| --- | --- |
+| Every ancestor of a node kept is offered, not only a task's parent | Without it, 4 to 6 of the 78 busy-tree cases (by model) missed the domain, project or stream a new item belongs in. It adds about 2 candidates per input |
+| Vectors are rebuilt lazily: a rename or move clears them, the next retrieval embeds what is missing | One code path for new, renamed, moved and re-modelled nodes. Renaming a project re-embeds it and its 6 descendants in 0.04 s |
+| What is embedded for a node: its path, plus its aliases | Aliases carry the names the recognizer mangles |
+| Keyword search covers title, aliases and notes, not the path | The path repeats every ancestor's title and drowned the ranking in descendants |
+| Rankings merged by reciprocal rank fusion | Vector and keyword scores are not comparable; ranks are |
+| Done items keep their `completed_at` in seed trees | So "recently completed" can be tested. The seed-tree schema allows it |
+
+### Interfaces and contracts
+
+| Change | Files |
+| --- | --- |
+| `Retriever.candidates` also takes `now` | SPEC, `modules/retrieval/interface.py` |
+| `Embedder` gains `version` and a `role` argument (`document` or `query`) | SPEC, `modules/embedder/interface.py` |
+| `Store` gains `nodes_without_vectors`, `put_vectors`, `clear_vectors`; both searches take `done_since`; keyword search takes words, not a query string | SPEC, `modules/store/interface.py` |
+| Candidate source `parent`, for an ancestor added | `contracts/candidates.schema.json`, `core/types.py` |
+| Seed nodes may carry `completed_at` | `contracts/seed_tree.schema.json` |
+| `POST /reindex` added | `apps/api/main.py` |
+
+The database schema and the output contract are unchanged.
+
+### Data
+
+| Change | Files |
+| --- | --- |
+| New invented busy tree: 184 nodes, 8 people, look-alike projects, mangled names, deep subtasks, done and dropped items | `data/seed_trees/busy_tree.json` |
+| 81 new cases, 132 in all. Three carry a `review` note | `data/dev/m1_cases.jsonl`, `docs/case_review.md` |
+| Shop tree: T8 done 6 Dec 2026, T9 done 20 Oct 2026 | `shop_owner_tree.json` |
+
 ## Still open
 
-- When to use the `someday_maybe` and `reference` buckets.
 - What counts as "fits no existing domain" for a new domain.
-- What to do when the user says a stream is done (decision rules 13).
 - Who checks the golden set and the 5% spot-check samples.
 - The spec's later questions: day planning, base model, target phone, cloud LLM and budget,
   which chats to export.

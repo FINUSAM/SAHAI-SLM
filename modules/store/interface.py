@@ -67,10 +67,36 @@ class Store(Protocol):
         ...
 
     # --- search (M1) ---
+    # A node can be found when it is open, or done at or after `done_since` (UTC ISO text).
+    # Dropped nodes and the Inbox are never returned. `types` lists the node types wanted.
 
-    def search_vector(self, vec: list[float], k: int, types: list[str]) -> list[Hit]: ...
+    def nodes_without_vectors(self, version: str) -> list[Node]:
+        """Searchable nodes with no stored vector, or one made by another model version.
 
-    def search_keyword(self, query: str, k: int, types: list[str]) -> list[Hit]: ...
+        A rename or a move clears the vectors of the node and everything under it, so they
+        show up here until they are embedded again.
+        """
+        ...
+
+    def put_vectors(self, vectors: dict[str, list[float]], version: str) -> None:
+        """Store one vector per node ID, replacing any older one."""
+        ...
+
+    def clear_vectors(self) -> None:
+        """Forget every stored vector, for a full reindex."""
+        ...
+
+    def search_vector(
+        self, vec: list[float], k: int, types: list[str], done_since: str
+    ) -> list[Hit]:
+        """The k nodes whose vectors are closest to `vec`, closest first. Score: cosine."""
+        ...
+
+    def search_keyword(
+        self, words: list[str], k: int, types: list[str], done_since: str
+    ) -> list[Hit]:
+        """The k nodes whose title, aliases or notes best match any of `words`, best first."""
+        ...
 
     def similar_captures(self, vec: list[float], k: int) -> list[CaptureRecord]: ...
 

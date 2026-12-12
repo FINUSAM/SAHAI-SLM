@@ -104,8 +104,6 @@ def test_a_refused_change_leaves_the_database_untouched(store):
     assert fts_titles(store, "title:Rent") == ["Rent"]
 
 
-def test_search_and_save_say_which_milestone_builds_them(store):
-    with pytest.raises(NotImplementedError, match="M1"):
-        store.search_keyword("bank", 5, ["task"])
+def test_save_says_which_milestone_builds_it(store):
     with pytest.raises(NotImplementedError, match="M3"):
         store.save([])

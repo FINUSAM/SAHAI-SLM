@@ -1,11 +1,16 @@
 # Sahai Capture Engine prototype. Needs uv (https://docs.astral.sh/uv/).
-.PHONY: setup test lint check-cases coverage review run eval
+.PHONY: setup models test lint check-cases coverage review run eval eval-retrieval
 
 PY := uv run --quiet python
 
 setup:            ## create the Python 3.12 environment and check SQLite can load sqlite-vec
 	uv sync
 	$(PY) -m core.selfcheck
+
+MODEL ?= multilingual-e5-small
+
+models:           ## download the embedding model (about 470 MB) into models/embed; MODEL=... or --all
+	$(PY) -m modules.embedder.download $(MODEL)
 
 test: lint check-cases   ## lint, check the cases, run the tests
 	uv run --quiet pytest
@@ -27,3 +32,6 @@ run:              ## start the API on http://127.0.0.1:8000 (loads the seed tree
 
 eval:             ## run the dev cases through the pipeline and print scores by case type
 	$(PY) -m eval.run_eval data/dev
+
+eval-retrieval:   ## M1 check: is every ID each answer needs among the candidates? ARGS=--all-models
+	$(PY) -m eval.retrieval_eval data/dev --misses $(ARGS)

@@ -3,6 +3,8 @@
 It applies the same rules as the SQLite store, because both go through tree_ops.
 """
 
+import math
+import re
 from collections.abc import Callable
 from dataclasses import replace
 
@@ -20,6 +22,8 @@ from core.types import (
     to_dict,
 )
 from modules.store import tree_ops
+
+_WORD = re.compile(r"\w+")
 
 
 class MemoryStore:
@@ -77,13 +81,48 @@ class MemoryStore:
     def edits(self) -> list[dict]:
         return list(self._rows.edit_log)
 
-    # --- search (M1) ---
+    # --- search ---
+    # Plain Python, with no index. Vector search gives the same order as the SQLite store.
+    # Keyword search only counts matching words, so it ranks more roughly than FTS5's bm25.
 
-    def search_vector(self, vec: list[float], k: int, types: list[str]) -> list[Hit]:
-        raise NotImplementedError("vector search is built in M1")
+    def nodes_without_vectors(self, version: str) -> list[Node]:
+        return [
+            n for n in self._rows.all()
+            if n.type != "inbox" and n.status != "dropped"
+            and self._rows.vectors.get(n.id, (None, None))[1] != version
+        ]  # fmt: skip
 
-    def search_keyword(self, query: str, k: int, types: list[str]) -> list[Hit]:
-        raise NotImplementedError("keyword search is built in M1")
+    def put_vectors(self, vectors: dict[str, list[float]], version: str) -> None:
+        for node_id, vec in vectors.items():
+            self._rows.vectors[node_id] = (list(vec), version)
+
+    def clear_vectors(self) -> None:
+        self._rows.vectors.clear()
+
+    def search_vector(
+        self, vec: list[float], k: int, types: list[str], done_since: str
+    ) -> list[Hit]:
+        hits = []
+        for node in self._searchable(types, done_since):
+            stored = self._rows.vectors.get(node.id)
+            if stored:
+                hits.append(Hit(node=node, score=_cosine(vec, stored[0]), source="vector"))
+        return sorted(hits, key=lambda h: -h.score)[:k]
+
+    def search_keyword(
+        self, words: list[str], k: int, types: list[str], done_since: str
+    ) -> list[Hit]:
+        wanted = {w.lower() for w in words}
+        hits = []
+        for node in self._searchable(types, done_since):
+            text = " ".join([node.title, *node.aliases, node.notes or ""])
+            found = len(wanted & set(_WORD.findall(text.lower())))
+            if found:
+                hits.append(Hit(node=node, score=float(found), source="keyword"))
+        return sorted(hits, key=lambda h: -h.score)[:k]
+
+    def _searchable(self, types: list[str], done_since: str) -> list[Node]:
+        return [n for n in self._rows.all() if n.type in types and _findable(n, done_since)]
 
     def similar_captures(self, vec: list[float], k: int) -> list[CaptureRecord]:
         raise NotImplementedError("searching past captures is built in M3")
@@ -107,6 +146,7 @@ class _MemoryRows:
         self.contexts: dict[str, Context] = {}
         self.edit_log: list[dict] = []
         self.next_numbers: dict[str, int] = {}
+        self.vectors: dict[str, tuple[list[float], str]] = {}  # node ID: (vector, version)
 
     def get(self, node_id: str) -> Node | None:
         node = self.nodes.get(node_id)
@@ -122,10 +162,14 @@ class _MemoryRows:
         self.nodes[node.id] = node
 
     def replace(self, node: Node) -> None:
+        old = self.nodes.get(node.id)
+        if old and old.path != node.path:
+            self.vectors.pop(node.id, None)  # made from the old path; embedded again later
         self.nodes[node.id] = node
 
     def remove(self, node_id: str) -> None:
         del self.nodes[node_id]
+        self.vectors.pop(node_id, None)
 
     def has_person(self, person_id: str) -> bool:
         return person_id in self.people
@@ -154,3 +198,17 @@ class _MemoryRows:
                 "created_at": self.now(),
             }
         )
+
+
+def _cosine(a: list[float], b: list[float]) -> float:
+    dot = sum(x * y for x, y in zip(a, b, strict=True))
+    return dot / (math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b)))
+
+
+def _findable(node: Node, done_since: str) -> bool:
+    """Open, or done at or after `done_since`. Never the Inbox."""
+    if node.type == "inbox":
+        return False
+    return node.status == "open" or (
+        node.status == "done" and (node.completed_at or "") >= done_since
+    )

@@ -1,7 +1,7 @@
 """The real store: one SQLite file with FTS5 for keyword search and sqlite-vec for vectors.
 
-M0 implements the tree, the people, the contexts and the edit log. Search arrives in M1 and
-saving a reviewed proposal in M3; those methods say so when called.
+It holds the tree, the people, the contexts, the edit log and the two search indexes. Saving a
+reviewed proposal and the capture log arrive in M3; those methods say so when called.
 """
 
 import json
@@ -123,13 +123,67 @@ class SqliteStore:
             for r in rows
         ]
 
-    # --- search (M1) ---
+    # --- search ---
 
-    def search_vector(self, vec: list[float], k: int, types: list[str]) -> list[Hit]:
-        raise NotImplementedError("vector search is built in M1")
+    def nodes_without_vectors(self, version: str) -> list[Node]:
+        rows = self.db.execute(
+            "select n.* from nodes n left join node_vec v on v.node_id = n.id "
+            "where n.type != 'inbox' and n.status != 'dropped' "
+            "and (v.node_id is null or v.embedding_model_version != ?) order by n.rowid",
+            (version,),
+        ).fetchall()
+        return [_node(r) for r in rows]
 
-    def search_keyword(self, query: str, k: int, types: list[str]) -> list[Hit]:
-        raise NotImplementedError("keyword search is built in M1")
+    def put_vectors(self, vectors: dict[str, list[float]], version: str) -> None:
+        with self.db:
+            for node_id, vec in vectors.items():
+                # vec0 tables have no "insert or replace", so the old row goes first.
+                self.db.execute("delete from node_vec where node_id = ?", (node_id,))
+                self.db.execute(
+                    "insert into node_vec (node_id, embedding, embedding_model_version) "
+                    "values (?, ?, ?)",
+                    (node_id, sqlite_vec.serialize_float32(vec), version),
+                )
+
+    def clear_vectors(self) -> None:
+        with self.db:
+            self.db.execute("delete from node_vec")
+
+    def search_vector(
+        self, vec: list[float], k: int, types: list[str], done_since: str
+    ) -> list[Hit]:
+        # vec0 picks the nearest rows before any join, so it is asked for every row and the
+        # filter is applied after. Float vectors are compared one by one anyway, so this
+        # costs no more than asking for k.
+        everything = self.db.execute("select count(*) from node_vec").fetchone()[0]
+        if not everything or not types:
+            return []
+        marks = ", ".join("?" for _ in types)
+        rows = self.db.execute(
+            "with near as (select node_id, distance from node_vec "
+            "              where embedding match ? and k = ?) "
+            "select n.*, near.distance from near join nodes n on n.id = near.node_id "
+            f"where n.type in ({marks}) and {_SEARCHABLE} order by near.distance limit ?",
+            (sqlite_vec.serialize_float32(vec), everything, *types, done_since, k),
+        ).fetchall()
+        return [_hit(r, 1.0 - r["distance"], "vector") for r in rows]
+
+    def search_keyword(
+        self, words: list[str], k: int, types: list[str], done_since: str
+    ) -> list[Hit]:
+        if not words or not types:
+            return []
+        # Each word is quoted, so nothing in it is read as FTS5 query syntax.
+        quoted = " OR ".join('"' + w.replace('"', '""') + '"' for w in words)
+        query = "{title aliases notes} : (" + quoted + ")"
+        marks = ", ".join("?" for _ in types)
+        rows = self.db.execute(
+            "select n.*, bm25(node_fts) as rank from node_fts join nodes n "
+            "on n.id = node_fts.node_id where node_fts match ? "
+            f"and n.type in ({marks}) and {_SEARCHABLE} order by rank limit ?",
+            (query, *types, done_since, k),
+        ).fetchall()
+        return [_hit(r, -r["rank"], "keyword") for r in rows]  # bm25: lower is better
 
     def similar_captures(self, vec: list[float], k: int) -> list[CaptureRecord]:
         raise NotImplementedError("searching past captures is built in M3")
@@ -177,7 +231,7 @@ class _SqliteRows:
         self.db.execute("delete from node_fts where node_id = ?", (node.id,))
         self._index(node)
         if old and old.path != node.path:
-            # The stored vector was made from the old path. M1 embeds the node again.
+            # The stored vector was made from the old path. Retrieval embeds the node again.
             self.db.execute("delete from node_vec where node_id = ?", (node.id,))
 
     def remove(self, node_id: str) -> None:
@@ -228,8 +282,16 @@ class _SqliteRows:
         )
 
 
+# Open, or done recently. The ? is the done_since time.
+_SEARCHABLE = "(n.status = 'open' or (n.status = 'done' and n.completed_at >= ?))"
+
+
+def _hit(row: sqlite3.Row, score: float, source: str) -> Hit:
+    return Hit(node=_node(row), score=score, source=source)
+
+
 def _node(row: sqlite3.Row) -> Node:
-    values = dict(row)
+    values = {k: row[k] for k in NODE_COLUMNS}
     values["aliases"] = json.loads(values["aliases"])
     return Node(**values)
 

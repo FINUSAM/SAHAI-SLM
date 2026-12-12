@@ -30,7 +30,7 @@ UPDATE_ACTIONS = ("complete", "reschedule", "hand_over", "add_note")
 ACTIONS = FILING_ACTIONS + UPDATE_ACTIONS
 TIME_FIELDS = ("due", "remind_at", "starts_at", "follow_up_at", "defer_until")
 KNOWN_NAME_KINDS = ("node", "person")
-HIT_SOURCES = ("vector", "keyword", "both", "alias", "fixed")
+HIT_SOURCES = ("vector", "keyword", "both", "alias", "parent", "fixed")
 FLAG_CODES = (
     "needs_confirmation",
     "marked_suggested",

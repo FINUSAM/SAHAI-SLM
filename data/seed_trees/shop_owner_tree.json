@@ -125,14 +125,16 @@
       "type": "task",
       "parent_id": "P2",
       "title": "Cost the saffron milk cake",
-      "status": "done"
+      "status": "done",
+      "completed_at": "2026-12-06T07:00:00Z"
     },
     {
       "id": "T9",
       "type": "task",
       "parent_id": "P2",
       "title": "Print the new menu boards",
-      "status": "done"
+      "status": "done",
+      "completed_at": "2026-10-20T07:00:00Z"
     },
     {
       "id": "P3",

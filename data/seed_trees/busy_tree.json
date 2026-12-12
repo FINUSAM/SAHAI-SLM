@@ -1,0 +1,1561 @@
+{
+  "name": "busy_tree",
+  "description": "An invented busy user in Kochi: a job in hospital IT, a startup, a young family, a rental flat. About 200 nodes, for measuring retrieval. Has look-alike project names, names the recognizer mangles, deep subtasks, and done and dropped items.",
+  "tz": "Asia/Kolkata",
+  "contexts": [
+    {
+      "name": "calls",
+      "aliases": [
+        "call",
+        "phone",
+        "ring"
+      ]
+    },
+    {
+      "name": "computer",
+      "aliases": [
+        "email",
+        "online"
+      ]
+    },
+    {
+      "name": "errands",
+      "aliases": [
+        "pick up",
+        "drop off",
+        "shopping"
+      ]
+    },
+    {
+      "name": "home",
+      "aliases": [
+        "at home",
+        "reach home"
+      ]
+    },
+    {
+      "name": "office",
+      "aliases": [
+        "at the office",
+        "in the office"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "PE1",
+      "name": "Faiz",
+      "aliases": [
+        "Fayas",
+        "Faiz Ahmed"
+      ],
+      "domain_id": "D3"
+    },
+    {
+      "id": "PE2",
+      "name": "Shereef",
+      "aliases": [
+        "Sharif",
+        "Shareef"
+      ],
+      "domain_id": "D4"
+    },
+    {
+      "id": "PE3",
+      "name": "Ayesha",
+      "aliases": [
+        "Aisha"
+      ],
+      "domain_id": "D2"
+    },
+    {
+      "id": "PE4",
+      "name": "Mr Menon",
+      "aliases": [
+        "Menon sir",
+        "Menon"
+      ],
+      "domain_id": "D3"
+    },
+    {
+      "id": "PE5",
+      "name": "Anoop",
+      "aliases": [
+        "Anoob"
+      ],
+      "domain_id": "D4"
+    },
+    {
+      "id": "PE6",
+      "name": "Rajesh",
+      "aliases": [
+        "Rajesh electrician"
+      ],
+      "domain_id": "D5"
+    },
+    {
+      "id": "PE7",
+      "name": "Nisha",
+      "aliases": [
+        "Nisa"
+      ],
+      "domain_id": "D4"
+    },
+    {
+      "id": "PE8",
+      "name": "Joseph",
+      "aliases": [
+        "Joseph chettan",
+        "Josef"
+      ],
+      "domain_id": "D8"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "IN",
+      "type": "inbox",
+      "parent_id": null,
+      "title": "Inbox",
+      "status": "open"
+    },
+    {
+      "id": "D1",
+      "type": "domain",
+      "parent_id": null,
+      "title": "Personal",
+      "status": "open"
+    },
+    {
+      "id": "S1",
+      "type": "stream",
+      "parent_id": "D1",
+      "title": "Money admin",
+      "status": "open"
+    },
+    {
+      "id": "T1",
+      "type": "task",
+      "parent_id": "S1",
+      "title": "Pay electricity bill",
+      "status": "open",
+      "repeat": "FREQ=MONTHLY;BYMONTHDAY=10",
+      "due": "2027-01-10"
+    },
+    {
+      "id": "T2",
+      "type": "task",
+      "parent_id": "S1",
+      "title": "Pay water bill",
+      "status": "open",
+      "repeat": "FREQ=MONTHLY;BYMONTHDAY=15",
+      "due": "2026-12-15"
+    },
+    {
+      "id": "T3",
+      "type": "task",
+      "parent_id": "S1",
+      "title": "Pay credit card bill",
+      "status": "open",
+      "repeat": "FREQ=MONTHLY;BYMONTHDAY=5",
+      "due": "2027-01-05"
+    },
+    {
+      "id": "T4",
+      "type": "task",
+      "parent_id": "S1",
+      "title": "File income tax return",
+      "status": "open",
+      "due": "2027-07-31"
+    },
+    {
+      "id": "T5",
+      "type": "task",
+      "parent_id": "S1",
+      "title": "Update PAN card address",
+      "status": "open"
+    },
+    {
+      "id": "T6",
+      "type": "task",
+      "parent_id": "S1",
+      "title": "Close the old Canara Bank savings account",
+      "status": "open",
+      "aliases": [
+        "Canara account"
+      ]
+    },
+    {
+      "id": "T7",
+      "type": "task",
+      "parent_id": "S1",
+      "title": "Recharge the mobile plan",
+      "status": "done",
+      "completed_at": "2026-12-05T06:00:00Z"
+    },
+    {
+      "id": "T8",
+      "type": "task",
+      "parent_id": "S1",
+      "title": "Set up auto-debit for the home loan EMI",
+      "status": "open"
+    },
+    {
+      "id": "S2",
+      "type": "stream",
+      "parent_id": "D1",
+      "title": "Insurance",
+      "status": "open"
+    },
+    {
+      "id": "T9",
+      "type": "task",
+      "parent_id": "S2",
+      "title": "Renew car insurance",
+      "status": "open",
+      "due": "2027-01-20"
+    },
+    {
+      "id": "T10",
+      "type": "task",
+      "parent_id": "S2",
+      "title": "Renew health insurance",
+      "status": "open",
+      "due": "2027-03-01"
+    },
+    {
+      "id": "T11",
+      "type": "task",
+      "parent_id": "S2",
+      "title": "Renew bike insurance",
+      "status": "done",
+      "completed_at": "2026-11-02T06:00:00Z"
+    },
+    {
+      "id": "T12",
+      "type": "task",
+      "parent_id": "S2",
+      "title": "Add Ayesha to the family health policy",
+      "status": "open"
+    },
+    {
+      "id": "T13",
+      "type": "task",
+      "parent_id": "S2",
+      "title": "Claim the hospital bill from insurance",
+      "status": "open"
+    },
+    {
+      "id": "P1",
+      "type": "project",
+      "parent_id": "D1",
+      "title": "Buy a new car",
+      "status": "open",
+      "outcome": "A new car is bought and registered",
+      "gtd_bucket": "project"
+    },
+    {
+      "id": "T14",
+      "type": "task",
+      "parent_id": "P1",
+      "title": "Shortlist three models",
+      "status": "open"
+    },
+    {
+      "id": "T15",
+      "type": "task",
+      "parent_id": "P1",
+      "title": "Test drive the Creta",
+      "status": "open",
+      "aliases": [
+        "Kreta",
+        "Crater"
+      ]
+    },
+    {
+      "id": "T16",
+      "type": "task",
+      "parent_id": "P1",
+      "title": "Compare car loan offers",
+      "status": "open"
+    },
+    {
+      "id": "T17",
+      "type": "task",
+      "parent_id": "P1",
+      "title": "Sell the old Swift",
+      "status": "open"
+    },
+    {
+      "id": "P2",
+      "type": "project",
+      "parent_id": "D1",
+      "title": "Move to the new flat",
+      "status": "open",
+      "outcome": "We live in the new flat in Kakkanad",
+      "gtd_bucket": "project"
+    },
+    {
+      "id": "T18",
+      "type": "task",
+      "parent_id": "P2",
+      "title": "Sign the rental agreement",
+      "status": "done",
+      "completed_at": "2026-12-03T08:00:00Z"
+    },
+    {
+      "id": "T19",
+      "type": "task",
+      "parent_id": "P2",
+      "title": "Book the packers and movers",
+      "status": "open"
+    },
+    {
+      "id": "T20",
+      "type": "task",
+      "parent_id": "P2",
+      "title": "Transfer the broadband connection",
+      "status": "open"
+    },
+    {
+      "id": "T21",
+      "type": "task",
+      "parent_id": "P2",
+      "title": "Update the address with the bank",
+      "status": "open"
+    },
+    {
+      "id": "T22",
+      "type": "task",
+      "parent_id": "P2",
+      "title": "Buy curtains for the bedroom",
+      "status": "open"
+    },
+    {
+      "id": "S3",
+      "type": "stream",
+      "parent_id": "D1",
+      "title": "Car upkeep",
+      "status": "open"
+    },
+    {
+      "id": "T23",
+      "type": "task",
+      "parent_id": "S3",
+      "title": "Service the car",
+      "status": "open",
+      "repeat": "FREQ=MONTHLY;INTERVAL=6",
+      "repeat_from": "completion",
+      "due": "2027-03-01"
+    },
+    {
+      "id": "T24",
+      "type": "task",
+      "parent_id": "S3",
+      "title": "Check the tyre pressure",
+      "status": "open",
+      "repeat": "FREQ=WEEKLY;BYDAY=SU",
+      "due": "2026-12-13"
+    },
+    {
+      "id": "T25",
+      "type": "task",
+      "parent_id": "S3",
+      "title": "Fix the dent on the rear door",
+      "status": "open"
+    },
+    {
+      "id": "T26",
+      "type": "task",
+      "parent_id": "S3",
+      "title": "Renew the pollution certificate",
+      "status": "open",
+      "due": "2027-01-08"
+    },
+    {
+      "id": "S4",
+      "type": "stream",
+      "parent_id": "D1",
+      "title": "Health",
+      "status": "open"
+    },
+    {
+      "id": "T27",
+      "type": "task",
+      "parent_id": "S4",
+      "title": "Book a dentist appointment",
+      "status": "open"
+    },
+    {
+      "id": "T28",
+      "type": "task",
+      "parent_id": "S4",
+      "title": "Book an eye test",
+      "status": "open"
+    },
+    {
+      "id": "T29",
+      "type": "task",
+      "parent_id": "S4",
+      "title": "Go for a morning walk",
+      "status": "open",
+      "repeat": "FREQ=DAILY",
+      "due": "2026-12-11"
+    },
+    {
+      "id": "T30",
+      "type": "task",
+      "parent_id": "S4",
+      "title": "Refill the blood pressure tablets",
+      "status": "open",
+      "repeat": "FREQ=MONTHLY;BYMONTHDAY=20",
+      "due": "2026-12-20"
+    },
+    {
+      "id": "T31",
+      "type": "task",
+      "parent_id": "S4",
+      "title": "Get the cholesterol test done",
+      "status": "open"
+    },
+    {
+      "id": "D2",
+      "type": "domain",
+      "parent_id": null,
+      "title": "Family",
+      "status": "open"
+    },
+    {
+      "id": "P3",
+      "type": "project",
+      "parent_id": "D2",
+      "title": "Baby preparation",
+      "status": "open",
+      "outcome": "Everything is ready before the baby arrives",
+      "gtd_bucket": "project"
+    },
+    {
+      "id": "T32",
+      "type": "task",
+      "parent_id": "P3",
+      "title": "Book the hospital checkup",
+      "status": "open"
+    },
+    {
+      "id": "T33",
+      "type": "task",
+      "parent_id": "P3",
+      "title": "Buy a baby car seat",
+      "status": "open"
+    },
+    {
+      "id": "T34",
+      "type": "task",
+      "parent_id": "P3",
+      "title": "Set up the crib",
+      "status": "open"
+    },
+    {
+      "id": "ST1",
+      "type": "subtask",
+      "parent_id": "T34",
+      "title": "Buy the crib mattress",
+      "status": "open"
+    },
+    {
+      "id": "ST2",
+      "type": "subtask",
+      "parent_id": "T34",
+      "title": "Fix the crib to the wall",
+      "status": "open"
+    },
+    {
+      "id": "T35",
+      "type": "task",
+      "parent_id": "P3",
+      "title": "Pack the hospital bag",
+      "status": "open"
+    },
+    {
+      "id": "T36",
+      "type": "task",
+      "parent_id": "P3",
+      "title": "Pick a paediatrician",
+      "status": "open"
+    },
+    {
+      "id": "P4",
+      "type": "project",
+      "parent_id": "D2",
+      "title": "Hiba's school admission",
+      "status": "open",
+      "aliases": [
+        "Heba school admission",
+        "Hiba admission"
+      ],
+      "outcome": "Hiba has a seat in grade 1 for June",
+      "gtd_bucket": "project"
+    },
+    {
+      "id": "T37",
+      "type": "task",
+      "parent_id": "P4",
+      "title": "Fill the admission form for Hiba",
+      "status": "open"
+    },
+    {
+      "id": "ST3",
+      "type": "subtask",
+      "parent_id": "T37",
+      "title": "Scan Hiba's passport photo",
+      "status": "open"
+    },
+    {
+      "id": "ST4",
+      "type": "subtask",
+      "parent_id": "T37",
+      "title": "Get the transfer certificate from the play school",
+      "status": "open"
+    },
+    {
+      "id": "T38",
+      "type": "task",
+      "parent_id": "P4",
+      "title": "Get Hiba's birth certificate copy",
+      "status": "open"
+    },
+    {
+      "id": "T39",
+      "type": "task",
+      "parent_id": "P4",
+      "title": "Pay the admission fee",
+      "status": "open"
+    },
+    {
+      "id": "S5",
+      "type": "stream",
+      "parent_id": "D2",
+      "title": "Parents",
+      "status": "open"
+    },
+    {
+      "id": "T40",
+      "type": "task",
+      "parent_id": "S5",
+      "title": "Call Umma",
+      "status": "open",
+      "repeat": "FREQ=WEEKLY;BYDAY=SU",
+      "due": "2026-12-13",
+      "context": "calls"
+    },
+    {
+      "id": "T41",
+      "type": "task",
+      "parent_id": "S5",
+      "title": "Get Uppa's medicines",
+      "status": "open",
+      "repeat": "FREQ=MONTHLY;BYMONTHDAY=18",
+      "due": "2026-12-18"
+    },
+    {
+      "id": "T42",
+      "type": "task",
+      "parent_id": "S5",
+      "title": "Book Uppa's cardiology review",
+      "status": "open"
+    },
+    {
+      "id": "T43",
+      "type": "task",
+      "parent_id": "S5",
+      "title": "Fix the gate at Umma's house",
+      "status": "open"
+    },
+    {
+      "id": "P5",
+      "type": "project",
+      "parent_id": "D2",
+      "title": "Umrah trip for parents",
+      "status": "open",
+      "aliases": [
+        "Umra trip",
+        "Omra trip"
+      ],
+      "outcome": "Umma and Uppa complete Umrah in March",
+      "gtd_bucket": "project"
+    },
+    {
+      "id": "T44",
+      "type": "task",
+      "parent_id": "P5",
+      "title": "Apply for the Umrah visas",
+      "status": "open"
+    },
+    {
+      "id": "T45",
+      "type": "task",
+      "parent_id": "P5",
+      "title": "Book flights to Jeddah",
+      "status": "open"
+    },
+    {
+      "id": "T46",
+      "type": "task",
+      "parent_id": "P5",
+      "title": "Get the meningitis vaccination certificates",
+      "status": "open"
+    },
+    {
+      "id": "T47",
+      "type": "task",
+      "parent_id": "P5",
+      "title": "Book the hotel in Makkah",
+      "status": "open"
+    },
+    {
+      "id": "S6",
+      "type": "stream",
+      "parent_id": "D2",
+      "title": "Kids activities",
+      "status": "open"
+    },
+    {
+      "id": "T48",
+      "type": "task",
+      "parent_id": "S6",
+      "title": "Pay Hiba's swimming class fee",
+      "status": "open",
+      "repeat": "FREQ=MONTHLY;BYMONTHDAY=1",
+      "due": "2027-01-01"
+    },
+    {
+      "id": "T49",
+      "type": "task",
+      "parent_id": "S6",
+      "title": "Buy Hiba's school shoes",
+      "status": "open"
+    },
+    {
+      "id": "T50",
+      "type": "task",
+      "parent_id": "S6",
+      "title": "Sign Hiba up for the art camp",
+      "status": "open"
+    },
+    {
+      "id": "P6",
+      "type": "project",
+      "parent_id": "D2",
+      "title": "Ayesha's birthday party",
+      "status": "open",
+      "outcome": "Ayesha gets a surprise party on 28 December",
+      "gtd_bucket": "project"
+    },
+    {
+      "id": "T51",
+      "type": "task",
+      "parent_id": "P6",
+      "title": "Book the restaurant",
+      "status": "open"
+    },
+    {
+      "id": "T52",
+      "type": "task",
+      "parent_id": "P6",
+      "title": "Order the cake",
+      "status": "open"
+    },
+    {
+      "id": "T53",
+      "type": "task",
+      "parent_id": "P6",
+      "title": "Invite her college friends",
+      "status": "open"
+    },
+    {
+      "id": "D3",
+      "type": "domain",
+      "parent_id": null,
+      "title": "PIH",
+      "status": "open",
+      "aliases": [
+        "P I H"
+      ]
+    },
+    {
+      "id": "P7",
+      "type": "project",
+      "parent_id": "D3",
+      "title": "Server monitoring rollout",
+      "status": "open",
+      "aliases": [
+        "monitoring rollout"
+      ],
+      "outcome": "Every server is monitored with alerts",
+      "gtd_bucket": "project"
+    },
+    {
+      "id": "T54",
+      "type": "task",
+      "parent_id": "P7",
+      "title": "Install the exporter on new servers",
+      "status": "open"
+    },
+    {
+      "id": "T55",
+      "type": "task",
+      "parent_id": "P7",
+      "title": "Write the alert rules",
+      "status": "open"
+    },
+    {
+      "id": "T56",
+      "type": "task",
+      "parent_id": "P7",
+      "title": "Build the Grafana dashboard",
+      "status": "open",
+      "aliases": [
+        "graphana dashboard",
+        "Grafana board"
+      ]
+    },
+    {
+      "id": "T57",
+      "type": "task",
+      "parent_id": "P7",
+      "title": "Get firewall approval for the monitoring ports",
+      "status": "open",
+      "gtd_bucket": "waiting_for",
+      "waiting_on": "PE4",
+      "follow_up_at": "2026-12-14T09:00"
+    },
+    {
+      "id": "P8",
+      "type": "project",
+      "parent_id": "D3",
+      "title": "Server backup rollout",
+      "status": "open",
+      "outcome": "Every database server has tested nightly backups",
+      "gtd_bucket": "project"
+    },
+    {
+      "id": "T58",
+      "type": "task",
+      "parent_id": "P8",
+      "title": "Configure nightly backups for the database servers",
+      "status": "open"
+    },
+    {
+      "id": "T59",
+      "type": "task",
+      "parent_id": "P8",
+      "title": "Test restoring a backup",
+      "status": "open"
+    },
+    {
+      "id": "T60",
+      "type": "task",
+      "parent_id": "P8",
+      "title": "Buy extra storage for backups",
+      "status": "open"
+    },
+    {
+      "id": "P9",
+      "type": "project",
+      "parent_id": "D3",
+      "title": "Log shipping rollout",
+      "status": "open",
+      "outcome": "All server logs reach the central log store",
+      "gtd_bucket": "project"
+    },
+    {
+      "id": "T61",
+      "type": "task",
+      "parent_id": "P9",
+      "title": "Set up the log collector",
+      "status": "open"
+    },
+    {
+      "id": "T62",
+      "type": "task",
+      "parent_id": "P9",
+      "title": "Decide the log retention period",
+      "status": "open"
+    },
+    {
+      "id": "P10",
+      "type": "project",
+      "parent_id": "D3",
+      "title": "Kubernetes migration",
+      "status": "open",
+      "aliases": [
+        "cube migration",
+        "cubernetes migration",
+        "k8s migration"
+      ],
+      "outcome": "The billing and lab apps run on Kubernetes",
+      "gtd_bucket": "project"
+    },
+    {
+      "id": "T63",
+      "type": "task",
+      "parent_id": "P10",
+      "title": "Move the billing service to Kubernetes",
+      "status": "open"
+    },
+    {
+      "id": "ST5",
+      "type": "subtask",
+      "parent_id": "T63",
+      "title": "Containerise the billing service",
+      "status": "open"
+    },
+    {
+      "id": "ST6",
+      "type": "subtask",
+      "parent_id": "T63",
+      "title": "Move the billing database secrets",
+      "status": "open"
+    },
+    {
+      "id": "T64",
+      "type": "task",
+      "parent_id": "P10",
+      "title": "Set up the ingress controller",
+      "status": "open"
+    },
+    {
+      "id": "T65",
+      "type": "task",
+      "parent_id": "P10",
+      "title": "Write the migration runbook",
+      "status": "open"
+    },
+    {
+      "id": "T66",
+      "type": "task",
+      "parent_id": "P10",
+      "title": "Train the support team on kubectl",
+      "status": "open"
+    },
+    {
+      "id": "P11",
+      "type": "project",
+      "parent_id": "D3",
+      "title": "Firewall replacement",
+      "status": "open",
+      "outcome": "The new firewall is live at both hospitals",
+      "gtd_bucket": "project"
+    },
+    {
+      "id": "T67",
+      "type": "task",
+      "parent_id": "P11",
+      "title": "Get quotes from three firewall vendors",
+      "status": "open"
+    },
+    {
+      "id": "T68",
+      "type": "task",
+      "parent_id": "P11",
+      "title": "Plan the cut-over weekend",
+      "status": "open"
+    },
+    {
+      "id": "P12",
+      "type": "project",
+      "parent_id": "D3",
+      "title": "SIO audit preparation",
+      "status": "open",
+      "aliases": [
+        "S I O audit",
+        "CIO audit"
+      ],
+      "outcome": "The SIO audit closes with no major findings",
+      "gtd_bucket": "project"
+    },
+    {
+      "id": "T69",
+      "type": "task",
+      "parent_id": "P12",
+      "title": "Collect the access review evidence",
+      "status": "open"
+    },
+    {
+      "id": "T70",
+      "type": "task",
+      "parent_id": "P12",
+      "title": "Update the asset register",
+      "status": "open"
+    },
+    {
+      "id": "T71",
+      "type": "task",
+      "parent_id": "P12",
+      "title": "Fix last year's open audit findings",
+      "status": "open"
+    },
+    {
+      "id": "S7",
+      "type": "stream",
+      "parent_id": "D3",
+      "title": "Weekly reporting",
+      "status": "open"
+    },
+    {
+      "id": "T72",
+      "type": "task",
+      "parent_id": "S7",
+      "title": "Send the weekly status report",
+      "status": "open",
+      "repeat": "FREQ=WEEKLY;BYDAY=TH",
+      "due": "2026-12-17"
+    },
+    {
+      "id": "T73",
+      "type": "task",
+      "parent_id": "S7",
+      "title": "Update the uptime sheet",
+      "status": "open",
+      "repeat": "FREQ=WEEKLY;BYDAY=MO",
+      "due": "2026-12-14"
+    },
+    {
+      "id": "S8",
+      "type": "stream",
+      "parent_id": "D3",
+      "title": "Team",
+      "status": "open"
+    },
+    {
+      "id": "T74",
+      "type": "task",
+      "parent_id": "S8",
+      "title": "One-to-one with Faiz",
+      "status": "open",
+      "repeat": "FREQ=WEEKLY;BYDAY=TU",
+      "due": "2026-12-15"
+    },
+    {
+      "id": "T75",
+      "type": "task",
+      "parent_id": "S8",
+      "title": "Approve the leave requests",
+      "status": "open"
+    },
+    {
+      "id": "T76",
+      "type": "task",
+      "parent_id": "S8",
+      "title": "Plan the team training budget",
+      "status": "open"
+    },
+    {
+      "id": "S9",
+      "type": "stream",
+      "parent_id": "D3",
+      "title": "Helpdesk escalations",
+      "status": "open"
+    },
+    {
+      "id": "T77",
+      "type": "task",
+      "parent_id": "S9",
+      "title": "Fix the printer in the pharmacy",
+      "status": "open"
+    },
+    {
+      "id": "T78",
+      "type": "task",
+      "parent_id": "S9",
+      "title": "Reset the VPN for the radiology team",
+      "status": "open"
+    },
+    {
+      "id": "T79",
+      "type": "task",
+      "parent_id": "S9",
+      "title": "Look into the slow email complaints",
+      "status": "open"
+    },
+    {
+      "id": "P13",
+      "type": "project",
+      "parent_id": "D3",
+      "title": "L1 support handover",
+      "status": "open",
+      "aliases": [
+        "L one handover",
+        "level one handover"
+      ],
+      "outcome": "The L1 team runs the ticket queue on its own",
+      "gtd_bucket": "project"
+    },
+    {
+      "id": "T80",
+      "type": "task",
+      "parent_id": "P13",
+      "title": "Write the L1 troubleshooting guide",
+      "status": "open"
+    },
+    {
+      "id": "T81",
+      "type": "task",
+      "parent_id": "P13",
+      "title": "Hand over the ticket queue to the L1 team",
+      "status": "open"
+    },
+    {
+      "id": "P14",
+      "type": "project",
+      "parent_id": "D3",
+      "title": "Laptop refresh",
+      "status": "open",
+      "outcome": "Every finance user has a new laptop",
+      "gtd_bucket": "project"
+    },
+    {
+      "id": "T82",
+      "type": "task",
+      "parent_id": "P14",
+      "title": "Collect the old laptops from the finance team",
+      "status": "open"
+    },
+    {
+      "id": "T83",
+      "type": "task",
+      "parent_id": "P14",
+      "title": "Image the new laptops",
+      "status": "open"
+    },
+    {
+      "id": "T84",
+      "type": "task",
+      "parent_id": "P14",
+      "title": "Drop the old laptops at the recycler",
+      "status": "open"
+    },
+    {
+      "id": "D4",
+      "type": "domain",
+      "parent_id": null,
+      "title": "HYQE",
+      "status": "open",
+      "aliases": [
+        "hike",
+        "hi Q",
+        "high cue"
+      ]
+    },
+    {
+      "id": "P15",
+      "type": "project",
+      "parent_id": "D4",
+      "title": "Phase 1 testing",
+      "status": "open",
+      "outcome": "Phase 1 passes testing on Android and iPhone",
+      "gtd_bucket": "project"
+    },
+    {
+      "id": "T85",
+      "type": "task",
+      "parent_id": "P15",
+      "title": "Test the login flow",
+      "status": "open"
+    },
+    {
+      "id": "T86",
+      "type": "task",
+      "parent_id": "P15",
+      "title": "Test the payment page",
+      "status": "open"
+    },
+    {
+      "id": "T87",
+      "type": "task",
+      "parent_id": "P15",
+      "title": "Test push notifications on Android",
+      "status": "open"
+    },
+    {
+      "id": "P16",
+      "type": "project",
+      "parent_id": "D4",
+      "title": "Investor deck",
+      "status": "open",
+      "outcome": "The investor deck is ready to send",
+      "gtd_bucket": "project"
+    },
+    {
+      "id": "T88",
+      "type": "task",
+      "parent_id": "P16",
+      "title": "Collect the user numbers",
+      "status": "open"
+    },
+    {
+      "id": "T89",
+      "type": "task",
+      "parent_id": "P16",
+      "title": "Write the market size slide",
+      "status": "open"
+    },
+    {
+      "id": "T90",
+      "type": "task",
+      "parent_id": "P16",
+      "title": "Get feedback from Shereef on the deck",
+      "status": "open",
+      "gtd_bucket": "waiting_for",
+      "waiting_on": "PE2",
+      "follow_up_at": "2026-12-15T09:00"
+    },
+    {
+      "id": "P17",
+      "type": "project",
+      "parent_id": "D4",
+      "title": "App store launch",
+      "status": "open",
+      "outcome": "The app is live on both stores",
+      "gtd_bucket": "project"
+    },
+    {
+      "id": "T91",
+      "type": "task",
+      "parent_id": "P17",
+      "title": "Prepare the store screenshots",
+      "status": "open"
+    },
+    {
+      "id": "ST7",
+      "type": "subtask",
+      "parent_id": "T91",
+      "title": "Take the Android screenshots",
+      "status": "open"
+    },
+    {
+      "id": "ST8",
+      "type": "subtask",
+      "parent_id": "T91",
+      "title": "Take the iPhone screenshots",
+      "status": "open"
+    },
+    {
+      "id": "T92",
+      "type": "task",
+      "parent_id": "P17",
+      "title": "Write the privacy policy",
+      "status": "open"
+    },
+    {
+      "id": "T93",
+      "type": "task",
+      "parent_id": "P17",
+      "title": "Submit the app for review",
+      "status": "open"
+    },
+    {
+      "id": "P18",
+      "type": "project",
+      "parent_id": "D4",
+      "title": "Website relaunch",
+      "status": "open",
+      "outcome": "The new website is live",
+      "gtd_bucket": "project"
+    },
+    {
+      "id": "T94",
+      "type": "task",
+      "parent_id": "P18",
+      "title": "Write the new landing page copy",
+      "status": "open"
+    },
+    {
+      "id": "T95",
+      "type": "task",
+      "parent_id": "P18",
+      "title": "Choose a website builder",
+      "status": "dropped"
+    },
+    {
+      "id": "S10",
+      "type": "stream",
+      "parent_id": "D4",
+      "title": "Marketing",
+      "status": "open"
+    },
+    {
+      "id": "T96",
+      "type": "task",
+      "parent_id": "S10",
+      "title": "Post on LinkedIn",
+      "status": "open",
+      "repeat": "FREQ=WEEKLY;BYDAY=MO,TH",
+      "due": "2026-12-14"
+    },
+    {
+      "id": "T97",
+      "type": "task",
+      "parent_id": "S10",
+      "title": "Reply to the app store reviews",
+      "status": "open"
+    },
+    {
+      "id": "S11",
+      "type": "stream",
+      "parent_id": "D4",
+      "title": "Company admin",
+      "status": "open"
+    },
+    {
+      "id": "T98",
+      "type": "task",
+      "parent_id": "S11",
+      "title": "File the GST return",
+      "status": "open",
+      "repeat": "FREQ=MONTHLY;BYMONTHDAY=20",
+      "due": "2026-12-20"
+    },
+    {
+      "id": "T99",
+      "type": "task",
+      "parent_id": "S11",
+      "title": "Renew the domain name",
+      "status": "open",
+      "due": "2027-02-02"
+    },
+    {
+      "id": "T100",
+      "type": "task",
+      "parent_id": "S11",
+      "title": "Pay the accountant",
+      "status": "open",
+      "repeat": "FREQ=MONTHLY;BYMONTHDAY=3",
+      "due": "2027-01-03"
+    },
+    {
+      "id": "T101",
+      "type": "task",
+      "parent_id": "S11",
+      "title": "Get the tax summary from Anoop",
+      "status": "open",
+      "gtd_bucket": "waiting_for",
+      "waiting_on": "PE5"
+    },
+    {
+      "id": "P19",
+      "type": "project",
+      "parent_id": "D4",
+      "title": "Hire a Flutter developer",
+      "status": "open",
+      "outcome": "A Flutter developer has joined",
+      "gtd_bucket": "project"
+    },
+    {
+      "id": "T102",
+      "type": "task",
+      "parent_id": "P19",
+      "title": "Write the job post",
+      "status": "open"
+    },
+    {
+      "id": "T103",
+      "type": "task",
+      "parent_id": "P19",
+      "title": "Shortlist candidates",
+      "status": "open"
+    },
+    {
+      "id": "T104",
+      "type": "task",
+      "parent_id": "P19",
+      "title": "Schedule the interviews",
+      "status": "open"
+    },
+    {
+      "id": "D5",
+      "type": "domain",
+      "parent_id": null,
+      "title": "House",
+      "status": "open"
+    },
+    {
+      "id": "S12",
+      "type": "stream",
+      "parent_id": "D5",
+      "title": "Home maintenance",
+      "status": "open"
+    },
+    {
+      "id": "T105",
+      "type": "task",
+      "parent_id": "S12",
+      "title": "Service the AC",
+      "status": "open",
+      "repeat": "FREQ=MONTHLY;INTERVAL=6",
+      "repeat_from": "completion",
+      "due": "2027-04-01"
+    },
+    {
+      "id": "T106",
+      "type": "task",
+      "parent_id": "S12",
+      "title": "Clean the water tank",
+      "status": "open"
+    },
+    {
+      "id": "T107",
+      "type": "task",
+      "parent_id": "S12",
+      "title": "Fix the leaking kitchen tap",
+      "status": "open"
+    },
+    {
+      "id": "T108",
+      "type": "task",
+      "parent_id": "S12",
+      "title": "Replace the bathroom light",
+      "status": "open"
+    },
+    {
+      "id": "T109",
+      "type": "task",
+      "parent_id": "S12",
+      "title": "Pay the society maintenance",
+      "status": "open",
+      "repeat": "FREQ=MONTHLY;BYMONTHDAY=7",
+      "due": "2027-01-07"
+    },
+    {
+      "id": "P20",
+      "type": "project",
+      "parent_id": "D5",
+      "title": "Kitchen renovation",
+      "status": "open",
+      "outcome": "The new modular kitchen is in use",
+      "gtd_bucket": "project"
+    },
+    {
+      "id": "T110",
+      "type": "task",
+      "parent_id": "P20",
+      "title": "Get quotes for the modular kitchen",
+      "status": "open"
+    },
+    {
+      "id": "T111",
+      "type": "task",
+      "parent_id": "P20",
+      "title": "Choose the countertop",
+      "status": "open"
+    },
+    {
+      "id": "T112",
+      "type": "task",
+      "parent_id": "P20",
+      "title": "Get the electrician's estimate for new sockets",
+      "status": "open",
+      "gtd_bucket": "waiting_for",
+      "waiting_on": "PE6"
+    },
+    {
+      "id": "S13",
+      "type": "stream",
+      "parent_id": "D5",
+      "title": "Groceries",
+      "status": "open"
+    },
+    {
+      "id": "T113",
+      "type": "task",
+      "parent_id": "S13",
+      "title": "Order groceries online",
+      "status": "open",
+      "repeat": "FREQ=WEEKLY;BYDAY=SA",
+      "due": "2026-12-12"
+    },
+    {
+      "id": "T114",
+      "type": "task",
+      "parent_id": "S13",
+      "title": "Buy rice and oil",
+      "status": "open"
+    },
+    {
+      "id": "D6",
+      "type": "domain",
+      "parent_id": null,
+      "title": "Community",
+      "status": "open"
+    },
+    {
+      "id": "P21",
+      "type": "project",
+      "parent_id": "D6",
+      "title": "Mosque committee fundraiser",
+      "status": "open",
+      "aliases": [
+        "masjid fundraiser"
+      ],
+      "outcome": "The fundraiser collects five lakh for the roof",
+      "gtd_bucket": "project"
+    },
+    {
+      "id": "T115",
+      "type": "task",
+      "parent_id": "P21",
+      "title": "Print the donation receipts",
+      "status": "open"
+    },
+    {
+      "id": "T116",
+      "type": "task",
+      "parent_id": "P21",
+      "title": "Collect pledges from members",
+      "status": "open"
+    },
+    {
+      "id": "T117",
+      "type": "task",
+      "parent_id": "P21",
+      "title": "Open a separate bank account for the fund",
+      "status": "open"
+    },
+    {
+      "id": "S14",
+      "type": "stream",
+      "parent_id": "D6",
+      "title": "Alumni association",
+      "status": "open"
+    },
+    {
+      "id": "T118",
+      "type": "task",
+      "parent_id": "S14",
+      "title": "Pay the annual alumni fee",
+      "status": "open"
+    },
+    {
+      "id": "T119",
+      "type": "task",
+      "parent_id": "S14",
+      "title": "Reply to the reunion email",
+      "status": "open"
+    },
+    {
+      "id": "D7",
+      "type": "domain",
+      "parent_id": null,
+      "title": "Learning",
+      "status": "open"
+    },
+    {
+      "id": "P22",
+      "type": "project",
+      "parent_id": "D7",
+      "title": "AWS certification",
+      "status": "open",
+      "outcome": "I pass the AWS Solutions Architect exam",
+      "gtd_bucket": "project"
+    },
+    {
+      "id": "T120",
+      "type": "task",
+      "parent_id": "P22",
+      "title": "Finish the practice exams",
+      "status": "open"
+    },
+    {
+      "id": "T121",
+      "type": "task",
+      "parent_id": "P22",
+      "title": "Book the exam slot",
+      "status": "open"
+    },
+    {
+      "id": "S15",
+      "type": "stream",
+      "parent_id": "D7",
+      "title": "Reading",
+      "status": "open"
+    },
+    {
+      "id": "T122",
+      "type": "task",
+      "parent_id": "S15",
+      "title": "Finish reading Deep Work",
+      "status": "open"
+    },
+    {
+      "id": "T123",
+      "type": "task",
+      "parent_id": "S15",
+      "title": "Read Getting Things Done again",
+      "status": "open"
+    },
+    {
+      "id": "P23",
+      "type": "project",
+      "parent_id": "D7",
+      "title": "Learn Arabic",
+      "status": "open",
+      "outcome": "I can hold a simple conversation in Arabic",
+      "gtd_bucket": "project"
+    },
+    {
+      "id": "T124",
+      "type": "task",
+      "parent_id": "P23",
+      "title": "Complete lesson 5",
+      "status": "open"
+    },
+    {
+      "id": "D8",
+      "type": "domain",
+      "parent_id": null,
+      "title": "Rental property",
+      "status": "open"
+    },
+    {
+      "id": "S16",
+      "type": "stream",
+      "parent_id": "D8",
+      "title": "Calicut flat",
+      "status": "open",
+      "aliases": [
+        "Kozhikode flat"
+      ]
+    },
+    {
+      "id": "T125",
+      "type": "task",
+      "parent_id": "S16",
+      "title": "Collect rent from the tenant",
+      "status": "open",
+      "repeat": "FREQ=MONTHLY;BYMONTHDAY=5",
+      "due": "2027-01-05"
+    },
+    {
+      "id": "T126",
+      "type": "task",
+      "parent_id": "S16",
+      "title": "Fix the tenant's geyser",
+      "status": "open"
+    },
+    {
+      "id": "T127",
+      "type": "task",
+      "parent_id": "S16",
+      "title": "Renew the rental agreement with the tenant",
+      "status": "open"
+    },
+    {
+      "id": "T128",
+      "type": "task",
+      "parent_id": "S16",
+      "title": "Pay the property tax",
+      "status": "open",
+      "due": "2027-03-31"
+    }
+  ]
+}

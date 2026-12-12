@@ -35,6 +35,11 @@ def create_app(engine: Engine | None = None) -> FastAPI:
             "contexts": [to_dict(c) for c in engine.contexts()],
         }
 
+    @app.post("/reindex")
+    async def reindex() -> dict:
+        """Embed the whole tree again, for example after changing the embedding model."""
+        return {"embedded": engine.reindex()}
+
     @app.get("/nodes/{node_id}")
     async def get_node(node_id: str) -> dict:
         with _errors_as_http():

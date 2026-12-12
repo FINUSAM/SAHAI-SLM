@@ -84,7 +84,7 @@ The engine is split into small modules, each behind one interface, so any implem
 
 **Model call.** The model gets one compact prompt: the rules pre-pass hints (each resolved date under a short label T1, T2, … and each repeat rule under R1, R2, …), the retrieved candidates (each with a short label and its full path, in shuffled order), up to three similar past corrections, and the user's text. The untuned baseline also gets the GTD rules in its prompt; the fine-tuned model has learned them and runs without. It returns the JSON defined in the output contract section. The grammar is built per request: it forces valid JSON, fixes the field order and allows only the labels of the retrieved candidates and of the resolved dates and repeat rules. The grammar makes the output well-formed, not correct. M2 compares one pass (split and place together) with two passes (extract items, retrieve per item, then place).
 
-**Retrieval.** Embed the whole input and overlapping windows of about 30 words, because speech transcripts often have no sentence breaks. Search vector and keyword indexes, merge the results, keep only open items plus recently completed ones, and return the top matches at each level: about 3 domains, 5 projects or streams and 8 tasks. Names the speech recognizer gets wrong are matched through aliases stored on nodes and people ("hike" finds HYQE). The Inbox is always offered as a candidate parent.
+**Retrieval.** Embed the whole input and overlapping windows of about 30 words, because speech transcripts often have no sentence breaks. Search vector and keyword indexes, merge the results, keep only open items plus those completed in the last 14 days, and return the top matches at each level: about 3 domains, 5 projects or streams and 8 tasks (tasks and subtasks). The two rankings are merged by reciprocal rank fusion. Every ancestor of a node kept is offered too, so a new item can go next to a match, and so can every node the rules module named exactly. What is embedded for a node is its path, plus its aliases. Vectors are rebuilt lazily: a rename or move clears the vectors of the node and everything under it, and the next retrieval embeds whatever has no vector for the current model version. Names the speech recognizer gets wrong are matched through aliases stored on nodes and people ("hike" finds HYQE). The Inbox is always offered as a candidate parent.
 
 **Name matches in the rules pre-pass.** The rules module matches a whole title, a whole person name or a whole alias, ignoring case. It never matches part of a title: "new bank account" does not match the task "Open new bank account". Partial and fuzzy matches are the retrieval module's job.
 
@@ -106,7 +106,9 @@ class RulesEngine(Protocol):      # modules/rules
     # KnownName: id, kind (node | person), name, aliases. Name matches carry IDs, so plain strings are not enough.
 
 class Embedder(Protocol):         # modules/embedder
-    def embed(self, texts: list[str]) -> list[list[float]]: ...
+    version: str                   # model name and revision, stored beside each vector
+    def embed(self, texts: list[str], role: str = "document") -> list[list[float]]: ...
+    # role: "document" for stored paths, "query" for what the user said. Some models prefix them differently.
 
 class Store(Protocol):            # modules/store
     def tz(self) -> str: ...
@@ -120,15 +122,20 @@ class Store(Protocol):            # modules/store
     def people(self) -> list[Person]: ...
     def contexts(self) -> list[Context]: ...
     def edits(self) -> list[dict]: ...                                        # the edit log
-    def search_vector(self, vec: list[float], k: int, types: list[str]) -> list[Hit]: ...
-    def search_keyword(self, query: str, k: int, types: list[str]) -> list[Hit]: ...
+    def nodes_without_vectors(self, version: str) -> list[Node]: ...          # new, renamed, moved, or another model
+    def put_vectors(self, vectors: dict[str, list[float]], version: str) -> None: ...
+    def clear_vectors(self) -> None: ...                                      # for /reindex
+    def search_vector(self, vec: list[float], k: int, types: list[str], done_since: str) -> list[Hit]: ...
+    def search_keyword(self, words: list[str], k: int, types: list[str], done_since: str) -> list[Hit]: ...
+    # Search returns open nodes and nodes done at or after done_since; never dropped ones or the Inbox.
     def find_people(self, name: str) -> list[Person]: ...
     def similar_captures(self, vec: list[float], k: int) -> list[CaptureRecord]: ...
     def save(self, items: list[Item], new_people: list[NewPerson] = ()) -> list[str]: ...
     def log_capture(self, record: CaptureRecord) -> None: ...
 
 class Retriever(Protocol):        # modules/retrieval
-    def candidates(self, text: str, hints: Hints) -> Candidates: ...
+    def candidates(self, text: str, hints: Hints, now: datetime) -> Candidates: ...
+    # now decides which done items are still recent.
 
 class Placer(Protocol):           # modules/placer
     def propose(self, text: str, hints: Hints, candidates: Candidates,
@@ -337,7 +344,7 @@ The stack is chosen so the parts that will run on the phone are the same here: G
 | API | FastAPI + Uvicorn |
 | Model runtime | llama-cpp-python (GGUF, grammar-forced JSON) |
 | Base model candidates | Small open instruct models, 1.5B–3B (e.g. Qwen, Llama 3.x small, Gemma); pick after the baseline test |
-| Embeddings | Small multilingual sentence-embedding model (e.g. E5-small / BGE-small class), \~384 dims |
+| Embeddings | multilingual-e5-small (MIT), 384 dims, run with ONNX Runtime on the laptop as on the phone. Chosen in M1 over paraphrase-multilingual-MiniLM-L12-v2 and granite-embedding-97m-multilingual-r2 (both Apache-2.0): all three found every needed item in the development cases, and e5-small missed the fewest under stress |
 | Storage | SQLite + sqlite-vec + FTS5 |
 | Date parsing | dateparser, in the user's timezone |
 | Fine-tuning | LoRA via PEFT or Unsloth, export to GGUF, quantize to Q4 |
@@ -360,9 +367,9 @@ sahai-capture-engine/
 ├─ modules/
 │  ├─ stt/              # interface.py, whisper_local.py (optional); browser STT lives in apps/web
 │  ├─ rules/            # interface.py, default.py, tests/
-│  ├─ embedder/         # interface.py, sentence_tf.py, onnx.py, tests/
+│  ├─ embedder/         # interface.py, onnx.py, known_models.py, download.py, fake.py, tests/
 │  ├─ store/            # interface.py, sqlite_store.py, schema.sql, tests/
-│  ├─ retrieval/        # interface.py, hybrid.py, tests/
+│  ├─ retrieval/        # interface.py, hybrid.py, words.py, fake.py, tests/
 │  ├─ placer/           # interface.py, llamacpp.py, mock.py, prompts/, grammar builder, tests/
 │  ├─ validator/        # interface.py, default.py, tests/
 │  └─ scheduler/        # interface.py, log_scheduler.py, tests/
@@ -457,7 +464,7 @@ Six milestones run in order. Each one ends with a check that has to pass before 
 1. **M0: Foundation.** Repo, SQLite schema, seed GTD trees (fake users plus a copy of your own structure), manual tree editing through the API. Decision rules reviewed and agreed. Speech style guide written from the owner's real dictated messages.
    - Done when: a seed tree loads, `/tree` returns it with correct paths, and the decision rules cover every case type in the evaluation table.
 2. **M1: Retrieval.** Embeddings, FTS5, aliases, word windows, merge, multi-level top-k, re-embed on rename or move.
-   - Done when: for each development case, the correct parent is in the retrieved candidates (target: 95% or more of cases).
+   - Done when: for each development case, the correct parent is in the retrieved candidates (target: 95% or more of cases). A case passes when every stored ID its expected answer uses is offered: parents, update targets, duplicates, linked items, blockers and people (owner, 12 Dec 2026). Measured with `make eval-retrieval`.
 3. **M2: Baseline model and phone benchmark.** Off-the-shelf 1.5B and 3B instruct models with the prompt and the per-request grammar, no fine-tuning. Rules pre-pass and validation layer. One pass compared with two passes. Every candidate runs on a real mid-range Android phone with a full-length prompt: load time, latency, peak RAM.
    - Done when: the eval harness records a baseline development score for each case type, models too slow for the phone are dropped, and the pass count is chosen.
 4. **M3: Review loop.** The frontend page, `/capture`, `/answer` and `/commit`, correction logging, the log scheduler.
@@ -643,7 +650,13 @@ Answers dated 12 Dec 2026 were given by the owner in the kickoff session. Where 
 - [x] How is a partly done task handled ("80% is done")?
 
   It stays open, and the user's words are added to its notes. No new field. (12 Dec 2026)
-- [ ] Two rules are still undecided, see `docs/decision_rules.md` section 13: when to use the `someday_maybe` and `reference` buckets, and what counts as "fits no existing domain".
+- [x] When are the `someday_maybe` and `reference` buckets used, and what happens when the user says a stream is done?
+  Buckets only on clear wording ("someday", "for reference"). A stream said to be done changes nothing and the engine asks what was meant. (12 Dec 2026, see `docs/decision_rules.md` sections 10 and 15)
+- [ ] What counts as "fits no existing domain" for a new domain? Until decided, a domain is created only when the user asks for a new area in so many words (`docs/decision_rules.md` section 13).
+- [x] What counts as a pass for M1, and how far back does "recently completed" reach?
+  Every stored ID the expected answer uses must be among the candidates. Recently completed means the last 14 days. (12 Dec 2026)
+- [x] Which embedding model, and which runtime?
+  Compare three small multilingual models on the development cases and keep the best; run it with ONNX Runtime. The comparison chose multilingual-e5-small. (12 Dec 2026)
 - [ ] Is planning a timed day schedule part of this engine, or a separate feature?
 - [ ] Which base model: test 1.5B and 3B in M2 and decide from the numbers?
 - [x] Which languages at launch: English only, or Malayalam-English mixing?

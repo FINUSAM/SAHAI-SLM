@@ -7,6 +7,7 @@ in `data/seed_trees/`.
 | --- | --- |
 | `starter_cases.jsonl` | c01 to c20, from the starter kit, against the demo tree |
 | `m0_cases.jsonl` | 31 cases written by hand in M0: c21 to c43 (demo tree), e01 (empty tree), s01 to s07 (shop owner tree) |
+| `m1_cases.jsonl` | 81 cases written by hand in M1 against the busy tree (184 nodes): b01 to b88. b61 to b85 paraphrase the titles, so keyword search alone cannot find the answer |
 
 | Field | Meaning |
 | --- | --- |
@@ -29,9 +30,12 @@ the schemas, every ID exists in the tree, every `source_span` appears in the inp
 hold, and every date matches a rules hint. In `remind_at` and `follow_up_at`, a date-only hint
 appears with the 09:00 default added.
 
-The 51 cases cover all 32 case types in the spec's evaluation table; `docs/coverage.md` lists
+The 132 cases cover all 32 case types in the spec's evaluation table; `docs/coverage.md` lists
 which case tests which type. `docs/case_review.md` shows every case in readable form, with the
-seven judgement calls first.
+judgement calls first.
+
+Retrieval is measured on the same cases (`make eval-retrieval`). On the small trees retrieval
+offers nearly every node, so only the busy tree's cases test it.
 
 Stray Malayalam words appear in one case (c30). Full Malayalam-English mixing is out of scope
 at launch.

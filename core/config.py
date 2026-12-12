@@ -1,7 +1,7 @@
 """Reads config.yaml: which implementation each module uses, and where the database is."""
 
 import os
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 import yaml
@@ -61,3 +61,8 @@ def stand_ins(seed_tree: str | None = None, cases: str | None = None) -> Config:
             "scheduler": ModuleChoice("fake"),
         },
     )
+
+
+def with_choices(config: Config, **choices: ModuleChoice) -> Config:
+    """A copy of `config` with some modules switched, for example embedder=ModuleChoice(...)."""
+    return replace(config, modules={**config.modules, **choices})

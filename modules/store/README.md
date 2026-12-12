@@ -17,9 +17,14 @@ Both stores pass the same tests in `tests/test_store_contract.py`, because both 
 The structure rules themselves (what may sit under what) are in `core/tree_rules.py`, shared
 with the validator.
 
-Built in M0: the tree, manual edits, the edit log, people, contexts, and the keyword index kept
-in step with the tree. Not built yet: search (M1), saving a reviewed proposal and the capture
-log (M3). Those methods raise `NotImplementedError` naming the milestone.
+Built: the tree, manual edits, the edit log, people, contexts, and search (M1). The keyword
+index is kept in step with every write. A rename or move clears the stored vectors of the node
+and everything under it; retrieval embeds them again. Search returns open nodes and nodes done
+since a given time, never dropped ones or the Inbox. Not built yet: saving a reviewed proposal
+and the capture log (M3). Those methods raise `NotImplementedError` naming the milestone.
+
+The in-memory store searches with plain Python: vector order is the same as SQLite's, keyword
+ranking only counts matching words.
 
 Porting note: `tree_ops.py` and `core/tree_rules.py` are the logic to port. A Dart store only
 needs the eleven row primitives listed in the `Rows` protocol at the top of `tree_ops.py`.

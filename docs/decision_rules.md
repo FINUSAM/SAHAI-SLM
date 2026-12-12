@@ -149,7 +149,10 @@ The rules module resolves every time phrase. The model only chooses the field an
 - `gtd_bucket`: a domain and a stream have none. A project's is `project`. For a task or
   subtask the first that applies wins: `waiting_for` under section 9; `calendar` when it has
   `starts_at`; `inbox` when it is filed in the Inbox; otherwise `next_action`. **(proposed)**
-  No rule produces `someday_maybe` or `reference` yet (see section 13).
+- `someday_maybe` and `reference` are used only on clear wording, and then replace
+  `next_action` or `inbox`. "Someday", "maybe one day", "at some point" give `someday_maybe`.
+  "Note that", "for reference", "just so I remember" give `reference`: something to keep, not
+  to do. Without such words neither is used. (owner, 12 Dec 2026)
 
 ## 11. Titles and notes
 
@@ -171,17 +174,13 @@ When two rules conflict, the earlier one in this list wins.
 
 These have no rule yet. Raise them with the owner; do not invent a rule.
 
-- **Unused buckets.** `someday_maybe` and `reference` are in the contract, but no rule says when
-  to use them.
 - **New domain.** Section 3 says a new domain is for something that "fits no existing domain",
   with no test for what counts as a reasonable fit. Until there is one, a domain is created only
   when the user asks for a new area in so many words.
-- **Completing a stream.** "Money admin is done" names something that cannot be done. No rule
-  says whether to ask or to ignore it.
 
 The points the owner decided on 12 Dec 2026 (appointments, marking done, rescheduling, handing
-over, partly done, new streams, contexts, corrections to the assistant, tasks under a domain) now
-have rules in sections 1, 3, 7, 10, 15 and 16.
+over, partly done, new streams, contexts, corrections to the assistant, tasks under a domain,
+unused buckets, completing a stream) now have rules in sections 1, 3, 7, 10, 15 and 16.
 
 ## 14. Clarification rounds
 
@@ -214,6 +213,9 @@ quotes the user in `source_span`. An update is never suggested.
 - **Done.** A project, task or subtask can be completed. Completing a repeating task logs the
   completion and moves it to its next date. "Still pending" or "not done yet" about an open item
   changes nothing, so it produces no item.
+- **Completing a stream.** A stream cannot be done. "Money admin is done" changes nothing: the
+  intent is `unclear`, and one question asks whether a task in it was finished or the whole area
+  should be closed. Closing a stream is a manual action. (owner, 12 Dec 2026)
 - **Partly done.** A share of the work ("80% done", "almost done") is not done. The output is
   `add_note` with the progress in a few words, and nothing else changes.
 - **Reschedule.** The field that changes is the one the user names ("move the reminder", "move

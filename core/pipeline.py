@@ -4,7 +4,7 @@
 the steps of a capture in order and passes manual tree edits to the store. Nothing here
 decides anything about GTD: each decision belongs to a module.
 
-M0 runs the capture steps up to the checked proposal. Review, saving, scheduling and the
+The capture steps run up to the checked proposal. Review, saving, scheduling and the
 capture log are added in M3.
 """
 
@@ -28,9 +28,12 @@ from core.types import (
 )
 from modules.embedder.fake import FakeEmbedder
 from modules.embedder.interface import Embedder
+from modules.embedder.known_models import KNOWN_MODELS
+from modules.embedder.onnx import OnnxEmbedder
 from modules.placer.interface import Placer
 from modules.placer.mock import MockPlacer
 from modules.retrieval.fake import OfferEverything
+from modules.retrieval.hybrid import HybridRetriever, Settings
 from modules.retrieval.interface import Retriever
 from modules.rules.fake import FakeRules
 from modules.rules.interface import RulesEngine
@@ -85,7 +88,7 @@ class Engine:
             everything_said, self.known_names(), self.store.contexts(), now, tz
         )
         if candidate_ids is None:
-            candidates = self.retriever.candidates(text, hints)
+            candidates = self.retriever.candidates(everything_said, hints, now)
         else:
             candidates = self.fixed_candidates(candidate_ids)
         proposal = self.placer.propose(text, hints, candidates, [], previous, answers)
@@ -145,18 +148,30 @@ class Engine:
     def delete_node(self, node_id: str) -> None:
         self.store.delete_node(node_id, source="manual")
 
+    def reindex(self) -> int:
+        """Embed the whole tree again, for example after a model change. Returns the count."""
+        if not hasattr(self.retriever, "reindex"):
+            return 0  # the stand-in retriever keeps no index
+        return self.retriever.reindex()
+
 
 # --- choosing implementations ------------------------------------------------------------------
+
+
+def embedding_models() -> list[str]:
+    """The names config.yaml may give under `embedder: model:`."""
+    return list(KNOWN_MODELS)
 
 
 def build_engine(config: Config, store: Store | None = None) -> Engine:
     """Build an engine from the config. Pass `store` to reuse one that is already open."""
     store = store or _build_store(config)
+    embedder = _build_embedder(config)
     return Engine(
         store=store,
         rules=_build_rules(config),
-        embedder=_build_embedder(config),
-        retriever=_build_retriever(config, store),
+        embedder=embedder,
+        retriever=_build_retriever(config, store, embedder),
         placer=_build_placer(config),
         validator=_build_validator(config),
         scheduler=_build_scheduler(config),
@@ -191,14 +206,18 @@ def _build_embedder(config: Config) -> Embedder:
     choice = config.modules["embedder"]
     if choice.use == "fake":
         return FakeEmbedder()
-    raise _unknown("embedder", choice.use, ["fake"])
+    if choice.use == "onnx":
+        return OnnxEmbedder.named(choice.options["model"])
+    raise _unknown("embedder", choice.use, ["fake", "onnx"])
 
 
-def _build_retriever(config: Config, store: Store) -> Retriever:
+def _build_retriever(config: Config, store: Store, embedder: Embedder) -> Retriever:
     choice = config.modules["retrieval"]
     if choice.use == "fake":
         return OfferEverything(store)
-    raise _unknown("retrieval", choice.use, ["fake"])
+    if choice.use == "hybrid":
+        return HybridRetriever(store, embedder, Settings(**choice.options))
+    raise _unknown("retrieval", choice.use, ["fake", "hybrid"])
 
 
 def _build_placer(config: Config) -> Placer:

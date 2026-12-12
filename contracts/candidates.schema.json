@@ -46,9 +46,10 @@
             "keyword",
             "both",
             "alias",
+            "parent",
             "fixed"
           ],
-          "description": "Which search found it. fixed: always offered, or set by a test case."
+          "description": "How the node was found: vector or keyword search, both, an exact name or alias the rules module matched, as an ancestor of a node found, or fixed (the Inbox, or a list given in place of retrieval)."
         }
       }
     }
