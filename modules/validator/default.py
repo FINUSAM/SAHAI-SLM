@@ -92,6 +92,16 @@ class _Run:
 
     def check_new_people(self) -> None:
         for person in list(self.proposal.new_people):
+            users = [i for i in self.proposal.items if i.waiting_on_ref == person.ref]
+            known = self.known.person_named(person.name)
+            if known is not None:  # not new after all: point the items at the known person
+                self.proposal.new_people.remove(person)
+                for item in users:
+                    item.waiting_on_ref, item.waiting_on = None, known.id
+                continue
+            if not users:  # nothing waits on them, so there is nothing to confirm
+                self.proposal.new_people.remove(person)
+                continue
             if contains_words(self.text, person.name):
                 self.flag("needs_confirmation", f"New person: {person.name}.")
                 continue
@@ -222,8 +232,10 @@ class _Run:
             item.repeat_from = None
             return
         hint = next((r for r in self.hints.repeats if r.rule == item.repeat), None)
-        in_stream = self.known.parent_type(item) == "stream" if item.type == "task" else (
-            item.type == "subtask" and self.known.grandparent_type(item) == "stream"
+        in_stream = (
+            self.known.parent_type(item) == "stream"
+            if item.type == "task"
+            else (item.type == "subtask" and self.known.grandparent_type(item) == "stream")
         )
         if hint and in_stream:
             return

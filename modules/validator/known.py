@@ -25,6 +25,14 @@ class Known:
             return None
         return next((i for i in self.proposal.items if i.ref == ref), None)
 
+    def person_named(self, name: str) -> Person | None:
+        """A candidate person with this name or alias, ignoring case."""
+        wanted = name.strip().lower()
+        for person in self.people.values():
+            if wanted in [n.lower() for n in [person.name, *person.aliases]]:
+                return person
+        return None
+
     def new_person_refs(self) -> set[str]:
         return {p.ref for p in self.proposal.new_people}
 

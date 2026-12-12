@@ -208,3 +208,17 @@ def test_the_input_proposal_is_not_changed():
     item = task(due="2026-12-24")
     check([item], "do it")
     assert item.due == "2026-12-24"
+
+
+def test_a_new_person_nothing_waits_on_is_dropped():
+    checked = check([task()], "do it, Ravi", new_people=[NewPerson(ref="person_1", name="Ravi")])
+    assert checked.proposal.new_people == [] and checked.flags == []
+
+
+def test_a_new_person_who_is_already_known_becomes_the_known_person():
+    waiting = task(gtd_bucket="waiting_for", waiting_on_ref="person_1")
+    checked = check([waiting], "do it, ask Faiz",
+                    new_people=[NewPerson(ref="person_1", name="faiz")])  # fmt: skip
+    item = checked.proposal.items[0]
+    assert (item.waiting_on, item.waiting_on_ref) == ("PE1", None)
+    assert checked.proposal.new_people == [] and checked.flags == []
