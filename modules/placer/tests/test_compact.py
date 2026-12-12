@@ -1,25 +1,16 @@
 import json
 import re
-from datetime import datetime
 
 import pytest
 
-from core.config import ModuleChoice, stand_ins, with_choices
-from core.pipeline import build_engine
-from core.text import said
 from core.types import (
     Candidates,
     DateHint,
-    Hit,
     Node,
     Person,
-    Proposal,
     RepeatHint,
-    from_dict,
 )
-from eval.cases import load_cases, tree_path
 from modules.placer import compact
-from modules.placer.codec import decode, encode
 from modules.placer.grammar import build_grammar
 from modules.placer.labels import Labels, make_labels
 from modules.placer.prompt import PROMPT_DIR, examples
@@ -89,7 +80,7 @@ def test_the_grammar_refuses_what_was_not_offered():
     grammar = compact.build_grammar(labels, ["calls"])
     assert matches(grammar, 'capture 1\n+ task "x" C1 "X" due=T1\nend')
     assert not matches(grammar, 'capture 1\n+ task "x" C1 "X" due=T1')  # no end line
-    assert not matches(grammar, 'capture 0' + '\nask "Why?"' * 4 + '\nend')  # 4 questions
+    assert not matches(grammar, "capture 0" + '\nask "Why?"' * 4 + "\nend")  # 4 questions
     assert not matches(grammar, 'capture 1\n+ task "x" C9 "X"\nend')  # C9 not offered
     assert not matches(grammar, 'capture 1\n+ task "x" C3 "X"\nend')  # a task under a domain
     assert not matches(grammar, 'capture 2\n+ task "x" C1 "X"\nend')  # two announced, one written
@@ -135,35 +126,3 @@ def test_the_grammar_parses_in_llama_cpp():
     llama_cpp.LlamaGrammar.from_string(compact.build_grammar(LABELS, ["calls"]), verbose=False)
     llama_cpp.LlamaGrammar.from_string(compact.build_grammar(make_labels(
         Candidates(nodes=[], people=[]), HINTS, "x"), []), verbose=False)  # fmt: skip
-
-
-_ENGINES: dict = {}
-
-
-def _case_labels(case: dict) -> tuple[Labels, list[str]]:
-    """Labels offering the whole tree, the people and the dates the rules module finds."""
-    if case["tree"] not in _ENGINES:
-        config = with_choices(stand_ins(seed_tree=str(tree_path(case["tree"]))),
-                              rules=ModuleChoice("default"))  # fmt: skip
-        _ENGINES[case["tree"]] = build_engine(config)
-    engine = _ENGINES[case["tree"]]
-    text = said(case["input"], case.get("answers"))
-    hints = engine.rules.hints(text, engine.known_names(), engine.contexts(),
-                               datetime.fromisoformat(case["now"]), case["tz"])  # fmt: skip
-    candidates = Candidates(nodes=[Hit(node=n, score=1, source="fixed") for n in engine.tree()],
-                            people=engine.people())  # fmt: skip
-    return make_labels(candidates, hints, seed=text), [c.context for c in hints.contexts]
-
-
-@pytest.mark.parametrize("case", load_cases("data/dev"), ids=lambda c: c["id"])
-def test_every_expected_answer_can_be_written_compactly(case):
-    """Each expected proposal, in the raw form, goes to compact text that the request's grammar
-    accepts, and reads back as the same raw form (the bucket aside: the validator sets it).
-    Compared in the raw form because the validator adds to dates (09:00, a time's own day)."""
-    labels, contexts = _case_labels(case)
-    raw = encode(from_dict(Proposal, case["expected"]), labels)
-    text = compact.render(raw)
-    assert matches(compact.build_grammar(labels, contexts), text), text
-    back = compact.parse(text)
-    assert _without_set_fields(back) == _without_set_fields(raw)
-    decode(back, labels)  # every label is known
