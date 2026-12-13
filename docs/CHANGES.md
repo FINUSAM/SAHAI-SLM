@@ -320,6 +320,39 @@ memory under 2.5 GB without the repacked copy of the weights.
 | A capture saved once | A second save or another answer round is refused (409) |
 | Time zones | The page sends its own time zone and moment. `tzdata` (Apache-2.0, about 500 KB) is now a dependency, so old names such as "Asia/Calcutta", which some browsers report, are understood on every OS |
 
+## 13 Dec 2026: M4 (training data and tooling)
+
+### Decisions by the owner
+
+| Decision | Detail |
+| --- | --- |
+| No cloud model writes the training data | The coding assistant writes every training case itself. The spec asks to confirm that the generator's terms allow training a model for a paid product; the owner read Anthropic's terms and accepted them for this use on 13 Dec 2026 |
+| Training runs on AWS | `g6.xlarge` (L4) or `g5.xlarge` (A10G), 16-bit LoRA, started by the owner; only invented examples and public base models go there (`docs/m4_training.md`) |
+| M4 trains in the compact answer format | The fine-tuned model gets a one-line system text and no worked examples (`modules/placer/prompt_files/instructions_tuned.txt`) |
+
+### Changes to the spec
+
+| Change | Why | Files |
+| --- | --- | --- |
+| Training data is written as short YAML cases (`data/train/src/`) over invented training trees (`data/train/trees/`), expanded and checked by the same case checker as the dev set | One format and one checker for every case; the YAML keeps the writing fast | `training/author.py`, `training/tree_outline.py` |
+| `data/sets.json` lists which trees belong to dev, training and golden; a test refuses a tree in two sets or a training input equal to a dev or golden input | Keeps training data out of every score | `training/tests/test_sets.py` |
+| A training example's request is built by real retrieval; an item retrieval misses is added to the candidates | The model learns from what it will really see; a miss would otherwise teach a wrong answer. Retrieval found every needed item in 905 of 922 cases; the misses were all streams | `training/build_examples.py` |
+| The placer option `tuned:` runs a fine-tuned GGUF with the short prompt; `make eval-tuned` scores it | To compare a fine-tuned model with the M2 baseline on the same dev cases | `modules/placer/llamacpp.py`, `eval/run_eval.py` |
+
+### Rules module: time phrases added
+
+Found while writing the training cases; each is a way the owner speaks (`docs/speech_style.md`).
+
+| Said | Before | Now |
+| --- | --- | --- |
+| "the 20th", "by 22nd", "12th morning" | no date | the next such day of the month; not when a counted word follows ("the 2nd floor", "the 3rd instalment") |
+| "Saturday the 27th" | two dates | one: the 27th |
+| "Saturday 5 p.m." (no "at") | Saturday, and 5 p.m. today | Saturday at 17:00 |
+| "tonight at 9", "at 8 tonight" | 09:00, 08:00 | 21:00, 20:00 |
+
+Not yet understood, and avoided in the cases: "next week", "by April" (a month alone), "every
+evening at 6", "first of every month".
+
 ## Still open
 
 - What counts as "fits no existing domain" for a new domain.
@@ -327,4 +360,5 @@ memory under 2.5 GB without the repacked copy of the weights.
 - The spec's later questions: day planning, base model, cloud LLM and budget, which chats to
   export.
 - Which phone the benchmark runs on (M2; see `docs/m2_results.md`).
-- Whether M4 trains in the compact format (recommended) or JSON.
+- The AWS region, the GPU quota and the first training run (M4; `docs/m4_training.md`).
+- No decision rule covers changing a repeat's day ("from now on make it Wednesday").

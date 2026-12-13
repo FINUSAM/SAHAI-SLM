@@ -10,6 +10,9 @@ page. M2's untuned models are the engine for now; their accuracy is in `docs/m2_
 `config.yaml` keeps the placer on `mock`, so `make run` needs no language model; set
 `placer: use: llamacpp` and download a model (`make llm`) to try a real one.
 
+**M4 (fine-tuning) is under way.** The training cases, the fine-tune script and the AWS runner
+are ready; the first training run is next. See `docs/m4_training.md`.
+
 ## Set up and run
 
 Needs [uv](https://docs.astral.sh/uv/). uv installs its own Python 3.12, because the Python
@@ -27,6 +30,9 @@ that ships with macOS cannot load the sqlite-vec extension.
 | `make eval-model LLM=granite-4.2-3b PASSES=1` | The development cases with a real model, into `results/m2/`. 45–100 minutes on 4 cores; resumes if stopped |
 | `make m2-report` | Score and speed tables for every run in `results/m2/` |
 | `make bench-sizes`, `make bench-report` | The phone benchmark's token counts, and its result table (see `bench/phone/README.md`) |
+| `make train-cases` | M4: expands the written training cases in `data/train/src/` and checks them |
+| `make train-examples` | M4: turns the training cases into chat examples with real retrieval |
+| `make eval-tuned LLM=... TUNED=...` | M4: the development cases with a fine-tuned GGUF, into `results/m4/` |
 | `make coverage` | Rewrites `docs/coverage.md` |
 | `make review` | Rewrites `docs/case_review.md` |
 
