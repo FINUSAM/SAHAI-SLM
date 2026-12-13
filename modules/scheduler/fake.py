@@ -16,3 +16,6 @@ class FakeScheduler:
 
     def cancel(self, node_id: str) -> None:
         self.scheduled = [entry for entry in self.scheduled if entry[0] != node_id]
+
+    def pending(self) -> list[tuple[str, datetime, str]]:
+        return sorted(self.scheduled, key=lambda entry: entry[1])

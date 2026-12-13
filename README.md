@@ -4,10 +4,11 @@ A laptop test bench for the capture engine of Sahai, a GTD task app. It turns di
 proposed GTD items and files them into the user's existing tree. The design is in
 `docs/SPEC.md`.
 
-**State: M2 (baseline model) is built.** The tree store, the API for manual edits, retrieval,
-the rules module, the validator and a llama.cpp placer with three untuned models work, and the
-evaluation harness scores them (`docs/m2_results.md`). There is no capture screen yet (M3).
-`config.yaml` keeps the placer on `mock`, so `make run` needs no language model.
+**State: M3 (review loop) is built.** Type or dictate a message, review the proposal, answer
+its questions, fix and tick items, save, and see the correction in the capture log, all on one
+page. M2's untuned models are the engine for now; their accuracy is in `docs/m2_results.md`.
+`config.yaml` keeps the placer on `mock`, so `make run` needs no language model; set
+`placer: use: llamacpp` and download a model (`make llm`) to try a real one.
 
 ## Set up and run
 
@@ -29,9 +30,14 @@ that ships with macOS cannot load the sqlite-vec extension.
 | `make coverage` | Rewrites `docs/coverage.md` |
 | `make review` | Rewrites `docs/case_review.md` |
 
-With the API running, `http://127.0.0.1:8000/docs` lists the routes: `/health`, `/tree`, and
-`/nodes` to add, change, drop and delete nodes by hand, and `/reindex` to embed the whole tree
-again.
+With `make run` going, open `http://127.0.0.1:8000/` for the capture page. The mic works only
+where the browser can recognise speech on the device itself (recent Chrome or Edge with an
+English speech pack); otherwise type. Nothing is sent to a cloud service.
+
+`http://127.0.0.1:8000/docs` lists the routes: `/capture`, `/capture/{id}/answer` and
+`/capture/{id}/commit` for the review loop, `/captures` for the capture log, `/scheduled` for
+the notifications still to come, `/tree` and `/nodes` for manual edits, and `/reindex` to embed
+the whole tree again.
 
 `make eval` with `placer: mock` only proves the harness works. The mock replays the written
 answers, so every case passes. It says nothing about model quality.
@@ -53,6 +59,7 @@ answers, so every case passes. It says nothing about model quality.
 | `core/` | Shared types, structure rules, config, and `pipeline.py`, the only file that wires modules together |
 | `modules/` | One folder per module: `interface.py`, implementations, tests, README |
 | `apps/api/` | The HTTP API |
+| `apps/web/` | The capture and review page, served at `/` |
 | `eval/` | Case checker, scorer, evaluation runner, coverage and review-sheet writers, M2 reports |
 | `results/m2/` | The baseline runs: every case's proposal, flags, checks and timing |
 | `bench/phone/` | The phone benchmark kit |

@@ -100,3 +100,54 @@ def _next_month_day(today: date, day: int) -> date:
         if day <= calendar.monthrange(year, month)[1] and date(year, month, day) >= today:
             return date(year, month, day)
         year, month = (year + 1, 1) if month == 12 else (year, month + 1)
+
+
+# --- the next date after a repeating task is done (M3) ---------------------------------------
+
+
+def next_due(rule: str, repeat_from: str | None, due: str | None, today: date) -> str:
+    """The task's next `due` once it is done (decision rules 8 and 15).
+
+    `repeat_from` "completion" counts from today, the day it was done; otherwise ("due", the
+    default) from the current due date, so a bill paid late still falls due on its own day.
+    A time of day on the old due date is kept. Raises ValueError for a rule this module did
+    not write.
+    """
+    day, time = (due.split("T", 1) + [None])[:2] if due else (None, None)
+    base = date.fromisoformat(day) if day and repeat_from != "completion" else today
+    following = next_after(rule, base).isoformat()
+    return f"{following}T{time}" if time else following
+
+
+def next_after(rule: str, base: date) -> date:
+    """The first day after `base` that `rule` falls on, stepping from `base`.
+
+    Only the rules `find_repeats` writes are understood: FREQ with INTERVAL, BYDAY (weekly)
+    or BYMONTHDAY (monthly).
+    """
+    parts = dict(p.split("=", 1) for p in rule.split(";") if "=" in p)
+    freq, step = parts.get("FREQ"), int(parts.get("INTERVAL", "1"))
+    if set(parts) - {"FREQ", "INTERVAL", "BYDAY", "BYMONTHDAY"} or step < 1:
+        raise ValueError(f"repeat rule not understood: {rule}")
+    if freq == "DAILY":
+        return base + timedelta(days=step)
+    if freq == "WEEKLY" and "BYDAY" in parts:
+        days = {RRULE_DAYS.index(d) for d in parts["BYDAY"].split(",")}
+        return next(base + timedelta(days=n) for n in range(1, 8)
+                    if (base + timedelta(days=n)).weekday() in days)  # fmt: skip
+    if freq == "WEEKLY":
+        return base + timedelta(weeks=step)
+    if freq == "MONTHLY" and "BYMONTHDAY" in parts:
+        return _next_month_day(base + timedelta(days=1), int(parts["BYMONTHDAY"]))
+    if freq == "MONTHLY":
+        return _add_months(base, step)
+    if freq == "YEARLY":
+        return _add_months(base, 12 * step)
+    raise ValueError(f"repeat rule not understood: {rule}")
+
+
+def _add_months(day: date, months: int) -> date:
+    """The same day `months` later, or the month's last day when it is shorter."""
+    index = day.year * 12 + day.month - 1 + months
+    year, month = divmod(index, 12)
+    return date(year, month + 1, min(day.day, calendar.monthrange(year, month + 1)[1]))

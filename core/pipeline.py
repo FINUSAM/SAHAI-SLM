@@ -4,19 +4,27 @@
 the steps of a capture in order and passes manual tree edits to the store. Nothing here
 decides anything about GTD: each decision belongs to a module.
 
-The capture steps run up to the checked proposal. Review, saving, scheduling and the
-capture log are added in M3.
+A capture runs in three calls, around the user's review (M3):
+  start    text in, checked proposal out, written to the capture log. Nothing else is saved.
+  answer   the user's answers to the clarification questions, a revised proposal out.
+  commit   the user's final version: saved, embedded, scheduled, and logged as the correction.
 """
 
 import json
-from dataclasses import dataclass
-from datetime import datetime
+import uuid
+from dataclasses import dataclass, replace
+from datetime import UTC, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from core.config import Config
+from core.contracts import schema_errors
+from core.notify import notification_times
 from core.text import said
 from core.types import (
+    UPDATE_ACTIONS,
     Candidates,
+    CaptureRecord,
     CheckedProposal,
     Context,
     Hints,
@@ -25,6 +33,7 @@ from core.types import (
     Node,
     Person,
     Proposal,
+    to_dict,
 )
 from modules.embedder.fake import FakeEmbedder
 from modules.embedder.interface import Embedder
@@ -42,6 +51,7 @@ from modules.rules.fake import FakeRules
 from modules.rules.interface import RulesEngine
 from modules.scheduler.fake import FakeScheduler
 from modules.scheduler.interface import Scheduler
+from modules.scheduler.log_scheduler import LogScheduler
 from modules.store.interface import Store
 from modules.store.memory_store import MemoryStore
 from modules.store.sqlite_store import SqliteStore
@@ -58,6 +68,10 @@ class CaptureResult:
     hints: Hints
     candidates: Candidates
     checked: CheckedProposal
+
+
+class AlreadySaved(Exception):
+    """The capture was already saved; its review is over."""
 
 
 @dataclass
@@ -128,6 +142,92 @@ class Engine:
             nodes=[Hit(node=nodes[i], score=1.0, source="fixed") for i in ids if i in nodes],
             people=[people[i] for i in ids if i in people],
         )
+
+    # --- the review loop (M3) ---
+
+    def start(self, text: str, now: datetime, tz: str) -> tuple[CaptureRecord, CheckedProposal]:
+        """A new capture: the checked proposal, and the capture log row it was written to."""
+        result = self.capture(text, now, tz)
+        record = CaptureRecord(
+            id=uuid.uuid4().hex[:12],
+            raw_text=text,
+            now=now.isoformat(),
+            tz=tz,
+            rules_hints=result.hints,
+            candidates=result.candidates,
+            created_at=datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            model_output=result.checked.proposal,  # as the user is shown it, after the validator
+            embedding=self.embedder.embed([text], "query")[0],
+            model_version=getattr(self.placer, "version", type(self.placer).__name__),
+        )
+        self.store.log_capture(record)
+        return record, result.checked
+
+    def answer(
+        self, capture_id: str, answers: dict[str, str]
+    ) -> tuple[CaptureRecord, CheckedProposal]:
+        """A clarification round: the same text, the previous proposal and all answers so far.
+
+        Dates in an answer are resolved from the moment of the first capture."""
+        record = self.store.get_capture(capture_id)
+        if record.final_output is not None:
+            raise AlreadySaved(capture_id)
+        answers = {**(record.answers or {}), **answers}
+        result = self.capture(
+            record.raw_text, datetime.fromisoformat(record.now), record.tz,
+            previous=record.model_output, answers=answers,
+        )  # fmt: skip
+        record = replace(
+            record, rules_hints=result.hints, candidates=result.candidates,
+            model_output=result.checked.proposal, answers=answers,
+        )  # fmt: skip
+        self.store.log_capture(record)
+        return record, result.checked
+
+    def commit(self, capture_id: str, final: Proposal, now: datetime) -> dict[str, str]:
+        """Save the user's final version: only the items and new people they kept.
+
+        All or nothing. Then embed what changed, schedule its notifications and log the final
+        version beside the model's. Returns each ref with its stored ID.
+        """
+        problems = schema_errors("proposal", to_dict(final))
+        if problems:
+            raise ValueError("the final version does not match the output format: "
+                             + "; ".join(problems))  # fmt: skip
+        record = self.store.get_capture(capture_id)
+        if record.final_output is not None:
+            raise AlreadySaved(capture_id)
+        today = now.astimezone(ZoneInfo(record.tz)).date()
+        next_due = {}
+        for item in final.items:
+            target = self.store.get_node(item.target_id) if item.target_id else None
+            if item.action == "complete" and target and target.repeat:
+                next_due[item.ref] = self.rules.next_due(
+                    target.repeat, target.repeat_from, target.due, today
+                )
+        ids = self.store.save(final.items, final.new_people, capture_id, next_due)
+        if hasattr(self.retriever, "refresh"):
+            self.retriever.refresh()  # new paths are searchable for the next capture
+        changed = [ids[i.ref] for i in final.items if i.action != "duplicate_of"]
+        for item, node_id in zip(
+            [i for i in final.items if i.action != "duplicate_of"], changed, strict=True
+        ):
+            if item.action in UPDATE_ACTIONS or item.action == "link_existing":
+                self.scheduler.cancel(node_id)
+            for at, kind in notification_times(self.store.get_node(node_id), record.tz):
+                if at > now:
+                    self.scheduler.schedule(node_id, at, kind)
+        self.store.log_capture(replace(record, final_output=final))
+        return ids
+
+    def captures(self, limit: int = 20) -> list[CaptureRecord]:
+        return self.store.captures(limit)
+
+    def get_capture(self, capture_id: str) -> CaptureRecord:
+        return self.store.get_capture(capture_id)
+
+    def scheduled(self) -> list[tuple[str, datetime, str]]:
+        return self.scheduler.pending()
 
     # --- the tree, for the API's manual edits ---
 
@@ -285,7 +385,9 @@ def _build_scheduler(config: Config) -> Scheduler:
     choice = config.modules["scheduler"]
     if choice.use == "fake":
         return FakeScheduler()
-    raise _unknown("scheduler", choice.use, ["fake"])
+    if choice.use == "log":
+        return LogScheduler(choice.options.get("path", "data/schedule.jsonl"))
+    raise _unknown("scheduler", choice.use, ["fake", "log"])
 
 
 def _unknown(module: str, name: str, available: list[str]) -> ValueError:

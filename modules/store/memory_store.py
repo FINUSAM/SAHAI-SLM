@@ -6,6 +6,7 @@ It applies the same rules as the SQLite store, because both go through tree_ops.
 import math
 import re
 from collections.abc import Callable
+from copy import deepcopy
 from dataclasses import replace
 
 from core.contracts import schema_errors
@@ -21,7 +22,8 @@ from core.types import (
     from_dict,
     to_dict,
 )
-from modules.store import tree_ops
+from modules.store import save_ops, tree_ops
+from modules.store.interface import NotFound
 
 _WORD = re.compile(r"\w+")
 
@@ -30,6 +32,7 @@ class MemoryStore:
     def __init__(self, default_tz: str = "UTC", clock: Callable[[], str] = tree_ops.utc_now):
         self._tz = default_tz
         self._rows = _MemoryRows(clock)
+        self._captures: dict[str, CaptureRecord] = {}
         tree_ops.ensure_inbox(self._rows)
 
     # --- the tree ---
@@ -125,15 +128,40 @@ class MemoryStore:
         return [n for n in self._rows.all() if n.type in types and _findable(n, done_since)]
 
     def similar_captures(self, vec: list[float], k: int) -> list[CaptureRecord]:
-        raise NotImplementedError("searching past captures is built in M3")
+        raise NotImplementedError("past corrections go into the prompt from M4")
 
     # --- saving a reviewed proposal (M3) ---
 
-    def save(self, items: list[Item], new_people: list[NewPerson] = ()) -> list[str]:
-        raise NotImplementedError("saving a reviewed proposal is built in M3")
+    def save(
+        self,
+        items: list[Item],
+        new_people: list[NewPerson] = (),
+        capture_id: str | None = None,
+        next_due: dict[str, str] | None = None,
+    ) -> dict[str, str]:
+        kept = deepcopy(self._rows.__dict__)  # like a transaction: a broken rule saves nothing
+        try:
+            return save_ops.save(self._rows, items, list(new_people), capture_id, next_due or {})
+        except Exception:
+            self._rows.__dict__.update(kept)
+            raise
+
+    # --- the capture log ---
 
     def log_capture(self, record: CaptureRecord) -> None:
-        raise NotImplementedError("the capture log is written from M3")
+        problems = schema_errors("capture_record", to_dict(record))
+        if problems:
+            raise ValueError("capture record does not match its schema: " + "; ".join(problems))
+        self._captures[record.id] = deepcopy(record)
+
+    def get_capture(self, capture_id: str) -> CaptureRecord:
+        if capture_id not in self._captures:
+            raise NotFound(capture_id)
+        return deepcopy(self._captures[capture_id])
+
+    def captures(self, limit: int = 20) -> list[CaptureRecord]:
+        newest = sorted(self._captures.values(), key=lambda r: r.created_at, reverse=True)
+        return [deepcopy(r) for r in newest[:limit]]
 
 
 class _MemoryRows:
@@ -147,6 +175,7 @@ class _MemoryRows:
         self.edit_log: list[dict] = []
         self.next_numbers: dict[str, int] = {}
         self.vectors: dict[str, tuple[list[float], str]] = {}  # node ID: (vector, version)
+        self.completions: list[tuple[str, str]] = []  # (node ID, when)
 
     def get(self, node_id: str) -> Node | None:
         node = self.nodes.get(node_id)
@@ -185,12 +214,24 @@ class _MemoryRows:
         self.next_numbers[prefix] = number + 1
         return f"{prefix}{number}"
 
+    def add_person(self, name: str) -> str:
+        number = max(self.next_numbers.get("PE", 0),
+                     tree_ops.first_free_number("PE", list(self.people)))  # fmt: skip
+        self.next_numbers["PE"] = number + 1
+        self.people[f"PE{number}"] = Person(id=f"PE{number}", name=name)
+        return f"PE{number}"
+
+    def add_completion(self, node_id: str, completed_at: str) -> None:
+        self.completions.append((node_id, completed_at))
+
     def log_edit(
-        self, node_id: str, action: str, source: str, before: Node | None, after: Node | None
-    ) -> None:
+        self, node_id: str, action: str, source: str, before: Node | None, after: Node | None,
+        capture_id: str | None = None,
+    ) -> None:  # fmt: skip
         self.edit_log.append(
             {
                 "node_id": node_id,
+                "capture_id": capture_id,
                 "action": action,
                 "source": source,
                 "before": to_dict(before) if before else None,

@@ -40,8 +40,9 @@ class Rows(Protocol):
     def next_id(self, node_type: str) -> str: ...
     def now(self) -> str: ...  # UTC, ISO 8601
     def log_edit(
-        self, node_id: str, action: str, source: str, before: Node | None, after: Node | None
-    ) -> None: ...
+        self, node_id: str, action: str, source: str, before: Node | None, after: Node | None,
+        capture_id: str | None = None,
+    ) -> None: ...  # fmt: skip
 
 
 def utc_now() -> str:
@@ -94,7 +95,7 @@ def ensure_inbox(rows: Rows) -> None:
         )  # fmt: skip
 
 
-def add(rows: Rows, fields_in: dict, source: str) -> Node:
+def add(rows: Rows, fields_in: dict, source: str, capture_id: str | None = None) -> Node:
     _reject_unknown(fields_in, SETTABLE_ON_ADD)
     node_type = fields_in.get("type")
     if node_type not in ID_PREFIX:
@@ -115,11 +116,14 @@ def add(rows: Rows, fields_in: dict, source: str) -> Node:
     node = _with_path(rows, node)
     _check(rows, node)
     rows.insert(node)
-    rows.log_edit(node.id, "create", source, None, node)
+    rows.log_edit(node.id, "create", source, None, node, capture_id)
     return node
 
 
-def update(rows: Rows, node_id: str, changes: dict, source: str, action: str = "update") -> Node:
+def update(
+    rows: Rows, node_id: str, changes: dict, source: str, action: str = "update",
+    capture_id: str | None = None,
+) -> Node:  # fmt: skip
     before = require(rows, node_id)
     if before.type == "inbox":
         raise TreeRuleError("the Inbox cannot be changed")
@@ -132,8 +136,9 @@ def update(rows: Rows, node_id: str, changes: dict, source: str, action: str = "
     after = replace(before, **changes, updated_at=rows.now())
     if after.status == "done" and before.status != "done":
         if before.repeat:
-            # Needs the next date from the repeat rule, which the rules module provides (M2).
-            raise TreeRuleError("a repeating task cannot be marked done by hand yet")
+            # A repeating task is never left done: done through a capture, it logs the
+            # completion and moves to its next date (save_ops). Here it would stop repeating.
+            raise TreeRuleError("a repeating task moves to its next date when done: say it is done")
         after.completed_at = after.updated_at
     elif after.status != "done":
         after.completed_at = None
@@ -150,7 +155,7 @@ def update(rows: Rows, node_id: str, changes: dict, source: str, action: str = "
     rows.replace(after)
     for child in moved_below:
         rows.replace(child)
-    rows.log_edit(node_id, action, source, before, after)
+    rows.log_edit(node_id, action, source, before, after, capture_id)
     return after
 
 

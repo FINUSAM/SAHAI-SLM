@@ -17,3 +17,7 @@ class Scheduler(Protocol):
     def cancel(self, node_id: str) -> None:
         """Forget everything scheduled for `node_id`."""
         ...
+
+    def pending(self) -> list[tuple[str, datetime, str]]:
+        """Everything scheduled and not cancelled: (node ID, time, kind), soonest first."""
+        ...

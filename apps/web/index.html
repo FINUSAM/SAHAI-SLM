@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sahai capture (prototype)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Sahai capture <span class="muted">prototype</span></h1>
+  </header>
+
+  <main>
+    <section id="capture-panel">
+      <h2>Say or type it</h2>
+      <textarea id="text" rows="5" placeholder="buy a crib for the baby, and the electricity bill is done"></textarea>
+      <div class="row">
+        <button id="mic" type="button" disabled>Mic</button>
+        <button id="propose" type="button" class="primary">Propose</button>
+        <span id="mic-status" class="muted"></span>
+      </div>
+      <p id="status" class="muted" role="status"></p>
+
+      <div id="review" hidden>
+        <h2>Review <span id="intent" class="badge"></span></h2>
+        <p id="unsupported" class="note" hidden></p>
+
+        <div id="questions-box" hidden>
+          <h3>Questions</h3>
+          <div id="questions"></div>
+          <button id="send-answers" type="button">Send answers</button>
+        </div>
+
+        <div id="people-box" hidden>
+          <h3>New people <span class="muted">tick to confirm</span></h3>
+          <div id="people"></div>
+        </div>
+
+        <h3 id="items-heading">Items <span class="muted">ticked items are saved</span></h3>
+        <div id="items"></div>
+        <p id="general-flags" class="muted"></p>
+        <div class="row">
+          <button id="save" type="button" class="primary">Save ticked items</button>
+          <button id="discard" type="button">Discard</button>
+        </div>
+      </div>
+
+      <div id="saved" hidden></div>
+    </section>
+
+    <aside>
+      <details open>
+        <summary>Coming up</summary>
+        <ul id="scheduled" class="plain"></ul>
+        <button id="notify" type="button">Turn on notifications</button>
+      </details>
+      <details open>
+        <summary>Capture log</summary>
+        <ul id="log" class="plain"></ul>
+        <pre id="log-detail" hidden></pre>
+      </details>
+      <details>
+        <summary>Tree</summary>
+        <ul id="tree" class="plain tree"></ul>
+      </details>
+    </aside>
+  </main>
+
+  <script src="speech.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

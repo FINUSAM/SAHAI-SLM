@@ -5,7 +5,7 @@ rules, trigger words into contexts, and whole titles, names and aliases into IDs
 only attaches these values; it never writes a date or a repeat rule itself.
 """
 
-from datetime import datetime
+from datetime import date, datetime
 from typing import Protocol
 
 from core.types import Context, Hints, KnownName
@@ -21,4 +21,9 @@ class RulesEngine(Protocol):
         tz: str,
     ) -> Hints:
         """What can be resolved from `text` said at `now` in time zone `tz`."""
+        ...
+
+    def next_due(self, rule: str, repeat_from: str | None, due: str | None, today: date) -> str:
+        """The next `due` of a repeating task that was just done: counted from its due date,
+        or from `today` when `repeat_from` is "completion". Keeps the time of day."""
         ...

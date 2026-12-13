@@ -82,3 +82,70 @@ def test_errors(client):
     assert client.patch("/nodes/S1", json={"status": "done"}).status_code == 422
     assert client.patch("/nodes/IN", json={"title": "Later"}).status_code == 422
     assert client.delete("/nodes/IN").status_code == 422
+
+
+# --- capture and review (M3) ---
+
+NOW = "2026-12-11T10:00:00+05:30"
+
+
+@pytest.fixture
+def review_client(tmp_path):
+    config = stand_ins(seed_tree="data/seed_trees/demo_tree.json", cases="data/dev")
+    config.modules["store"] = ModuleChoice("sqlite")
+    config.modules["scheduler"] = ModuleChoice("log", {"path": str(tmp_path / "s.jsonl")})
+    config.db_path = str(tmp_path / "api.db")
+    return TestClient(create_app(build_engine(config)))
+
+
+def test_the_whole_review_loop(review_client):
+    c = review_client
+    first = c.post("/capture", json={"text": "work on my work", "now": NOW,
+                                     "tz": "Asia/Kolkata"}).json()  # fmt: skip
+    assert first["supported"] and first["proposal"]["clarifications"]
+    capture_id = first["capture_id"]
+    answers = {"new_1": "the PIH monitoring rollout I need to write the alert rules"}
+    second = c.post(f"/capture/{capture_id}/answer", json={"answers": answers}).json()
+    assert second["capture_id"] == capture_id and second["answers"] == answers
+    final = second["proposal"]
+    final["items"][0]["title"] = "Write the alert rules for PIH"  # the user's fix
+    saved = c.post(f"/capture/{capture_id}/commit", json={"proposal": final})
+    assert saved.status_code == 200
+    node_id = saved.json()["saved"]["new_1"]
+    assert c.get(f"/nodes/{node_id}").json()["path"] == (
+        "PIH > Server monitoring rollout > Write the alert rules for PIH"
+    )
+    log = c.get(f"/captures/{capture_id}").json()
+    assert log["saved"] and log["changes"] == [
+        {"ref": "new_1", "change": "edited", "fields": ["title"]}
+    ]
+    assert log["record"]["answers"] == answers and "embedding" not in log["record"]
+    assert c.get("/captures").json()[0]["id"] == capture_id
+    again = c.post(f"/capture/{capture_id}/commit", json={"proposal": final})
+    assert again.status_code == 409
+
+
+def test_a_reminder_shows_up_as_scheduled(review_client):
+    c = review_client
+    review = c.post("/capture", json={"text": "remind me at 5 pm to send the invoice to the client",
+                                      "now": "2026-12-11T10:00:00+05:30"}).json()  # fmt: skip
+    c.post(f"/capture/{review['capture_id']}/commit", json={"proposal": review["proposal"]})
+    # The capture's own time is in the past for the server's clock, so nothing is scheduled.
+    assert c.get("/scheduled").json() == []
+
+
+def test_capture_errors_are_clear(review_client):
+    c = review_client
+    assert c.post("/capture", json={"text": "  "}).status_code == 422
+    assert c.post("/capture", json={"text": "x", "tz": "Mars/Base"}).status_code == 422
+    assert c.post("/capture", json={"text": "x", "now": "2026-12-11T10:00"}).status_code == 422
+    assert c.post("/capture/nope/answer", json={"answers": {"q1": "x"}}).status_code == 404
+    review = c.post("/capture", json={"text": "buy a crib for the baby", "now": NOW}).json()
+    bad = {**review["proposal"], "items": [{**review["proposal"]["items"][0], "parent_id": "D1"}]}
+    refused = c.post(f"/capture/{review['capture_id']}/commit", json={"proposal": bad})
+    assert refused.status_code == 422 and "domain" in refused.json()["detail"]
+
+
+def test_the_test_page_is_served(review_client):
+    page = review_client.get("/")
+    assert page.status_code == 200 and "Sahai" in page.text

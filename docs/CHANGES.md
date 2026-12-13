@@ -291,12 +291,40 @@ Left out: Llama 3.2 (licence conditions on commercial use), LFM 1.7B (revenue li
 | `make m2-report` | Tables by case type, by check, and speed, for every run |
 | `make bench-sizes`, `bench/phone/run_bench.sh`, `make bench-report` | The phone benchmark: token counts from the laptop runs, the script for Termux, and the table from its results |
 
+## 13 Dec 2026: M3
+
+No question was put to the owner; every choice took the recommended option. The phone speed
+limits proposed in M2 count as agreed: a typical answer within 15 s, 95% within 30 s, peak
+memory under 2.5 GB without the repacked copy of the weights.
+
+### Changes to the spec
+
+| Change | Why | Files |
+| --- | --- | --- |
+| The mic uses the browser's speech recognition **on the device only** (`processLocally`). Where the browser cannot, the mic is off and the text is typed | Chrome and most browsers send the audio to their maker's servers, which breaks "no real user text goes to any cloud service". On-device recognition exists in Chrome and Edge but is not yet stable everywhere, so on some machines the mic will stay off. Local Whisper (spec, `stt`) is the fallback if that matters; it is a new dependency, so it waits for the owner | SPEC (modules, stack), `apps/web/speech.js` |
+| `RulesEngine.next_due(rule, repeat_from, due, today)` | Completing a repeating task moves it to its next date (decision rules 15), and only the rules module may work out a date | SPEC (interfaces), `modules/rules/repeats.py` |
+| `Store.save` takes `capture_id` and `next_due` and returns each ref with its stored ID; `get_capture` and `captures` are added; `log_capture` replaces a record with the same ID | The edit log names the capture behind each change; the review needs the logged capture back for each answer round and for the save | SPEC (interfaces), `modules/store/` |
+| `Scheduler.pending()` | The test page shows what is coming and raises browser notifications from it | SPEC (interfaces), `modules/scheduler/` |
+| Routes `/captures`, `/captures/{id}`, `/scheduled`, and the page at `/` | To see the correction in `capture_log`, which M3's "Done when" asks for | SPEC (API) |
+| The capture log row is written when the proposal is made, and `model_output` is the proposal after the validator | It is what the user saw, so the difference to `final_output` is the user's correction. The validator is plain code, so its input can be reproduced | SPEC (correction log) |
+| Past corrections are not yet put into the prompt (`examples_used` stays empty) | The log now holds them, with an embedding of each text for finding similar ones. Showing them to the model changes the prompt, which belongs with M4's training data | `modules/store/*` (`similar_captures` says M4) |
+
+### Behaviour added beyond the spec's list
+
+| Case | Result |
+| --- | --- |
+| Saving | All or nothing: one item breaking a tree rule saves no item and no new person, and the capture stays open for review |
+| A repeating task marked done | A row in `completions`; `due` moves to the next date (from the old due date, or from today with `repeat_from: completion`); a reminder keeps its distance from the due date. Marked done by hand through `/nodes`, it is refused: it would stop repeating |
+| Notifications | Every time field of a saved open node becomes one; a date with no time is notified at 09:00, the default a reminder gets. Times already past are skipped. An updated node's earlier notifications are cancelled first |
+| Review defaults | Stated items start ticked; suggested items, new domains and new people start unticked. A duplicate saves nothing |
+| A capture saved once | A second save or another answer round is refused (409) |
+| Time zones | The page sends its own time zone and moment. `tzdata` (Apache-2.0, about 500 KB) is now a dependency, so old names such as "Asia/Calcutta", which some browsers report, are understood on every OS |
+
 ## Still open
 
 - What counts as "fits no existing domain" for a new domain.
 - Who checks the golden set and the 5% spot-check samples.
 - The spec's later questions: day planning, base model, cloud LLM and budget, which chats to
   export.
-- Which phone the benchmark runs on, and the bar a model must pass on it (M2; see
-  `docs/m2_results.md`).
+- Which phone the benchmark runs on (M2; see `docs/m2_results.md`).
 - Whether M4 trains in the compact format (recommended) or JSON.

@@ -1,11 +1,12 @@
 """The real store: one SQLite file with FTS5 for keyword search and sqlite-vec for vectors.
 
-It holds the tree, the people, the contexts, the edit log and the two search indexes. Saving a
-reviewed proposal and the capture log arrive in M3; those methods say so when called.
+It holds the tree, the people, the contexts, the edit log, the capture log and the two search
+indexes.
 """
 
 import json
 import sqlite3
+from array import array
 from collections.abc import Callable
 from dataclasses import fields
 from pathlib import Path
@@ -14,12 +15,24 @@ import sqlite_vec
 
 from core.contracts import schema_errors
 from core.tree_rules import TreeRuleError
-from core.types import CaptureRecord, Context, Hit, Item, NewPerson, Node, Person, to_dict
-from modules.store import tree_ops
+from core.types import (
+    CaptureRecord,
+    Context,
+    Hit,
+    Item,
+    NewPerson,
+    Node,
+    Person,
+    from_dict,
+    to_dict,
+)
+from modules.store import save_ops, tree_ops
+from modules.store.interface import NotFound
 
 SCHEMA_PATH = Path(__file__).with_name("schema.sql")
 SCHEMA_VERSION = "1"
 NODE_COLUMNS = tuple(f.name for f in fields(Node))
+CAPTURE_COLUMNS = tuple(f.name for f in fields(CaptureRecord))
 
 
 class SqliteStore:
@@ -114,6 +127,7 @@ class SqliteStore:
         return [
             {
                 "node_id": r["node_id"],
+                "capture_id": r["capture_id"],
                 "action": r["action"],
                 "source": r["source"],
                 "before": json.loads(r["before"]) if r["before"] else None,
@@ -186,15 +200,53 @@ class SqliteStore:
         return [_hit(r, -r["rank"], "keyword") for r in rows]  # bm25: lower is better
 
     def similar_captures(self, vec: list[float], k: int) -> list[CaptureRecord]:
-        raise NotImplementedError("searching past captures is built in M3")
+        raise NotImplementedError("past corrections go into the prompt from M4")
 
     # --- saving a reviewed proposal (M3) ---
 
-    def save(self, items: list[Item], new_people: list[NewPerson] = ()) -> list[str]:
-        raise NotImplementedError("saving a reviewed proposal is built in M3")
+    def save(
+        self,
+        items: list[Item],
+        new_people: list[NewPerson] = (),
+        capture_id: str | None = None,
+        next_due: dict[str, str] | None = None,
+    ) -> dict[str, str]:
+        with self.db:  # one transaction: a broken rule saves nothing
+            return save_ops.save(self._rows, items, list(new_people), capture_id, next_due or {})
+
+    # --- the capture log ---
 
     def log_capture(self, record: CaptureRecord) -> None:
-        raise NotImplementedError("the capture log is written from M3")
+        """Write the record, or replace the one with the same ID (a later round of it)."""
+        problems = schema_errors("capture_record", to_dict(record))
+        if problems:
+            raise ValueError("capture record does not match its schema: " + "; ".join(problems))
+        data = to_dict(record)
+        values = {c: data.get(c) for c in CAPTURE_COLUMNS}
+        for column in ("rules_hints", "candidates", "examples_used", "model_output", "answers",
+                       "final_output"):  # fmt: skip
+            values[column] = None if values[column] is None else json.dumps(values[column])
+        values["examples_used"] = values["examples_used"] or "[]"
+        values["embedding"] = _blob(record.embedding)
+        marks = ", ".join("?" for _ in CAPTURE_COLUMNS)
+        with self.db:
+            self.db.execute(
+                f"insert or replace into capture_log ({', '.join(CAPTURE_COLUMNS)}) "
+                f"values ({marks})",
+                tuple(values[c] for c in CAPTURE_COLUMNS),
+            )
+
+    def get_capture(self, capture_id: str) -> CaptureRecord:
+        row = self.db.execute("select * from capture_log where id = ?", (capture_id,)).fetchone()
+        if row is None:
+            raise NotFound(capture_id)
+        return _capture(row)
+
+    def captures(self, limit: int = 20) -> list[CaptureRecord]:
+        rows = self.db.execute(
+            "select * from capture_log order by created_at desc, rowid desc limit ?", (limit,)
+        ).fetchall()
+        return [_capture(r) for r in rows]
 
 
 class _SqliteRows:
@@ -256,12 +308,27 @@ class _SqliteRows:
         return f"{prefix}{number}"
 
     def log_edit(
-        self, node_id: str, action: str, source: str, before: Node | None, after: Node | None
-    ) -> None:
+        self, node_id: str, action: str, source: str, before: Node | None, after: Node | None,
+        capture_id: str | None = None,
+    ) -> None:  # fmt: skip
         self.db.execute(
-            "insert into edit_log (node_id, action, source, before, after, created_at) "
-            "values (?, ?, ?, ?, ?, ?)",
-            (node_id, action, source, _json_or_none(before), _json_or_none(after), self.now()),
+            "insert into edit_log (capture_id, node_id, action, source, before, after, created_at)"
+            " values (?, ?, ?, ?, ?, ?, ?)",
+            (capture_id, node_id, action, source, _json_or_none(before), _json_or_none(after),
+             self.now()),
+        )  # fmt: skip
+
+    def add_person(self, name: str) -> str:
+        ids = [r["id"] for r in self.db.execute("select id from people")]
+        number = max(int(self.get_meta("next_id:PE") or 0), tree_ops.first_free_number("PE", ids))
+        self.set_meta("next_id:PE", str(number + 1))
+        self.db.execute("insert into people (id, name) values (?, ?)", (f"PE{number}", name))
+        return f"PE{number}"
+
+    def add_completion(self, node_id: str, completed_at: str) -> None:
+        self.db.execute(
+            "insert into completions (node_id, completed_at) values (?, ?)",
+            (node_id, completed_at),
         )
 
     def get_meta(self, key: str) -> str | None:
@@ -305,3 +372,20 @@ def _values(node: Node) -> tuple:
 
 def _json_or_none(node: Node | None) -> str | None:
     return json.dumps(to_dict(node)) if node else None
+
+
+def _capture(row: sqlite3.Row) -> CaptureRecord:
+    data = {c: row[c] for c in CAPTURE_COLUMNS}
+    for column in ("rules_hints", "candidates", "examples_used", "model_output", "answers",
+                   "final_output"):  # fmt: skip
+        data[column] = json.loads(data[column]) if data[column] is not None else None
+    data["embedding"] = _floats(row["embedding"])
+    return from_dict(CaptureRecord, {k: v for k, v in data.items() if v is not None})
+
+
+def _blob(vec: list[float] | None) -> bytes | None:
+    return None if vec is None else sqlite_vec.serialize_float32(vec)
+
+
+def _floats(blob: bytes | None) -> list[float] | None:
+    return None if blob is None else list(array("f", blob))

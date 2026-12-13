@@ -9,7 +9,7 @@ aliases to IDs. The model only attaches these values. It never writes a date its
 | `interface.py` | The `RulesEngine` protocol |
 | `default.py` | The real engine: runs the three finders below and returns `Hints` |
 | `dates.py` | Day and time phrases: today, tomorrow, weekdays (always the next one after today), "12 December", "the 20th of December", end of the month or week, "in 3 days", each with an optional "at 11" / "at 4 p.m."; a time said alone is marked `time_only` |
-| `repeats.py` | "every Monday and Thursday", "every month on the 5th", "the 12th of every month", "every 3 months", "every other week", "daily" (not inside a title: "yearly tax filing") |
+| `repeats.py` | The next due date of a repeating task once it is done (`next_due`, M3). And the phrases: "every Monday and Thursday", "every month on the 5th", "the 12th of every month", "every 3 months", "every other week", "daily" (not inside a title: "yearly tax filing") |
 | `matching.py` | Whole-word, case-insensitive phrase matching; the longest match wins and matches never overlap |
 | `fake.py` | The stand-in: replays hints written down beforehand, such as the `rules_hints` of the dev cases |
 

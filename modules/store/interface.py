@@ -9,7 +9,7 @@ from core.types import CaptureRecord, Context, Hit, Item, NewPerson, Node, Perso
 
 
 class NotFound(KeyError):
-    """No node with that ID."""
+    """No node (or capture) with that ID."""
 
 
 class Store(Protocol):
@@ -102,6 +102,31 @@ class Store(Protocol):
 
     # --- saving a reviewed proposal (M3) ---
 
-    def save(self, items: list[Item], new_people: list[NewPerson] = ()) -> list[str]: ...
+    def save(
+        self,
+        items: list[Item],
+        new_people: list[NewPerson] = (),
+        capture_id: str | None = None,
+        next_due: dict[str, str] | None = None,
+    ) -> dict[str, str]:
+        """Apply the items the user kept, all or nothing (modules/store/save_ops.py).
 
-    def log_capture(self, record: CaptureRecord) -> None: ...
+        Returns each ref, of items and of new people, with its stored ID. Every change is
+        logged in the edit log with `capture_id`. `next_due` holds the next due date, from the
+        rules module, of each repeating task being completed (by item ref).
+        """
+        ...
+
+    # --- the capture log (M3) ---
+
+    def log_capture(self, record: CaptureRecord) -> None:
+        """Write a capture, or replace the record with the same ID (a later round of it)."""
+        ...
+
+    def get_capture(self, capture_id: str) -> CaptureRecord:
+        """Raises NotFound when there is none."""
+        ...
+
+    def captures(self, limit: int = 20) -> list[CaptureRecord]:
+        """The most recent captures, newest first."""
+        ...

@@ -5,6 +5,7 @@ data/real_samples/
 .venv/
 __pycache__/
 *.db
+data/schedule.jsonl
 *.db-journal
 *.db-wal
 *.db-shm

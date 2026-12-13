@@ -1,10 +1,12 @@
 import json
+from dataclasses import replace
 from datetime import datetime
 
 import pytest
 
 from core.config import Config, ModuleChoice, load_config, stand_ins
-from core.pipeline import build_engine
+from core.pipeline import AlreadySaved, build_engine
+from core.tree_rules import TreeRuleError
 from core.types import to_dict
 
 NOW = datetime.fromisoformat("2026-12-11T10:00:00+05:30")
@@ -131,3 +133,87 @@ def test_a_new_database_gets_the_seed_tree_once(tmp_path):
     assert titles.count("Money admin") == 1 and "Pay the water bill" in titles
     seed = json.load(open("data/seed_trees/demo_tree.json"))
     assert len(again.tree()) == len(seed["nodes"]) + 1
+
+
+# --- the review loop (M3) ---
+
+
+def test_start_logs_the_capture_and_saves_nothing():
+    engine = build_engine(config())
+    before = to_dict(engine.tree())
+    record, checked = engine.start("buy a crib for the baby", NOW, "Asia/Kolkata")
+    assert checked.proposal.items[0].parent_id == "P1"
+    assert engine.get_capture(record.id).model_output == checked.proposal
+    assert record.embedding and record.final_output is None
+    assert to_dict(engine.tree()) == before
+
+
+def test_answer_revises_the_same_capture():
+    engine = build_engine(config())
+    record, first = engine.start("work on my work", NOW, "Asia/Kolkata")
+    assert first.proposal.clarifications
+    answers = {"new_1": "the PIH monitoring rollout I need to write the alert rules"}
+    again, second = engine.answer(record.id, answers)
+    assert again.id == record.id and second.proposal.items[0].parent_id == "P2"
+    assert engine.get_capture(record.id).answers == answers
+
+
+def test_commit_saves_the_kept_version_schedules_it_and_logs_the_correction():
+    engine = build_engine(config())
+    record, checked = engine.start("remind me at 5 pm to send the invoice to the client", NOW,
+                                   "Asia/Kolkata")  # fmt: skip
+    final = replace(
+        checked.proposal,
+        items=[replace(checked.proposal.items[0], title="Send the December invoice")],
+    )  # user's fix
+    ids = engine.commit(record.id, final, NOW)
+    node = engine.get_node(ids["new_1"])
+    assert (node.title, node.parent_id, node.remind_at) == (
+        "Send the December invoice",
+        "S2",
+        "2026-12-11T17:00",
+    )
+    assert engine.scheduled() == [
+        (node.id, datetime.fromisoformat("2026-12-11T17:00+05:30"), "remind")
+    ]
+    logged = engine.get_capture(record.id)
+    assert logged.model_output.items[0].title == "Send the invoice to the client"
+    assert logged.final_output.items[0].title == "Send the December invoice"
+    assert {e["capture_id"] for e in engine.store.edits() if e["source"] == "capture"} == {
+        record.id
+    }
+    with pytest.raises(AlreadySaved):
+        engine.commit(record.id, final, NOW)
+
+
+def test_unticked_items_are_not_saved():
+    engine = build_engine(config())
+    record, checked = engine.start("buy a crib for the baby", NOW, "Asia/Kolkata")
+    before = to_dict(engine.tree())
+    assert engine.commit(record.id, replace(checked.proposal, items=[]), NOW) == {}
+    assert to_dict(engine.tree()) == before
+    assert engine.get_capture(record.id).final_output.items == []
+
+
+def test_done_on_a_repeating_task_moves_it_to_the_next_date():
+    engine = build_engine(config())
+    record, checked = engine.start("electricity bill done", NOW, "Asia/Kolkata")
+    engine.commit(record.id, checked.proposal, NOW)
+    bill = engine.get_node("T12")
+    assert (bill.status, bill.due) == ("open", "2027-02-10")  # was due 2027-01-10
+    assert ("T12", datetime.fromisoformat("2027-02-10T09:00+05:30"), "due") in engine.scheduled()
+
+
+def test_a_final_version_that_breaks_the_format_or_a_rule_saves_nothing():
+    engine = build_engine(config())
+    record, checked = engine.start("buy a crib for the baby", NOW, "Asia/Kolkata")
+    before = to_dict(engine.tree())
+    broken = replace(checked.proposal, items=[replace(checked.proposal.items[0], type="banana")])
+    with pytest.raises(ValueError):
+        engine.commit(record.id, broken, NOW)
+    under_domain = replace(checked.proposal,
+                           items=[replace(checked.proposal.items[0], parent_id="D1")])  # fmt: skip
+    with pytest.raises(TreeRuleError):
+        engine.commit(record.id, under_domain, NOW)
+    assert to_dict(engine.tree()) == before
+    assert engine.get_capture(record.id).final_output is None  # still open for review

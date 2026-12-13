@@ -4,7 +4,7 @@ Time phrases are resolved in the user's time zone, from the moment they spoke. D
 inside a repeat phrase ("every Sunday") belong to the repeat and give no separate date.
 """
 
-from datetime import datetime
+from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
 from core.types import (
@@ -19,6 +19,7 @@ from core.types import (
 from modules.rules.dates import find_dates
 from modules.rules.matching import find_phrases
 from modules.rules.repeats import find_repeats
+from modules.rules.repeats import next_due as _next_due
 
 
 class DefaultRules:
@@ -58,6 +59,9 @@ class DefaultRules:
             names=_unique(NameHint(text=text[n.start : n.end], id=n.key) for n in names),
             contexts=[ContextHint(text=text[c.start : c.end], context=c.key) for c in triggers],
         )
+
+    def next_due(self, rule: str, repeat_from: str | None, due: str | None, today: date) -> str:
+        return _next_due(rule, repeat_from, due, today)
 
 
 def _unique(hints) -> list:

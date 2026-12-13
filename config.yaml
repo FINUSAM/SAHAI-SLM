@@ -35,4 +35,5 @@ modules:
   validator:
     use: default           # default: the validation rules in docs/SPEC.md | passthrough: none
   scheduler:
-    use: fake              # fake: remembers what it was asked to schedule
+    use: log               # log: a JSON Lines file the test page reads | fake: remembers in memory
+    path: data/schedule.jsonl

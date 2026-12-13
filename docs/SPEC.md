@@ -71,7 +71,7 @@ The engine is split into small modules, each behind one interface, so any implem
 
 | Module | Takes → gives | Prototype implementation | Flutter implementation |
 | --- | --- | --- | --- |
-| `stt` | audio → text | Browser speech recognition in the test page; optional local Whisper for accent tests | Android built-in `SpeechRecognizer` via a Flutter plugin |
+| `stt` | audio → text | Browser speech recognition in the test page, on the device only (`processLocally`; no cloud recognition, M3); optional local Whisper for accent tests | Android built-in `SpeechRecognizer` via a Flutter plugin |
 | `rules` | text, known names (each with its ID and aliases), time zone → hints (resolved dates, repeat rules, contexts, name matches) | Python: own patterns, no date library, so the Dart port can match it exactly | Dart port |
 | `embedder` | texts → vectors | Small multilingual embedding model | Same model via ONNX Runtime |
 | `store` | nodes, people, searches, capture logs | SQLite + sqlite-vec + FTS5 | Same schema in Flutter SQLite |
@@ -90,7 +90,7 @@ The engine is split into small modules, each behind one interface, so any implem
 
 **Validation.** Plain code checks the model output before the user sees it. Rules are listed in the output contract section.
 
-**Correction log.** Each capture stores the raw text, retrieved candidates, model output and the user's final version. It stays local and becomes evaluation and training data.
+**Correction log.** Each capture stores the raw text, retrieved candidates, model output and the user's final version. It stays local and becomes evaluation and training data. The row is written when the proposal is made and updated after each answer and on save; `model_output` is the proposal as the user was shown it, after the validator. (M3)
 
 ### Interfaces
 
@@ -103,6 +103,8 @@ class SpeechToText(Protocol):     # modules/stt — outside the core
 class RulesEngine(Protocol):      # modules/rules
     def hints(self, text: str, known_names: list[KnownName], contexts: list[Context],
               now: datetime, tz: str) -> Hints: ...
+    def next_due(self, rule: str, repeat_from: str | None, due: str | None, today: date) -> str: ...
+    # The next due date of a repeating task that was just done (M3).
     # KnownName: id, kind (node | person), name, aliases. Name matches carry IDs, so plain strings are not enough.
 
 class Embedder(Protocol):         # modules/embedder
@@ -130,8 +132,14 @@ class Store(Protocol):            # modules/store
     # Search returns open nodes and nodes done at or after done_since; never dropped ones or the Inbox.
     def find_people(self, name: str) -> list[Person]: ...
     def similar_captures(self, vec: list[float], k: int) -> list[CaptureRecord]: ...
-    def save(self, items: list[Item], new_people: list[NewPerson] = ()) -> list[str]: ...
-    def log_capture(self, record: CaptureRecord) -> None: ...
+    def save(self, items: list[Item], new_people: list[NewPerson] = (),
+             capture_id: str | None = None,
+             next_due: dict[str, str] | None = None) -> dict[str, str]: ...
+    # All or nothing. Returns each ref (items and new people) with its stored ID. next_due:
+    # the next due date of each repeating task being completed, from the rules module (M3).
+    def log_capture(self, record: CaptureRecord) -> None: ...                 # insert or replace
+    def get_capture(self, capture_id: str) -> CaptureRecord: ...
+    def captures(self, limit: int = 20) -> list[CaptureRecord]: ...           # newest first
 
 class Retriever(Protocol):        # modules/retrieval
     def candidates(self, text: str, hints: Hints, now: datetime) -> Candidates: ...
@@ -154,6 +162,7 @@ class Validator(Protocol):        # modules/validator
 class Scheduler(Protocol):        # modules/scheduler — outside the core, like stt
     def schedule(self, node_id: str, at: datetime, kind: str) -> None: ...  # kind: remind | follow_up | due | start
     def cancel(self, node_id: str) -> None: ...
+    def pending(self) -> list[tuple[str, datetime, str]]: ...                # what is still to come
 ```
 
 ### Rules for module code
@@ -351,7 +360,7 @@ The stack is chosen so the parts that will run on the phone are the same here: G
 | Storage | SQLite + sqlite-vec + FTS5 |
 | Date parsing | Own patterns (`modules/rules/dates.py`, `repeats.py`), in the user's time zone. dateparser was planned; it was dropped in M2 because its results could not be reproduced in Dart |
 | Fine-tuning | LoRA via PEFT or Unsloth, export to GGUF, quantize to Q4 |
-| Frontend | Static HTML + JS page, browser speech recognition for the mic |
+| Frontend | Static HTML + JS page (`apps/web`), browser speech recognition on the device only: most browsers send audio to their maker's servers, which the no-cloud rule forbids (M3) |
 | Packaging | Docker Compose |
 
 ```
@@ -408,6 +417,9 @@ sahai-capture-engine/
 | POST | `/capture` | Text in → proposal (intent, items, clarifications, candidates used) |
 | POST | `/capture/{id}/answer` | Answers to clarification questions → revised proposal |
 | POST | `/capture/{id}/commit` | User's final version → save, re-embed, schedule reminders, log |
+| GET | `/captures`, `/captures/{id}` | The capture log, newest first, with what the user changed in each (M3) |
+| GET | `/scheduled` | Notifications still to come; the test page turns due ones into browser notifications (M3) |
+| GET | `/` | The test page (`apps/web`) |
 | GET | `/tree` | The full GTD tree: every node with its path, plus the people and the contexts |
 | POST/PATCH/DELETE | `/nodes` | Manual edits to the tree. DELETE sets the node's status to `dropped`. With `?hard=true&confirm=true` it removes the row instead, only for a node with no children, and clears any `blocked_by` that pointed at it. The Inbox can't be deleted |
 | POST | `/reindex` | Rebuild all embeddings, e.g. after a model change |

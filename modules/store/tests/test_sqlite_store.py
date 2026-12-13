@@ -102,8 +102,3 @@ def test_a_refused_change_leaves_the_database_untouched(store):
     assert store.get_node(rent.id).title == "Rent"
     assert len(store.edits()) == edits_before
     assert fts_titles(store, "title:Rent") == ["Rent"]
-
-
-def test_save_says_which_milestone_builds_it(store):
-    with pytest.raises(NotImplementedError, match="M3"):
-        store.save([])
