@@ -26,6 +26,31 @@ go to AWS; real user text never leaves the laptop.
    Sign in with `aws configure sso` in your own browser, or `aws configure` with a key typed
    into the terminal. Never paste a key into the chat.
 
+### With the AWS command line
+
+Run these in Git Bash (on Windows) or a terminal, with your region in place of `ap-south-1`.
+The quota code and the image name are from memory, not checked against current AWS docs
+(this session cannot reach them): if one fails, use the console instead.
+
+```
+# GPU quota: the value must be 4 or more
+aws service-quotas get-service-quota --service-code ec2 --quota-code L-DB2E81BA --region ap-south-1
+# ask for 4 if it is 0
+aws service-quotas request-service-quota-increase --service-code ec2 --quota-code L-DB2E81BA \
+  --desired-value 4 --region ap-south-1
+# the newest Deep Learning Base image with the NVIDIA driver
+aws ec2 describe-images --owners amazon --region ap-south-1 \
+  --filters "Name=name,Values=Deep Learning Base OSS Nvidia Driver GPU AMI (Ubuntu 22.04)*" \
+  --query 'sort_by(Images,&CreationDate)[-1].[ImageId,Name]' --output text
+```
+
+### On Windows
+
+Run `training/aws/run_on_aws.sh` from **Git Bash** in the project folder: it needs only `ssh`
+and `tar`, which Git Bash has. Keep the key file in your user folder (for example
+`~/.ssh/sahai.pem`); if ssh refuses it as "too open", remove other users' access to the file in
+its Properties, Security tab.
+
 ## Each training session
 
 1. **Launch the instance** in the EC2 console:
