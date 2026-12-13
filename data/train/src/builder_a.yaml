@@ -1,0 +1,176 @@
+tree: train_builder
+now: "2027-05-12T07:40:00+04:00"
+cases:
+  - k: mark_done
+    in: DEWA bill paid
+    out: |
+      done "DEWA bill paid" T17
+  - k: mark_done
+    in: so yesterday evening I finally signed Inaya's permission slip and gave it to her teacher
+    out: |
+      done "signed Inaya's permission slip" T15
+  - k: mark_done
+    in: snag list level 12 closed
+    out: |
+      done "snag list level 12 closed" T1
+  - k: mark_done
+    in: the third instalment to Rajiv I sent it this morning so that one is done
+    out: |
+      done "the third instalment to Rajiv I sent it" T9
+  - k: partly_done
+    in: beam calculations for the villa I think maybe 60% is done only the roof beams are remaining
+    out: |
+      note "beam calculations for the villa I think maybe 60% is done" "60% done, roof beams remaining" T19
+  - k: reschedule
+    in: facade sealant inspection move it to Thursday at 9
+    out: |
+      move "facade sealant inspection move it to Thursday at 9" T4 start=T1
+  - k: reschedule
+    in: move the dentist to next Monday
+    out: |
+      move "move the dentist to next Monday" T21 start=T1
+  - k: hand_over
+    in: Suresh engineer will take care of the as built drawings now, I will check with him on Sunday
+    out: |
+      hand "Suresh engineer will take care of the as built drawings" T3 to=PE2 follow=T1
+  - k: single_item_existing_project
+    in: for the tower handover we need to get the lift inspection certificate
+    out: |
+      + task "get the lift inspection certificate" P1 "Get the lift inspection certificate"
+  - k: single_item_existing_project
+    in: house construction, need to finalise the kitchen cabinet design
+    out: |
+      + task "finalise the kitchen cabinet design" P2 "Finalise the kitchen cabinet design"
+  - k: ongoing_task_no_project
+    in: need to renew my UAE driving licence it expires soon
+    out: |
+      + task "renew my UAE driving licence" S4 "Renew my UAE driving licence"
+  - k: ongoing_task_no_project
+    in: order new safety helmets for the site team
+    out: |
+      + task "order new safety helmets for the site team" S1 "Order new safety helmets for the site team"
+  - k: no_parent_fits
+    in: look into a good online course for learning Python
+    out: |
+      + task "look into a good online course for learning Python" INBOX "Find an online course for learning Python"
+  - k: repeating_task
+    in: every Sunday I have to check the site generator diesel log
+    out: |
+      + task "every Sunday I have to check the site generator diesel log" S1 "Check the site generator diesel log" repeat=R1
+  - k: repeating_task
+    in: clean the AC filters at the flat every 3 months
+    out: |
+      + task "clean the AC filters at the flat every 3 months" S4 "Clean the AC filters" repeat=R1
+  - k: list_of_unrelated_items
+    in: pick up the dry cleaning, buy a new drill bit set for the site and renew the building parking permit
+    out: |
+      + task "pick up the dry cleaning" S4 "Pick up the dry cleaning" context=errands
+      + task "buy a new drill bit set for the site" S1 "Buy a new drill bit set"
+      + task "renew the building parking permit" S4 "Renew the building parking permit"
+  - k: duplicate
+    in: I have to book a dentist appointment
+    out: |
+      same "book a dentist appointment" T21
+  - k: too_vague
+    in: sort out the papers stuff
+    out: |
+      + task "sort out the papers stuff" INBOX "Sort out the papers"
+      ask #1 "Which papers do you mean, the house paperwork or something else?"
+  - k: question_not_a_capture
+    in: what do I have pending for the house
+    out: |
+      query
+  - k: feedback
+    in: you made it too long yaar just keep the titles short
+    out: |
+      feedback
+  - k: edit_request
+    in: put the dentist task under family instead
+    out: |
+      update
+  - k: misheard_name
+    in: for the Barsha handover Kapur wants the test reports of the fire pumps
+    out: |
+      + task "Kapur wants the test reports of the fire pumps" P1 "Send the fire pump test reports to Mr Kapoor"
+  - k: misheard_name
+    in: Lubina said Inaya needs a new school uniform
+    out: |
+      + task "Inaya needs a new school uniform" S3 "Get Inaya a new school uniform"
+  - k: reminder
+    in: remind me tomorrow at 6 pm to call the bank about the home loan disbursement
+    out: |
+      + task "call the bank about the home loan disbursement" P2 "Call the bank about the home loan disbursement" context=calls remind=T1
+  - k: deadline
+    in: the villa review, I need to send the marked up drawings to the client before the 2nd of June
+    out: |
+      + task "send the marked up drawings to the client before the 2nd of June" P3 "Send the marked-up drawings to the client" due=T1
+  - k: appointment
+    in: Saturday at 10 am the plumber is coming to fix the kitchen sink
+    out: |
+      + task "the plumber is coming to fix the kitchen sink" S4 "Let the plumber fix the kitchen sink" start=T1
+  - k: waiting_on_person
+    in: waiting for Nazar to get the electricity connection estimate for the house
+    out: |
+      + task "waiting for Nazar to get the electricity connection estimate" P2 "Get the electricity connection estimate from Nasar" wait=PE5
+  - k: self_correction
+    in: I need to buy 10 bags of white cement, no wait, 12 bags for the house
+    out: |
+      + task "buy 10 bags of white cement, no wait, 12 bags" P2 "Buy 12 bags of white cement"
+  - k: talk_about_the_app
+    in: I don't know if you can save this kind of thing but get the wardrobe quotes for the Kannur house
+    out: |
+      + task "get the wardrobe quotes" P2 "Get the wardrobe quotes"
+  - k: dates_and_contexts
+    in: call the Kannur municipality on Monday at 11 about the building tax receipt
+    out: |
+      + task "call the Kannur municipality on Monday at 11 about the building tax receipt" S2 "Call the municipality about the tax receipt" context=calls start=T1
+  - k: subtask_under_existing_task
+    in: for the floor tiles I also need to check the skirting tile colours
+    out: |
+      + subtask "check the skirting tile colours" T10 "Check the skirting tile colours"
+  - k: new_project_existing_domain
+    in: I want to get the garden of the new house landscaped before we move in so I need to find a designer, choose the plants and do the stone path
+    out: |
+      + project "get the garden of the new house landscaped before we move in" D2 "Landscape the garden of the new house" outcome="The garden is landscaped before we move in"
+      + task "find a designer" #1 "Find a landscape designer"
+      + task "choose the plants" #1 "Choose the plants"
+      + task "do the stone path" #1 "Lay the stone path"
+  - k: waiting_on_person
+    in: Lubna will send me the school holiday calendar
+    out: |
+      + task "Lubna will send me the school holiday calendar" S3 "Get the school holiday calendar from Lubna" wait=PE3
+  - k: task_dependency
+    in: after the electrical layout is approved I need to order the switches and sockets
+    out: |
+      + task "order the switches and sockets" P2 "Order the switches and sockets" blocked_by=T8
+  - k: unclear_reference
+    in: move it to next week
+    out: |
+      unclear
+      ask "Which item should move, and to which day?"
+  - k: mixed_add_and_edit
+    in: timesheets approved, and add one more task to check the scaffolding permit
+    out: |
+      done "timesheets approved" T5
+      + task "check the scaffolding permit" S1 "Check the scaffolding permit"
+  - k: right_parent_missing
+    in: for the solar panel project at the house add a task to compare the inverter brands
+    out: |
+      + project "the solar panel project at the house" D2 "Install solar panels at the house" outcome="Solar panels are installed and working at the house"
+      + task "compare the inverter brands" #1 "Compare the inverter brands"
+  - k: clarification_round
+    in: sort out the papers stuff
+    previous: |
+      + task "sort out the papers stuff" INBOX "Sort out the papers"
+      ask #1 "Which papers do you mean, the house paperwork or something else?"
+    answers: {new_1: "the house papers, I need to get the land tax receipt attested"}
+    out: |
+      + task "get the land tax receipt attested" S2 "Get the land tax receipt attested"
+  - k: hand_over
+    in: the site access card renewal I gave it to Engineer Suresh
+    out: |
+      hand "the site access card renewal I gave it to Engineer Suresh" T7 to=PE2
+  - k: reschedule
+    in: building tax I will pay it by the 20th instead
+    out: |
+      move "building tax I will pay it by the 20th" T12 due=T1

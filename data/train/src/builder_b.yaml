@@ -1,0 +1,185 @@
+tree: train_builder
+now: "2027-05-13T21:15:00+04:00"
+cases:
+  - k: mark_done
+    in: Ejari renewed
+    now: "2027-05-14T18:05:00+04:00"
+    out: |
+      done "Ejari renewed" T16
+  - k: mark_done
+    in: so today was a crazy day at the site the client came for a walk around and it went okay but anyway the fire NOC finally came from civil defence so that is done and Kapur is happy about it
+    out: |
+      done "the fire NOC finally came from civil defence so that is done" T2
+  - k: mark_done
+    in: walked 8000 steps today
+    out: |
+      done "walked 8000 steps" T22
+  - k: mark_done
+    in: tile samples photographed
+    out: |
+      done "tile samples photographed" ST1
+  - k: partly_done
+    in: the as built drawings are almost done just the MEP sheets are left
+    out: |
+      note "the as built drawings are almost done" "Almost done, MEP sheets left" T3
+  - k: partly_done
+    in: villa review invoice is half done I still need to add the bank details page
+    out: |
+      note "villa review invoice is half done" "Half done, bank details page still to add" T20
+  - k: reschedule
+    in: DEWA bill pay it on the 18th
+    out: |
+      move "DEWA bill pay it on the 18th" T17 due=T1
+  - k: reschedule
+    in: the progress report to Kapoor push it to the 31st
+    out: |
+      move "the progress report to Kapoor push it to the 31st" T6 due=T1
+  - k: reschedule
+    in: I think I can't do the facade inspection on the 18th because Mr Kapoor has the client meeting that whole morning so let's do the facade sealant inspection on Wednesday at 8 instead
+    out: |
+      move "let's do the facade sealant inspection on Wednesday at 8" T4 start=T2
+  - k: reschedule
+    in: the summer flights looking up I will do it on Friday
+    out: |
+      move "the summer flights looking up I will do it on Friday" T23 start=T1
+  - k: hand_over
+    in: Nasar is handling the tile price comparison now, Kajaria and Somany, I'll follow up with him in 3 days
+    out: |
+      hand "Nasar is handling the tile price comparison now" ST2 to=PE5 follow=T1
+  - k: mixed_add_and_edit
+    in: Rayan's term fees paid and the stamp paper copies I kept in the bank locker, also need to buy a file folder for the house documents
+    out: |
+      done "Rayan's term fees paid" T14
+      done "the stamp paper copies I kept in the bank locker" T13
+      + task "buy a file folder for the house documents" S2 "Buy a file folder for the house documents"
+  - k: mixed_add_and_edit
+    in: the electrical layout Rajeev sent I approved it, now we have to order the conduit pipes
+    out: |
+      done "the electrical layout Rajeev sent I approved it" T8
+      + task "order the conduit pipes" P2 "Order the conduit pipes"
+  - k: mixed_add_and_edit
+    in: level 12 snag list is 90% done and tomorrow at 2 pm the client walkthrough
+    out: |
+      note "level 12 snag list is 90% done" "90% done" T1
+      + task "tomorrow at 2 pm the client walkthrough" P1 "Do the client walkthrough" start=T1
+  - k: single_item_existing_project
+    in: Barsha handover, prepare the operation and maintenance manuals
+    out: |
+      + task "prepare the operation and maintenance manuals" P1 "Prepare the operation and maintenance manuals"
+  - k: single_item_existing_project
+    in: the villa review also needs a visit to check the cracks in the slab
+    out: |
+      + task "a visit to check the cracks in the slab" P3 "Visit the villa to check the slab cracks"
+  - k: ongoing_task_no_project
+    in: get the car tyres checked the front ones look worn out
+    out: |
+      + task "get the car tyres checked" S4 "Get the car tyres checked"
+  - k: no_parent_fits
+    in: renew my Indian passport it expires in October
+    out: |
+      + task "renew my Indian passport" INBOX "Renew my Indian passport"
+  - k: repeating_task
+    in: pay the Etisalat bill every month on the 10th
+    out: |
+      + task "pay the Etisalat bill every month on the 10th" S4 "Pay the Etisalat bill" repeat=R1
+  - k: project_or_stream
+    in: the kids' tuition is going to be ongoing every term so keep a separate track for it
+    out: |
+      + stream "the kids' tuition is going to be ongoing" D3 "Kids' tuition"
+  - k: list_of_unrelated_items
+    in: buy batteries for the TV remote, email the snag photos to Suresh and renew the gym card
+    out: |
+      + task "buy batteries for the TV remote" S4 "Buy batteries for the TV remote"
+      + task "email the snag photos to Suresh" P1 "Email the snag photos to Engineer Suresh" context=computer
+      + task "renew the gym card" S5 "Renew the gym card"
+  - k: brain_dump_one_project
+    in: so I was thinking about the move, like when the house is ready we have to shift everything from here, the children's school admission in Kannur also, Lubna wants to check the schools near Thalassery, and the furniture we should ship or sell here I don't know, so I think this is a project, moving back to Kannur, first thing is check the schools, then decide on the furniture, and get the shipping company quotes
+    out: |
+      + project "moving back to Kannur" D3 "Move the family back to Kannur" outcome="The family has moved from Dubai into the Kannur house"
+      + task "check the schools near Thalassery" #1 "Check the schools near Thalassery"
+      + task "decide on the furniture" #1 "Decide whether to ship or sell the furniture"
+      + task "get the shipping company quotes" #1 "Get the shipping company quotes"
+  - k: subtask_under_existing_task
+    in: for the water connection application I need the land ownership certificate copy
+    out: |
+      + subtask "I need the land ownership certificate copy" T11 "Get the land ownership certificate copy"
+  - k: new_project_existing_domain
+    in: Mr Kapoor's cousin wants a peer review of his warehouse design, I'll take it as side work, I need the drawings from him first and then do the report by the end of June
+    out: |
+      + project "a peer review of his warehouse design" D4 "Peer review of the warehouse design" outcome="The warehouse peer review report is delivered" due=T1
+      + task "I need the drawings from him" #1 "Get the warehouse drawings"
+      + task "do the report" #1 "Write the review report"
+  - k: new_domain
+    in: start a new area for my PMP exam preparation, it's separate from everything else
+    out: |
+      + domain "start a new area for my PMP exam preparation" - "PMP exam preparation"
+  - k: duplicate
+    in: need to send the progress report to Kapur
+    out: |
+      same "send the progress report to Kapur" T6
+  - k: too_vague
+    in: need to do something about Rayan
+    out: |
+      + task "need to do something about Rayan" INBOX "Do something about Rayan"
+      ask #1 "What do you need to do for Rayan?"
+  - k: self_correction
+    in: the plumber is coming on Friday at 4, sorry, Friday at 5
+    out: |
+      + task "the plumber is coming on Friday at 4, sorry, Friday at 5" S4 "Let the plumber in" start=T2
+  - k: talk_about_the_app
+    in: okay so you can put this wherever you think is right, buy a pressure washer for the car
+    out: |
+      + task "buy a pressure washer for the car" S4 "Buy a pressure washer for the car"
+  - k: dates_and_contexts
+    in: email the BOQ to Rajeev tomorrow
+    out: |
+      + task "email the BOQ to Rajeev tomorrow" P2 "Email the BOQ to Rajeev" context=computer start=T1
+  - k: reminder
+    in: remind me on Friday at 8 to pay the DEWA bill
+    out: |
+      move "remind me on Friday at 8 to pay the DEWA bill" T17 remind=T1
+  - k: deadline
+    in: the as built drawings have to be submitted by the end of the month
+    out: |
+      move "the as built drawings have to be submitted by the end of the month" T3 due=T1
+  - k: appointment
+    in: next Tuesday at 3 pm parents meeting at Rayan's school
+    out: |
+      + task "next Tuesday at 3 pm parents meeting at Rayan's school" S3 "Attend the parents meeting at Rayan's school" start=T1
+  - k: waiting_on_person
+    in: Rajeev will send the revised plumbing drawing, follow up on Monday
+    out: |
+      + task "Rajeev will send the revised plumbing drawing" P2 "Get the revised plumbing drawing from Rajeev" wait=PE1 follow=T1
+  - k: task_dependency
+    in: once the fire NOC comes I can book the final authority inspection
+    out: |
+      + task "book the final authority inspection" P1 "Book the final authority inspection" blocked_by=T2
+  - k: unclear_reference
+    in: that's done
+    out: |
+      unclear
+      ask "Which item is done?"
+  - k: question_not_a_capture
+    in: when is the building tax due
+    out: |
+      query
+  - k: feedback
+    in: no I said the 20th not the 21st you got it wrong
+    out: |
+      feedback
+  - k: edit_request
+    in: rename the Kids school stream to School and tuition
+    out: |
+      update
+  - k: misheard_name
+    in: Rajiv contractor asked for the cement payment, send it on Saturday
+    out: |
+      + task "Rajiv contractor asked for the cement payment, send it on Saturday" P2 "Send the cement payment to Rajeev" start=T1
+  - k: clarification_round
+    in: need to do something about Rayan
+    previous: |
+      + task "need to do something about Rayan" INBOX "Do something about Rayan"
+      ask #1 "What do you need to do for Rayan?"
+    answers: {new_1: "pay his school bus fees for next term"}
+    out: |
+      + task "pay his school bus fees for next term" S3 "Pay Rayan's school bus fees for next term"

@@ -1,0 +1,179 @@
+tree: train_trader
+now: "2027-08-26T08:30:00+05:30"
+cases:
+  - k: mark_done
+    in: Jayan sent the audited balance sheet finally
+    out: |
+      done "Jayan sent the audited balance sheet" T5
+  - k: mark_done
+    in: the Dubai shipment is done, container reached and payment also came
+    out: |
+      done "the Dubai shipment is done" P1
+  - k: mark_done
+    in: fumigation done. proforma sent.
+    out: |
+      done "fumigation done" T4
+      done "proforma sent" T3
+  - k: partly_done
+    in: Uppa's insurance renewal, I did the online part, the medical check-up is still left
+    out: |
+      note "Uppa's insurance renewal, I did the online part" "Online part done, medical check-up left" T23
+  - k: reschedule
+    in: gift box label design I'll finish it by Monday
+    out: |
+      move "gift box label design I'll finish it by Monday" T13 due=T1
+  - k: reschedule
+    in: move the Hajj instalment payment to the 1st
+    out: |
+      move "move the Hajj instalment payment to the 1st" T17 due=T1
+  - k: reschedule
+    in: honestly this week has been too much, the Onam rush started early and everybody wants gift boxes, so I couldn't even look at the Spices Board stuff, the renewal form I'll sit and do it on Saturday night once the shop closes, that's the plan
+    out: |
+      move "the renewal form I'll sit and do it on Saturday night" T6 start=T1
+  - k: reschedule
+    in: follow up with Thomas sir about the container on Monday
+    out: |
+      move "follow up with Thomas sir about the container on Monday" T2 follow=T1
+  - k: hand_over
+    in: Saleem will count the cash drawer every night from today, I'll just check the total
+    out: |
+      hand "Saleem will count the cash drawer every night" T12 to=PE3
+  - k: hand_over
+    in: the passports, Haji Musthafa's office boy Nizar will collect them, follow up on Tuesday
+    out: |
+      hand "Nizar will collect them" T15 to=person_1 follow=T1
+      person @1 "Nizar"
+  - k: mixed_add_and_edit
+    in: pepper shelf done, and the cinnamon shelf also needs restocking, do it tomorrow
+    out: |
+      done "pepper shelf done" T9
+      + task "the cinnamon shelf also needs restocking, do it tomorrow" S2 "Restock the cinnamon shelf" start=T1
+  - k: mixed_add_and_edit
+    in: the Muscat buyer replied, he liked the samples so that follow-up is done, now he wants a quote for two tons by Friday
+    out: |
+      done "he liked the samples so that follow-up is done" T7
+      + task "he wants a quote for two tons by Friday" S1 "Send the Muscat buyer a quote for two tons" due=T1
+  - k: single_item_existing_project
+    in: Onam sale we need two extra helpers for the last week
+    out: |
+      + task "we need two extra helpers for the last week" P3 "Hire two extra helpers"
+  - k: single_item_existing_project
+    in: Hajj, the medical fitness certificate for Uppa and Umma also needed
+    out: |
+      + task "the medical fitness certificate for Uppa and Umma" P4 "Get medical fitness certificates for Uppa and Umma"
+  - k: ongoing_task_no_project
+    in: update the stock register
+    out: |
+      + task "update the stock register" S2 "Update the stock register"
+  - k: ongoing_task_no_project
+    in: file the TDS return
+    out: |
+      + task "file the TDS return" S3 "File the TDS return"
+  - k: no_parent_fits
+    in: find a gift for Shameer's wedding
+    out: |
+      + task "find a gift for Shameer's wedding" INBOX "Find a gift for Shameer's wedding"
+  - k: repeating_task
+    in: service the car every 6 months
+    out: |
+      + task "service the car every 6 months" S5 "Service the car" repeat=R1 from=completion
+  - k: repeating_task
+    in: pay the electricity bill at home every month on the 3rd
+    out: |
+      + task "pay the electricity bill at home every month on the 3rd" S5 "Pay the home electricity bill" repeat=R1
+  - k: project_or_stream
+    in: I want a separate place for my parents' Hajj and travel paperwork, that kind of paperwork keeps coming, it never really finishes
+    out: |
+      + stream "I want a separate place for my parents' Hajj and travel paperwork" D3 "Travel paperwork"
+  - k: list_of_unrelated_items
+    in: buy cello tape for the gift boxes, call Ajmal about the new rack and renew the domain for the shop website
+    out: |
+      + task "buy cello tape for the gift boxes" P3 "Buy cello tape for the gift boxes"
+      + task "call Ajmal about the new rack" S2 "Call Ajmal about the new rack" context=calls
+      + task "renew the domain for the shop website" S2 "Renew the shop website domain"
+  - k: list_of_unrelated_items
+    in: pick up the courier from the post office, ask Jayan about the TDS and send Umma's photos to the travel agent
+    out: |
+      + task "pick up the courier from the post office" INBOX "Pick up the courier from the post office" context=errands
+      + task "ask Jayan about the TDS" S3 "Ask CA Jayan about the TDS"
+      + task "send Umma's photos to the travel agent" P4 "Send Umma's photos to the travel agent"
+  - k: brain_dump_one_project
+    in: listen my idea is to start a small spice tasting counter in the shop, people come and taste the masala tea and then buy, I saw this in Munnar, we need a small table, a kettle, and I need to talk to the FSSAI person if any licence is needed, I think it can boost sales, maybe this is a project
+    out: |
+      + project "start a small spice tasting counter in the shop" D2 "Start a spice tasting counter" outcome="Customers can taste masala tea in the shop before buying" notes="Saw this in Munnar. Needs a small table and a kettle."
+      + task "talk to the FSSAI person if any licence is needed" #1 "Ask FSSAI whether a licence is needed"
+  - k: subtask_under_existing_task
+    in: for the proforma invoice add the HS codes
+    out: |
+      + subtask "add the HS codes" T3 "Add the HS codes"
+  - k: new_project_existing_domain
+    in: we need to get the shop painted, choose the colours, get a painter and move the stock out while painting
+    out: |
+      + project "we need to get the shop painted" D2 "Paint the shop" outcome="The shop is freshly painted"
+      + task "choose the colours" #1 "Choose the colours"
+      + task "get a painter" #1 "Get a painter"
+      + task "move the stock out while painting" #1 "Move the stock out while painting"
+  - k: duplicate
+    in: renew the RCMC
+    out: |
+      same "renew the RCMC" P2
+  - k: too_vague
+    in: Uppa's stuff
+    out: |
+      + task "Uppa's stuff" INBOX "Sort out Uppa's stuff"
+      ask #1 "What do you need to do for Uppa?"
+  - k: self_correction
+    in: meeting with Al Rashid's agent on Tuesday, no no, Wednesday
+    out: |
+      + task "meeting with Al Rashid's agent on Tuesday, no no, Wednesday" P1 "Meet Al Rashid's agent" start=T2
+  - k: talk_about_the_app
+    in: okay this is a weird one I don't know if you can do it but put it somewhere, I need to sign the new cheque book at the bank
+    out: |
+      + task "I need to sign the new cheque book at the bank" INBOX "Sign the new cheque book at the bank"
+  - k: dates_and_contexts
+    in: phone the gift box supplier tomorrow at 6 pm about the delay
+    out: |
+      + task "phone the gift box supplier tomorrow at 6 pm about the delay" P3 "Phone the gift box supplier about the delay" context=calls start=T1
+  - k: reminder
+    in: remind me on Monday to collect the passports back from Musthafa
+    out: |
+      + task "collect the passports back from Musthafa" P4 "Collect the passports from Haji Musthafa" remind=T1
+  - k: reminder
+    now: "2027-08-18T17:00:00+05:30"
+    in: remind me tonight at 8 pm to count the cash
+    out: |
+      move "remind me tonight at 8 pm to count the cash" T12 remind=T1
+  - k: deadline
+    in: renew the shop's fire licence before September 30
+    out: |
+      + task "renew the shop's fire licence before September 30" S2 "Renew the shop's fire licence" due=T1
+  - k: appointment
+    in: Monday at 10 a.m. bank manager meeting for the godown loan
+    out: |
+      + task "bank manager meeting for the godown loan" S4 "Meet the bank manager about the godown loan" start=T1
+  - k: appointment
+    in: Saturday at 5 Uppa's eye check-up at Little Flower hospital
+    out: |
+      + task "Uppa's eye check-up at Little Flower hospital" S5 "Take Uppa for the eye check-up" start=T1
+  - k: waiting_on_person
+    in: waiting for Thomas sir to send the BL copy
+    out: |
+      + task "waiting for Thomas sir to send the BL copy" P1 "Get the BL copy from Mr Thomas" wait=PE2
+  - k: waiting_on_person
+    in: Kareem from the printing press will send the box samples, waiting for that, follow up on Monday
+    out: |
+      + task "Kareem from the printing press will send the box samples" P3 "Get the box samples from Kareem" wait=person_1 follow=T1
+      person @1 "Kareem"
+  - k: task_dependency
+    in: after Jayan sends the balance sheet upload it on the spice board site
+    out: |
+      + task "upload it on the spice board site" P2 "Upload the balance sheet on the Spices Board site" blocked_by=T5
+  - k: unclear_reference
+    in: finish it by tomorrow
+    out: |
+      unclear
+      ask "What should be finished by tomorrow?"
+  - k: question_not_a_capture
+    in: what all is pending for Hajj
+    out: |
+      query

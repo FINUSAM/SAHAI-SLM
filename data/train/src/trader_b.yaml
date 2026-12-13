@@ -1,0 +1,177 @@
+tree: train_trader
+now: "2027-08-18T11:00:00+05:30"
+cases:
+  - k: mark_done
+    now: "2027-08-18T21:40:00+05:30"
+    in: today was crazy at the shop, two buyers came from Kozhikode and Salim was on leave so I was alone the whole day, but yeah the billing printer Ajmal fixed it in the afternoon so that's one thing less, rest I'll see tomorrow
+    out: |
+      done "the billing printer Ajmal fixed it" T11
+  - k: mark_done
+    in: phyto certificate received
+    out: |
+      done "phyto certificate received" T1
+  - k: mark_done
+    in: Salim salary paid
+    out: |
+      done "Salim salary paid" T10
+  - k: mark_done
+    in: ihram clothes bought two sets each
+    out: |
+      done "ihram clothes bought" T18
+  - k: partly_done
+    in: the online renewal form for the spice board I filled most of it only the bank details page is left
+    out: |
+      note "the online renewal form for the spice board I filled most of it" "Mostly filled, bank details page left" T6
+  - k: partly_done
+    in: proforma invoice for Al Rashid is ready just need to put the stamp and send
+    out: |
+      note "proforma invoice for Al Rashid is ready just need to put the stamp and send" "Ready, needs the stamp before sending" T3
+  - k: reschedule
+    now: "2027-08-23T19:30:00+05:30"
+    in: the AC service guy can't come this week so move it to next Monday
+    out: |
+      move "move it to next Monday" T24 start=T1
+  - k: reschedule
+    in: the courier rates thing I'll check it tomorrow
+    out: |
+      move "the courier rates thing I'll check it tomorrow" T25 start=T1
+  - k: reschedule
+    in: count the drawer at 10 pm instead
+    out: |
+      move "count the drawer at 10 pm instead" T12 due=T1
+  - k: reschedule
+    in: Muscat buyer follow up on Thursday
+    out: |
+      move "Muscat buyer follow up on Thursday" T7 follow=T1
+  - k: hand_over
+    in: Basheer will send the proforma to Al Rashid, I'll check on Monday
+    out: |
+      hand "Basheer will send the proforma to Al Rashid" T3 to=PE1 follow=T1
+  - k: hand_over
+    in: the fumigation Rafeeq from the clearing agency will arrange it
+    out: |
+      hand "the fumigation Rafeeq from the clearing agency will arrange it" T4 to=person_1
+      person @1 "Rafeeq"
+  - k: mixed_add_and_edit
+    in: gift boxes ordered and also put up the Onam offer banner outside the shop on Saturday
+    out: |
+      done "gift boxes ordered" T14
+      + task "put up the Onam offer banner outside the shop on Saturday" P3 "Put up the Onam offer banner" start=T1
+  - k: mixed_add_and_edit
+    in: EMI paid for this month and add a task to ask the bank about reducing the interest rate
+    out: |
+      done "EMI paid for this month" T22
+      + task "ask the bank about reducing the interest rate" S4 "Ask the bank to reduce the interest rate"
+  - k: mixed_add_and_edit
+    in: paid the GST for this month, and the Spices Board officer said we also need the IEC copy for the renewal so add that
+    out: |
+      done "paid the GST for this month" T19
+      + task "we also need the IEC copy for the renewal" P2 "Get the IEC copy for the renewal"
+  - k: single_item_existing_project
+    in: Hajj need to get passport size photos with white background
+    out: |
+      + task "get passport size photos with white background" P4 "Get passport photos with white background"
+  - k: single_item_existing_project
+    in: Dubai order the labels need to be in Arabic also
+    out: |
+      + task "the labels need to be in Arabic also" P1 "Get the labels printed in Arabic"
+  - k: single_item_existing_project
+    in: for the spice board renewal I need the partnership deed copy
+    out: |
+      + task "I need the partnership deed copy" P2 "Get the partnership deed copy"
+  - k: ongoing_task_no_project
+    in: pay the shop building rent
+    out: |
+      + task "pay the shop building rent" S2 "Pay the shop building rent"
+  - k: ongoing_task_no_project
+    in: send the October price list to all the buyers
+    out: |
+      + task "send the October price list to all the buyers" S1 "Send the October price list to buyers"
+  - k: no_parent_fits
+    in: look up a good dentist near Edappally
+    out: |
+      + task "look up a good dentist near Edappally" INBOX "Look up a dentist near Edappally"
+  - k: repeating_task
+    in: pay the shop electricity bill every month on the 12th
+    out: |
+      + task "pay the shop electricity bill every month on the 12th" S2 "Pay the shop electricity bill" repeat=R1
+  - k: repeating_task
+    in: check the shop store room for rats every two weeks
+    out: |
+      + task "check the shop store room for rats every two weeks" S2 "Check the store room for rats" repeat=R1
+  - k: project_or_stream
+    in: I want to get the shop on Swiggy Instamart, register, upload the photos, set the prices, and be live before Onam
+    out: |
+      + project "I want to get the shop on Swiggy Instamart" D2 "Get the shop listed on Swiggy Instamart" outcome="Customers can order from the shop on Swiggy Instamart"
+      + task "register" #1 "Register on Swiggy Instamart"
+      + task "upload the photos" #1 "Upload the product photos"
+      + task "set the prices" #1 "Set the prices"
+  - k: list_of_unrelated_items
+    in: get the scale stamped by legal metrology, send the samples to Muscat and book train tickets for Uppa to Kozhikode
+    out: |
+      + task "get the scale stamped by legal metrology" S2 "Get the scale stamped by legal metrology"
+      + task "send the samples to Muscat" S1 "Send the samples to Muscat"
+      + task "book train tickets for Uppa to Kozhikode" S5 "Book Uppa's train tickets to Kozhikode"
+  - k: brain_dump_one_project
+    in: the thing is the shop accounts are a mess, Salim writes in a book, Ajmal uses Excel, and I check the bank, so nothing matches, I want to move everything to one billing software with stock, like Tally or Zoho, first I need to compare the two and then train both of them, I think by the end of September it should be running
+    out: |
+      + project "I want to move everything to one billing software with stock" D2 "Move the shop to one billing software" outcome="The shop runs on one billing software with stock" due=T1 notes="Salim writes in a book, Ajmal uses Excel, nothing matches the bank. Options: Tally or Zoho."
+      + task "compare the two" #1 "Compare Tally and Zoho"
+      + task "train both of them" #1 "Train Salim and Ajmal on the software"
+  - k: subtask_under_existing_task
+    in: for the gift box label check the font with Basheer
+    out: |
+      + subtask "check the font with Basheer" T13 "Check the font with Basheer"
+  - k: new_project_existing_domain
+    in: this year I want to do Umrah in December with my wife, separately from the Hajj, we need visas and hotel and all
+    out: |
+      + project "I want to do Umrah in December with my wife" D3 "Do Umrah with my wife in December" outcome="We are back from Umrah"
+  - k: new_domain
+    in: make a new area for farming, the coconut farm in Thrissur, I'll be adding things there
+    out: |
+      + domain "make a new area for farming" - "Farming"
+  - k: duplicate
+    in: send the price list to Bashir
+    out: |
+      same "send the price list to Bashir" T8
+  - k: too_vague
+    in: the Muscat thing
+    out: |
+      + task "the Muscat thing" INBOX "Look into the Muscat thing"
+      ask #1 "What do you need to do about Muscat?"
+  - k: self_correction
+    in: call the CA on Thursday, no Friday, about the advance tax
+    out: |
+      + task "call the CA on Thursday, no Friday, about the advance tax" S3 "Call CA Jayan about the advance tax" context=calls start=T2
+  - k: talk_about_the_app
+    in: I don't know where you'll put this but just so I remember the GST rate for cardamom changes from next month
+    out: |
+      + task "the GST rate for cardamom changes from next month" S3 "Note the cardamom GST rate change" reference
+  - k: dates_and_contexts
+    in: email Al Rashid the shipping schedule on Friday morning
+    out: |
+      + task "email Al Rashid the shipping schedule on Friday" P1 "Email Al Rashid the shipping schedule" context=computer start=T1
+  - k: reminder
+    in: remind me tomorrow at 9 to pay the second instalment
+    out: |
+      move "remind me tomorrow at 9 to pay the second instalment" T17 remind=T1
+  - k: deadline
+    in: the vaccines should be done before September 5
+    out: |
+      move "the vaccines should be done before September 5" T16 due=T1
+  - k: deadline
+    in: need to submit the export incentive claim by the end of the month
+    out: |
+      + task "submit the export incentive claim by the end of the month" S3 "Submit the export incentive claim" due=T1
+  - k: appointment
+    in: Thursday at 4 the insurance agent is coming home for Uppa's policy
+    out: |
+      + task "the insurance agent is coming home for Uppa's policy" S5 "Meet the insurance agent about Uppa's policy" start=T1
+  - k: waiting_on_person
+    in: waiting for Ajmel to send the stock list
+    out: |
+      + task "waiting for Ajmel to send the stock list" S2 "Get the stock list from Ajmal" wait=PE4
+  - k: task_dependency
+    in: once the passports come back from Musthafa book the flight tickets
+    out: |
+      + task "book the flight tickets" P4 "Book the flight tickets" blocked_by=T15

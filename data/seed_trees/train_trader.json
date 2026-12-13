@@ -18,14 +18,14 @@
    "id": "P1",
    "type": "project",
    "parent_id": "D1",
-   "title": "Dubai shipment for March",
+   "title": "Dubai shipment for September",
    "status": "open",
    "aliases": [
     "Dubai order",
-    "March shipment"
+    "September shipment"
    ],
    "outcome": "The cardamom container is shipped and paid for",
-   "due": "2027-03-25",
+   "due": "2027-09-25",
    "gtd_bucket": "project"
   },
   {
@@ -72,7 +72,7 @@
     "RCMC renewal"
    ],
    "outcome": "The RCMC is renewed for three years",
-   "due": "2027-04-15",
+   "due": "2027-10-15",
    "gtd_bucket": "project"
   },
   {

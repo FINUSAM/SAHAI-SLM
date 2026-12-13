@@ -1,0 +1,208 @@
+tree: train_student
+now: "2026-09-08T13:15:00+05:30"
+cases:
+  - k: mark_done
+    in: chapter 3 written finally, sent it to the guide
+    out: |
+      done "chapter 3 written finally" T2
+  - k: partly_done
+    in: the aptitude stuff I'm doing it slowly, finished the quant section, verbal and logical are remaining
+    out: |
+      note "the aptitude stuff I'm doing it slowly, finished the quant section" "Quant done; verbal and logical remaining" T8
+  - k: reschedule
+    in: the dataset cleaning, can't do it on Saturday, make it Monday
+    out: |
+      move "the dataset cleaning, can't do it on Saturday, make it Monday" T1 start=T2
+  - k: reschedule
+    in: move the bakery logo deadline to the 28th
+    out: |
+      move "move the bakery logo deadline to the 28th" P2 due=T1
+  - k: reschedule
+    in: pay exam fees on Friday instead
+    note: The fee task already has a due date and the wording names no other field, so the due date moves.
+    out: |
+      move "pay exam fees on Friday instead" T5 due=T1
+  - k: reschedule
+    in: the compiler assignment I'll submit on Thursday at 11
+    out: |
+      move "the compiler assignment I'll submit on Thursday at 11" T4 due=T1
+  - k: reschedule
+    in: so the thing is Sneha is travelling this week, she messaged me in the morning, so the feedback from her won't come till she's back, let's move that follow up to next Monday
+    out: |
+      move "the feedback from her won't come till she's back, let's move that follow up to next Monday" T10 follow=T1
+  - k: hand_over
+    in: the lab booking is with Nihal now not Arjun, ask him on Wednesday
+    out: |
+      hand "the lab booking is with Nihal now" T3 to=PE2 follow=T1
+  - k: mixed_add_and_edit
+    in: bought the studs. also add get the boots stitched before the match on Sunday
+    out: |
+      done "bought the studs" T11
+      + task "get the boots stitched before the match on Sunday" S3 "Get the boots stitched" due=T1
+  - k: mixed_add_and_edit
+    in: ok updates, the logo drafts went to Sneha yesterday, and the dataset cleaning is still pending, and I need to add one more thing, buy a new mouse for the laptop
+    note: '"Still pending" changes nothing, so the dataset cleaning gets no item.'
+    out: |
+      done "the logo drafts went to Sneha yesterday" T9
+      + task "buy a new mouse for the laptop" S4 "Buy a new mouse for the laptop"
+  - k: single_item_existing_project
+    in: for the final project, write the test cases for the API
+    out: |
+      + task "write the test cases for the API" P1 "Write the test cases for the API"
+  - k: single_item_existing_project
+    in: Sneha bakery logo make a social media version too
+    out: |
+      + task "make a social media version too" P2 "Make a social media version of the logo"
+  - k: ongoing_task_no_project
+    in: clean the room before the parents visit
+    out: |
+      + task "clean the room before the parents visit" S4 "Clean the room"
+  - k: no_parent_fits
+    in: get a haircut
+    out: |
+      + task "get a haircut" INBOX "Get a haircut"
+  - k: no_parent_fits
+    in: find a good dentist near the hostel
+    out: |
+      + task "find a good dentist near the hostel" INBOX "Find a good dentist near the hostel"
+  - k: no_parent_fits
+    in: I want to learn to drive a car
+    note: One task with nowhere to go waits in the Inbox; a project is not created to hold it.
+    out: |
+      + task "learn to drive a car" INBOX "Learn to drive a car"
+  - k: repeating_task
+    in: every Saturday evening call grandma
+    out: |
+      + task "every Saturday evening call grandma" S4 "Call grandma" context=calls repeat=R1
+  - k: project_or_stream
+    in: I'm going to start a project to get my driving licence, first join a driving school and then the learner's test
+    out: |
+      + project "get my driving licence" D4 "Get my driving licence" outcome="I have my driving licence"
+      + task "join a driving school" #1 "Join a driving school"
+      + task "the learner's test" #1 "Take the learner's test"
+  - k: project_or_stream
+    in: scholarship applications keep coming every semester, make it its own ongoing thing
+    out: |
+      + stream "scholarship applications keep coming every semester" D1 "Scholarship applications"
+  - k: list_of_unrelated_items
+    in: pick up the parcel from the post office, ring the hostel warden, and email the professor about the leave
+    out: |
+      + task "pick up the parcel from the post office" S4 "Pick up the parcel from the post office" context=errands
+      + task "ring the hostel warden" S4 "Ring the hostel warden" context=calls
+      + task "email the professor about the leave" S1 "Email the professor about the leave" context=computer
+  - k: list_of_unrelated_items
+    in: do two things today, update the resume with the hackathon and send the logo drafts
+    out: |
+      + task "update the resume with the hackathon" S2 "Add the hackathon to the resume"
+      same "send the logo drafts" T9
+  - k: brain_dump_one_project
+    in: college fest is coming and I'm in charge of the tech events so I need to like make the event schedule, get the sponsors' logos for the poster, and book the auditorium, and also find volunteers, I don't know how you'll save this
+    out: |
+      + project "I'm in charge of the tech events" D1 "Run the tech events at the college fest" outcome="The tech events at the fest run on schedule"
+      + task "make the event schedule" #1 "Make the event schedule"
+      + task "get the sponsors' logos for the poster" #1 "Get the sponsors' logos for the poster"
+      + task "book the auditorium" #1 "Book the auditorium"
+      + task "find volunteers" #1 "Find volunteers"
+  - k: brain_dump_one_project
+    in: for the main project the guide said a lot of things today, basically we need to add a comparison with two baseline models, and the report needs a related work section, and the demo should show live predictions, so yeah that's the feedback
+    out: |
+      + task "add a comparison with two baseline models" P1 "Compare with two baseline models"
+      + task "the report needs a related work section" P1 "Write the related work section"
+      + task "the demo should show live predictions" P1 "Show live predictions in the demo"
+  - k: new_project_existing_domain
+    in: under placements, I want to prepare for the Amazon interview in October, need to do system design basics and mock interviews
+    out: |
+      + project "prepare for the Amazon interview in October" D2 "Prepare for the Amazon interview" outcome="I am ready for the Amazon interview"
+      + task "system design basics" #1 "Learn system design basics"
+      + task "mock interviews" #1 "Do mock interviews"
+  - k: new_project_existing_domain
+    in: freelance, Arjun's cousin wants a wedding invite design, I need to send a quote first
+    out: |
+      + project "Arjun's cousin wants a wedding invite design" D3 "Wedding invite design for Arjun's cousin" outcome="The wedding invite design is delivered"
+      + task "send a quote first" #1 "Send a quote"
+  - k: new_domain
+    in: make a new area called volunteering, I joined the NSS unit
+    out: |
+      + domain "make a new area called volunteering" - "Volunteering"
+  - k: new_domain
+    in: I'm starting a small business selling stickers, keep it as a separate area
+    out: |
+      + domain "I'm starting a small business selling stickers" - "Sticker business"
+  - k: too_vague
+    in: sort out the stuff from last week
+    out: |
+      + task "sort out the stuff from last week" INBOX "Sort out the stuff from last week"
+      ask #1 "Which stuff from last week do you mean?"
+  - k: self_correction
+    in: deadline for the compiler assignment is Friday, oh no it's Saturday
+    out: |
+      move "deadline for the compiler assignment is Friday, oh no it's Saturday" T4 due=T2
+  - k: dates_and_contexts
+    in: phone the bank about the education loan on Wednesday at 11
+    out: |
+      + task "phone the bank about the education loan on Wednesday at 11" INBOX "Phone the bank about the education loan" context=calls start=T1
+  - k: reminder
+    in: remind me today at 8 pm to send Sneha the drafts
+    note: The drafts task exists, so the reminder goes on it.
+    out: |
+      move "remind me today at 8 pm to send Sneha the drafts" T9 remind=T1
+  - k: deadline
+    in: college bus fees have to be paid by the 15th
+    out: |
+      + task "college bus fees have to be paid by the 15th" S1 "Pay the college bus fees" due=T1
+  - k: appointment
+    in: tomorrow at 11 the internship certificate verification at the placement cell
+    out: |
+      + task "the internship certificate verification at the placement cell" S2 "Go for the internship certificate verification" start=T1
+  - k: waiting_on_person
+    in: waiting on coach to confirm the team list for the tournament
+    out: |
+      + task "waiting on coach to confirm the team list for the tournament" S3 "Get the tournament team list from Coach Vinod" wait=PE4
+  - k: question_not_a_capture
+    in: how many things do I have this week
+    out: |
+      query
+  - k: feedback
+    in: don't put everything under football yaar
+    out: |
+      feedback
+  - k: edit_request
+    in: move the logo project under personal
+    out: |
+      update
+  - k: right_parent_missing
+    in: add design the cover page to the freelance brochure project
+    note: No brochure project exists. The user named it and its area, so it is created under Freelance.
+    out: |
+      + project "the freelance brochure project" D3 "Brochure design" outcome="The brochure design is delivered"
+      + task "design the cover page" #1 "Design the cover page"
+  - k: right_parent_missing
+    in: add the timeline slide to the presentation project
+    note: No presentation project is offered and the area is unclear, so the engine asks.
+    out: |
+      + task "the timeline slide" INBOX "Add the timeline slide"
+      ask #1 "Which area is the presentation project in?"
+  - k: misheard_name
+    in: Arjunan said the lab is booked
+    out: |
+      done "Arjunan said the lab is booked" T3
+  - k: misheard_name
+    in: ask Nehal to send the seminar slides
+    out: |
+      + task "ask Nehal to send the seminar slides" S1 "Ask Nihal for the seminar slides"
+  - k: clarification_round
+    in: remind me about the presentation
+    previous: |
+      + task "the presentation" INBOX "Prepare the presentation"
+      ask #1 "Which presentation is this, and in which area?"
+    answers: {new_1: "the seminar presentation for college on Monday"}
+    out: |
+      + task "the seminar presentation for college" S1 "Prepare the seminar presentation" remind=T1
+  - k: clarification_round
+    in: do the thing for the guide
+    previous: |
+      + task "do the thing for the guide" INBOX "Do the thing for the guide"
+      ask #1 "What do you need to do for your guide?"
+    answers: {new_1: "send him the chapter 3 draft"}
+    out: |
+      + task "send him the chapter 3 draft" P1 "Send the chapter 3 draft to the guide"

@@ -10,12 +10,12 @@ people:
   CA Jayan ~ Jayan, the CA @Accounts
 tree:
 D Exports ~ export business, export side
-  P Dubai shipment for March ~ Dubai order, March shipment ; outcome=The cardamom container is shipped and paid for ; due=2027-03-25
+  P Dubai shipment for September ~ Dubai order, September shipment ; outcome=The cardamom container is shipped and paid for ; due=2027-09-25
     T Get the phytosanitary certificate
     T Book the container with Mr Thomas ; waiting=Mr Thomas
     T Send the proforma invoice to Al Rashid
     T Arrange the fumigation
-  P Spices Board registration renewal ~ spice board renewal, RCMC renewal ; outcome=The RCMC is renewed for three years ; due=2027-04-15
+  P Spices Board registration renewal ~ spice board renewal, RCMC renewal ; outcome=The RCMC is renewed for three years ; due=2027-10-15
     T Collect the audited balance sheet ; waiting=CA Jayan
     T Fill the online renewal form ; context=computer
   S Buyers

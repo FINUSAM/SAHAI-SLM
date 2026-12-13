@@ -1,0 +1,198 @@
+tree: train_teacher
+now: "2026-11-20T16:45:00+05:30"
+cases:
+  - k: mark_done
+    now: "2026-11-28T13:10:00+05:30"
+    in: took Umma to the eye doctor, doctor said everything is fine
+    out: |
+      done "took Umma to the eye doctor" T21
+  - k: mark_done
+    in: marks entered in sampoorna
+    out: |
+      done "marks entered in sampoorna" T3
+  - k: mark_done
+    in: mason's bill settled yesterday
+    out: |
+      done "mason's bill settled" T25
+  - k: mark_done
+    now: "2026-12-21T18:00:00+05:30"
+    in: the half yearly is over and marks are all entered so that whole thing is done
+    out: |
+      done "the half yearly is over" P1
+      done "marks are all entered" T3
+  - k: mark_done
+    in: Usmanji got the budget I presented it after Jumua
+    out: |
+      done "Usmanji got the budget I presented it" T17
+  - k: partly_done
+    in: minutes of the meeting I have written half of it the decisions part is left
+    out: |
+      note "minutes of the meeting I have written half of it" "Half written, decisions part left" T18
+  - k: partly_done
+    in: plus one admission notice draft is ready only printing is left
+    out: |
+      note "plus one admission notice draft is ready only printing is left" "Draft ready, printing left" T14
+  - k: reschedule
+    in: Shamima says the eye doctor appointment is changed to Thursday at 4 pm
+    out: |
+      move "the eye doctor appointment is changed to Thursday at 4 pm" T21 start=T1
+  - k: reschedule
+    now: "2026-11-23T07:30:00+05:30"
+    in: lesson plan this week I will submit on Tuesday instead
+    out: |
+      move "lesson plan this week I will submit on Tuesday instead" T9 due=T1
+  - k: reschedule
+    in: the trigonometry worksheet let's do it on Sunday
+    out: |
+      move "the trigonometry worksheet let's do it on Sunday" T8 start=T1
+  - k: reschedule
+    in: push the November fees collection to the 30th because salary comes late for the parents
+    out: |
+      move "push the November fees collection to the 30th" T11 due=T1
+  - k: hand_over
+    in: Jazeela will set the class 9 paper this time I'll check with her on Wednesday
+    out: |
+      hand "Jazeela will set the class 9 paper this time" T1 to=PE2 follow=T1
+  - k: hand_over
+    in: I gave the roof quotations work to Basheer from the committee
+    out: |
+      hand "I gave the roof quotations work to Basheer" T16 to=@1
+      person @1 "Basheer"
+  - k: mixed_add_and_edit
+    in: attendance register done and tomorrow at 9 the DEO inspection is there
+    out: |
+      done "attendance register done" T10
+      + task "tomorrow at 9 the DEO inspection is there" S2 "Attend the DEO inspection" start=T1
+  - k: mixed_add_and_edit
+    in: permit renewal is done and also need to buy the tiles for the upstairs bathroom
+    out: |
+      done "permit renewal is done" T23
+      + task "buy the tiles for the upstairs bathroom" P5 "Buy tiles for the upstairs bathroom"
+  - k: single_item_existing_project
+    in: roof repair, ask the carpenter about the rafters
+    out: |
+      + task "ask the carpenter about the rafters" P4 "Ask the carpenter about the rafters"
+  - k: single_item_existing_project
+    in: plus one batch need to put a banner near the bus stand
+    out: |
+      + task "put a banner near the bus stand" P3 "Put a banner near the bus stand"
+  - k: ongoing_task_no_project
+    in: buy rice and vegetables for the week
+    out: |
+      + task "buy rice and vegetables for the week" S5 "Buy rice and vegetables"
+  - k: ongoing_task_no_project
+    in: refill the printer ink for the tuition centre
+    out: |
+      + task "refill the printer ink for the tuition centre" S3 "Refill the printer ink"
+  - k: no_parent_fits
+    in: apply for the PAN card correction
+    out: |
+      + task "apply for the PAN card correction" INBOX "Apply for the PAN card correction"
+  - k: repeating_task
+    in: check the tuition attendance every Saturday
+    out: |
+      + task "check the tuition attendance every Saturday" S3 "Check the tuition attendance" repeat=R1
+  - k: repeating_task
+    in: service the water purifier every 6 months
+    out: |
+      + task "service the water purifier every 6 months" S5 "Service the water purifier" repeat=R1 from=completion
+  - k: list_of_unrelated_items
+    in: need to buy a geometry box for Ameen, pay the newspaper bill and get the gate fixed
+    out: |
+      + task "buy a geometry box for Ameen" S5 "Buy a geometry box for Ameen"
+      + task "pay the newspaper bill" S5 "Pay the newspaper bill"
+      + task "get the gate fixed" S5 "Get the gate fixed"
+  - k: subtask_under_existing_task
+    in: the admission notice, first get the fee details from Haris
+    out: |
+      + subtask "get the fee details from Haris" T14 "Get the fee details from Haris"
+  - k: subtask_under_existing_task
+    in: for setting the question paper I need to collect last year's papers
+    out: |
+      + subtask "collect last year's papers" T1 "Collect last year's papers"
+  - k: new_project_existing_domain
+    in: I want to organise a medical camp through the mahallu, we have to book the doctors, get the hall and make posters
+    out: |
+      + project "I want to organise a medical camp through the mahallu" D3 "Organise a medical camp" outcome="The mahallu medical camp has been held"
+      + task "book the doctors" #1 "Book the doctors"
+      + task "get the hall" #1 "Get the hall"
+      + task "make posters" #1 "Make posters"
+  - k: duplicate
+    in: write the minutes of last meeting
+    out: |
+      same "write the minutes of last meeting" T18
+  - k: too_vague
+    in: something about the tuition
+    out: |
+      + task "something about the tuition" INBOX "Sort out something about the tuition"
+      ask #1 "What do you need to do for the tuition?"
+  - k: self_correction
+    in: Umma's eye doctor is at 10:30 not 11
+    out: |
+      move "Umma's eye doctor is at 10:30" T21 start=T1
+  - k: talk_about_the_app
+    in: you can add one more task check the bus pass renewal for the kids
+    out: |
+      + task "check the bus pass renewal for the kids" S5 "Check the bus pass renewal for the kids"
+  - k: dates_and_contexts
+    in: email the science fair list to the DEO office by Wednesday
+    out: |
+      + task "email the science fair list to the DEO office by Wednesday" P2 "Email the science fair list to the DEO office" context=computer due=T1
+  - k: reminder
+    in: remind me tomorrow at 7 to take the answer sheets to school
+    out: |
+      + task "take the answer sheets to school" P1 "Take the answer sheets to school" remind=T1
+  - k: deadline
+    in: the roof work must finish by the end of March
+    out: |
+      move "the roof work must finish by the end of March" P4 due=T1
+  - k: appointment
+    in: Sunday at 10 am Usman Haji is coming home for the committee talk
+    out: |
+      + task "Sunday at 10 am Usman Haji is coming home for the committee talk" S4 "Meet Usman Haji for the committee talk" start=T1
+  - k: waiting_on_person
+    in: Harris will send the plus one syllabus waiting for that
+    out: |
+      + task "Harris will send the plus one syllabus" P3 "Get the plus one syllabus from Haris" wait=PE3
+  - k: task_dependency
+    in: after the marks are entered I have to print the progress cards
+    out: |
+      + task "I have to print the progress cards" P1 "Print the progress cards" blocked_by=T3
+  - k: task_dependency
+    in: once the roof quotations are in call the contractor
+    out: |
+      + task "call the contractor" P4 "Call the contractor" context=calls blocked_by=T16
+  - k: right_parent_missing
+    in: for the annual day program add a task to arrange the sound system
+    out: |
+      + project "the annual day program" D1 "Annual day program" outcome="The annual day program has been held"
+      + task "arrange the sound system" #1 "Arrange the sound system"
+  - k: misheard_name
+    in: madrassa roof need to check the gutter also
+    out: |
+      + task "need to check the gutter also" P4 "Check the gutter"
+  - k: misheard_name
+    in: tell Jasila to bring the question bank for the exam
+    out: |
+      + task "tell Jasila to bring the question bank for the exam" P1 "Ask Jaseela to bring the question bank"
+  - k: clarification_round
+    in: fix the timing thing
+    previous: |
+      + task "fix the timing thing" INBOX "Fix the timing thing"
+      ask #1 "Which timing do you mean?"
+    answers: {new_1: "the plus one batch timing with Haris"}
+    out: |
+      same "the plus one batch timing with Haris" T15
+  - k: unclear_reference
+    in: it's done
+    out: |
+      unclear
+      ask "Which item is done?"
+  - k: question_not_a_capture
+    in: when is the water bill due
+    out: |
+      query
+  - k: edit_request
+    in: rename the Home area to Family
+    out: |
+      update

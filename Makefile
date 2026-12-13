@@ -65,3 +65,8 @@ train-cases:      ## M4: expand the written training cases (data/train/src/*.yam
 
 train-examples:   ## M4: training cases -> chat examples with real retrieval (needs make models)
 	$(PY) -m training.build_examples data/train/cases data/train/examples.jsonl
+
+eval-tuned:       ## M4: the dev cases with a fine-tuned model; LLM=<base> TUNED=models/llm/tuned/<run>.gguf
+	mkdir -p results/m4
+	$(PY) -m eval.run_eval data/dev --model $(LLM) --tuned $(TUNED) \
+		--json results/m4/$(notdir $(basename $(TUNED))).json

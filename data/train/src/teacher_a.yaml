@@ -1,0 +1,190 @@
+tree: train_teacher
+now: "2026-11-20T16:45:00+05:30"
+cases:
+  - k: mark_done
+    in: class 9 question paper is set finally
+    out: |
+      done "class 9 question paper is set" T1
+  - k: mark_done
+    in: attendance register updated
+    out: |
+      done "attendance register updated" T10
+  - k: mark_done
+    in: gas cylinder booked
+    out: |
+      done "gas cylinder booked" T20
+  - k: mark_done
+    in: so the minutes of the last meeting I wrote it yesterday night itself so that is done
+    out: |
+      done "the minutes of the last meeting I wrote it" T18
+  - k: mark_done
+    in: Jasila checked the paper
+    out: |
+      done "Jasila checked the paper" T2
+  - k: mark_done
+    in: Arduino kits bought from the shop in town
+    out: |
+      done "Arduino kits bought" T5
+  - k: mark_done
+    in: lesson plan submitted
+    out: |
+      done "lesson plan submitted" T9
+  - k: partly_done
+    in: homework notebooks I corrected maybe half of them still the other half is remaining
+    out: |
+      note "homework notebooks I corrected maybe half of them" "Half corrected, half remaining" T6
+  - k: partly_done
+    in: the trigonometry worksheet is almost ready just need to add the answer key
+    out: |
+      note "the trigonometry worksheet is almost ready" "Almost ready, answer key still to add" T8
+  - k: reschedule
+    in: move Umma's eye doctor visit to Monday at 11
+    out: |
+      move "move Umma's eye doctor visit to Monday at 11" T21 start=T1
+  - k: reschedule
+    in: question paper deadline is moved to the 28th, principal said
+    out: |
+      move "question paper deadline is moved to the 28th" T1 due=T1
+  - k: reschedule
+    in: water bill I will pay on the 3rd
+    out: |
+      move "water bill I will pay on the 3rd" T22 due=T1
+  - k: reschedule
+    in: follow up with Harris about the batch timing on Tuesday
+    out: |
+      move "follow up with Harris about the batch timing on Tuesday" T15 follow=T1
+  - k: hand_over
+    in: the admission notice printing I have given to Haris he will do it
+    out: |
+      hand "the admission notice printing I have given to Haris" T14 to=PE3
+  - k: hand_over
+    in: Shamima will book the gas cylinder I'll check with her tomorrow
+    out: |
+      hand "Shamima will book the gas cylinder" T20 to=PE5 follow=T1
+  - k: mixed_add_and_edit
+    in: SSLC model test paper done and also I need to make one for plus one also
+    out: |
+      done "SSLC model test paper done" T12
+      + task "I need to make one for plus one" S3 "Make the plus one model test paper"
+  - k: mixed_add_and_edit
+    in: roof quotations got all three and Usman Haji wants the budget by Thursday
+    out: |
+      done "roof quotations got all three" T16
+      move "Usman Haji wants the budget by Thursday" T17 due=T1
+  - k: single_item_existing_project
+    in: for the science fair we need to book the school lab for the practice
+    out: |
+      + task "book the school lab for the practice" P2 "Book the school lab for practice"
+  - k: single_item_existing_project
+    in: halfyearly exam I need to prepare the seating chart
+    out: |
+      + task "I need to prepare the seating chart" P1 "Prepare the seating chart"
+  - k: ongoing_task_no_project
+    in: the tap in the kitchen is leaking get the plumber
+    out: |
+      + task "the tap in the kitchen is leaking get the plumber" S5 "Get the plumber for the kitchen tap"
+  - k: ongoing_task_no_project
+    in: nine B needs a new seating arrangement make one
+    out: |
+      + task "nine B needs a new seating arrangement" S1 "Make a new seating arrangement"
+  - k: no_parent_fits
+    in: renew my driving licence
+    out: |
+      + task "renew my driving licence" INBOX "Renew my driving licence"
+  - k: repeating_task
+    in: every Monday I should check the staff room notice board
+    out: |
+      + task "every Monday I should check the staff room notice board" S2 "Check the staff room notice board" repeat=R1
+  - k: repeating_task
+    in: collect the tuition fees every month on the 5th
+    out: |
+      + task "collect the tuition fees every month on the 5th" S3 "Collect the tuition fees" repeat=R1
+  - k: project_or_stream
+    in: my mother's medicines and her checkups are an ongoing thing so keep a separate list for that
+    out: |
+      + stream "my mother's medicines and her checkups are an ongoing thing" D4 "Mother's medicines and checkups"
+  - k: list_of_unrelated_items
+    in: buy chalk and duster, call the plumber, and email the marks list to principal
+    out: |
+      + task "buy chalk and duster" S2 "Buy chalk and dusters"
+      + task "call the plumber" S5 "Call the plumber" context=calls
+      + task "email the marks list to principal" S2 "Email the marks list to the principal" context=computer
+  - k: brain_dump_one_project
+    in: okay science expo there is a lot so first the kids need to finish the posters for each model then we have to arrange the extension boards for the hall and also the parents letter has to go out asking permission for the district trip
+    out: |
+      + task "the kids need to finish the posters for each model" P2 "Finish the posters for each model"
+      + task "arrange the extension boards for the hall" P2 "Arrange extension boards for the hall"
+      + task "the parents letter has to go out asking permission for the district trip" P2 "Send the parents' letter for the district trip"
+  - k: subtask_under_existing_task
+    in: for the class 9 question paper first make the blueprint
+    out: |
+      + subtask "make the blueprint" T1 "Make the blueprint"
+  - k: new_project_existing_domain
+    in: I want to start a maths club in the school by the end of January need to find members fix a time and get principal's permission
+    out: |
+      + project "I want to start a maths club in the school by the end of January" D1 "Start a maths club" outcome="The maths club meets regularly in the school" due=T1
+      + task "find members" #1 "Find members"
+      + task "fix a time" #1 "Fix a meeting time"
+      + task "get principal's permission" #1 "Get the principal's permission"
+  - k: new_domain
+    in: I have started a YouTube channel for maths tutorials that's a separate area altogether add it as a new area
+    out: |
+      + domain "I have started a YouTube channel for maths tutorials" - "Maths YouTube channel"
+  - k: duplicate
+    in: I have to book the gas cylinder
+    out: |
+      same "book the gas cylinder" T20
+  - k: duplicate
+    in: need to get the building permit renewed
+    out: |
+      same "get the building permit renewed" T23
+  - k: too_vague
+    in: work on the committee stuff
+    out: |
+      + task "work on the committee stuff" INBOX "Work on the committee stuff"
+      ask #1 "What do you need to do for the committee?"
+  - k: self_correction
+    in: call Adil's parents tomorrow no wait Monday is better
+    out: |
+      move "call Adil's parents tomorrow no wait Monday is better" T7 start=T2
+  - k: talk_about_the_app
+    in: put this somewhere I don't know where, I need to buy a new tyre for the scooter
+    out: |
+      + task "I need to buy a new tyre for the scooter" S5 "Buy a new tyre for the scooter"
+  - k: dates_and_contexts
+    in: phone the KSEB office on Monday at 10 about the meter
+    out: |
+      + task "phone the KSEB office on Monday at 10 about the meter" S5 "Phone the KSEB office about the meter" context=calls start=T1
+  - k: reminder
+    in: remind me on Sunday to print the plus one admission notice
+    out: |
+      move "remind me on Sunday to print the plus one admission notice" T14 remind=T1
+  - k: deadline
+    in: submit the science fair entry form before the 1st of December
+    out: |
+      + task "submit the science fair entry form before the 1st of December" P2 "Submit the science fair entry form" due=T1
+  - k: appointment
+    in: Tuesday at 3 pm PTA meeting at school
+    out: |
+      + task "Tuesday at 3 pm PTA meeting at school" S2 "Attend the PTA meeting" start=T1
+  - k: waiting_on_person
+    in: waiting for Principal sir to sign the exam duty list
+    out: |
+      + task "waiting for Principal sir to sign the exam duty list" P1 "Get the exam duty list signed" wait=PE1
+  - k: unclear_reference
+    in: do that one first
+    out: |
+      unclear
+      ask "Which item do you mean?"
+  - k: question_not_a_capture
+    in: what all is pending for the half yearly
+    out: |
+      query
+  - k: feedback
+    in: that was too long keep it short
+    out: |
+      feedback
+  - k: edit_request
+    in: move the gas cylinder task to the inbox
+    out: |
+      update

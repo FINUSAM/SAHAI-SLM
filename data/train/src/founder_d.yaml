@@ -1,0 +1,160 @@
+tree: train_founder
+now: "2027-01-11T08:00:00+05:30"
+cases:
+  - k: mark_done
+    in: so today was crazy the whole morning went in calls with the pilot shops and the beta stuff but yeah the important thing is the Rajagiri application I filled it and submitted it online in the afternoon so that is done and then I came home
+    now: "2027-01-11T21:15:00+05:30"
+    out: |
+      done "the Rajagiri application I filled it and submitted it online" T25
+  - k: reschedule
+    in: I think I can start the day a bit early tomorrow but the badminton court I don't think I can do Sunday because we have a family function so let's move the badminton to next Saturday
+    out: |
+      move "let's move the badminton to next Saturday" T40 start=T3
+  - k: reschedule
+    in: the KSEB bill I'll pay it on the 20th instead
+    out: |
+      move "the KSEB bill I'll pay it on the 20th instead" T34 due=T1
+  - k: mixed_add_and_edit
+    in: okay quick updates the GST return is filed, the leave approvals Anees did them already and add one more thing I need to renew the trade licence for Lumio before the end of March
+    out: |
+      done "the GST return is filed" T21
+      done "the leave approvals Anees did them already" T8
+      + task "renew the trade licence for Lumio before the end of March" S4 "Renew the Lumio trade licence" due=T1
+  - k: mixed_add_and_edit
+    in: Shabeer gave his feedback on the deck so that's done and move the investor deck deadline to the 28th
+    out: |
+      done "Shabeer gave his feedback on the deck" T18
+      move "move the investor deck deadline to the 28th" P4 due=T1
+  - k: single_item_existing_project
+    in: beta launch we also need a status page for outages
+    out: |
+      + task "we also need a status page for outages" P3 "Set up a status page for outages"
+  - k: ongoing_task_no_project
+    in: renew the Figma subscription for the team
+    out: |
+      + task "renew the Figma subscription for the team" S2 "Renew the Figma subscription"
+  - k: no_parent_fits
+    in: return the library books
+    out: |
+      + task "return the library books" INBOX "Return the library books"
+  - k: repeating_task
+    in: top up the FASTag every month on the 25th
+    out: |
+      + task "top up the FASTag every month on the 25th" S7 "Top up the FASTag" repeat=R1
+  - k: project_or_stream
+    in: Umma's physiotherapy after the surgery will go on for a long time so keep a separate list for it under family
+    out: |
+      + stream "Umma's physiotherapy after the surgery will go on for a long time" D3 "Umma's physiotherapy"
+  - k: list_of_unrelated_items
+    in: need to call the plumber about the geyser, buy a new phone charger and email Anees the interview questions
+    out: |
+      + task "call the plumber about the geyser" S5 "Call the plumber about the geyser" context=calls
+      + task "buy a new phone charger" INBOX "Buy a new phone charger"
+      + task "email Anees the interview questions" S1 "Email Anees the interview questions" context=computer
+  - k: brain_dump_one_project
+    in: so the thing is our database backups are all over the place some are in S3 some are on the old NAS in the office and nobody knows which ones actually work so I want to clean this up properly by the end of March we need one place for all backups and a proper restore test and someone should write down the retention policy also the old NAS has to be switched off after everything is moved
+    out: |
+      + project "I want to clean this up properly by the end of March" D1 "Consolidate the database backups" outcome="All backups are in one place and a restore test passes" due=T1 notes="Backups are split between S3 and the old office NAS; nobody knows which ones work."
+      + task "we need one place for all backups" #1 "Move all backups to one place"
+      + task "a proper restore test" #1 "Run a proper restore test"
+      + task "write down the retention policy" #1 "Write down the retention policy"
+      + task "the old NAS has to be switched off" #1 "Switch off the old NAS"
+  - k: brain_dump_one_project
+    in: for Ayaan's admission actually there's a lot I didn't put down the Bhavans one wants an entrance test so he needs to practise some reading at home and they also want a parents interview so me and Hiba have to go together and the fee has to be paid by DD so I need to get a demand draft from the bank
+    out: |
+      + task "he needs to practise some reading at home" P5 "Practise reading with Ayaan" context=home
+      + task "they also want a parents interview so me and Hiba have to go together" P5 "Attend the parents interview with Hiba"
+      + task "I need to get a demand draft from the bank" P5 "Get a demand draft for the fee"
+  - k: subtask_under_existing_task
+    in: for the onboarding emails the welcome mail needs a Malayalam version also
+    out: |
+      + subtask "the welcome mail needs a Malayalam version" T14 "Write a Malayalam version of the welcome mail"
+  - k: new_project_existing_domain
+    in: we should get the Lumio app ready for the Gulf market, translate it to Arabic, add the dirham prices and find a reseller in Dubai
+    out: |
+      + project "get the Lumio app ready for the Gulf market" D2 "Launch Lumio in the Gulf market" outcome="Lumio is ready to sell in the Gulf"
+      + task "translate it to Arabic" #1 "Translate the app to Arabic"
+      + task "add the dirham prices" #1 "Add the dirham prices"
+      + task "find a reseller in Dubai" #1 "Find a reseller in Dubai"
+  - k: new_domain
+    in: I'm becoming a mentor at the Kerala Startup Mission, it's a whole new area so make a new area for it
+    out: |
+      + domain "I'm becoming a mentor at the Kerala Startup Mission" - "Startup mentoring"
+  - k: duplicate
+    in: need to renew the lumio.in domain name
+    out: |
+      same "renew the lumio.in domain" T22
+  - k: self_correction
+    in: on Friday no Saturday get the car's tyre puncture fixed
+    out: |
+      + task "on Friday no Saturday get the car's tyre puncture fixed" INBOX "Get the car's tyre puncture fixed" start=T2
+  - k: talk_about_the_app
+    in: just put it down somewhere I don't care where, buy a gift for Shabeer's housewarming
+    out: |
+      + task "buy a gift for Shabeer's housewarming" INBOX "Buy a gift for Shabeer's housewarming"
+  - k: dates_and_contexts
+    in: phone the CA on Wednesday at 4 about the advance tax
+    out: |
+      + task "phone the CA on Wednesday at 4 about the advance tax" S4 "Ask the CA about the advance tax" context=calls start=T1
+  - k: reminder
+    in: remind me on Thursday to collect the dry cleaning
+    out: |
+      + task "collect the dry cleaning" INBOX "Collect the dry cleaning" remind=T1
+  - k: deadline
+    in: the passport photos and the vaccination record should be submitted to Bhavans before Friday
+    out: |
+      + task "the passport photos and the vaccination record should be submitted to Bhavans before Friday" P5 "Submit the photos and vaccination record to Bhavans" due=T1
+  - k: appointment
+    in: Wednesday at 11 the Netcore guys are coming for the AMC renewal discussion
+    out: |
+      + task "the Netcore guys are coming for the AMC renewal discussion" S2 "Meet Netcore about the AMC renewal" start=T1
+  - k: waiting_on_person
+    in: waiting for Anish to send the interview feedback by Thursday
+    out: |
+      + task "waiting for Anish to send the interview feedback by Thursday" S1 "Get the interview feedback from Anees" wait=PE2 due=T1
+  - k: task_dependency
+    in: once the play store listing is approved send the launch mail to the pilot shops
+    out: |
+      + task "send the launch mail to the pilot shops" P3 "Send the launch mail to the pilot shops" blocked_by=T16
+  - k: unclear_reference
+    in: do the same for that one too
+    out: |
+      unclear
+      ask "Which item do you mean, and what should be done with it?"
+  - k: feedback
+    in: too long man just short titles please
+    out: |
+      feedback
+  - k: edit_request
+    in: change the gym task title to renew the gym and pool membership
+    out: |
+      update
+  - k: right_parent_missing
+    in: under the Nexora office party project add book the venue
+    out: |
+      + project "the Nexora office party project" D1 "Nexora office party" outcome="The office party is held"
+      + task "book the venue" #1 "Book the venue"
+  - k: misheard_name
+    in: for the Lumia pitch deck add the team slide
+    out: |
+      + task "add the team slide" P4 "Add the team slide"
+  - k: misheard_name
+    in: next era team admin Anish needs a new laptop order it
+    out: |
+      + task "Anish needs a new laptop order it" S1 "Order a new laptop for Anees"
+  - k: clarification_round
+    in: book the tickets for the trip
+    previous: |
+      + task "book the tickets for the trip" INBOX "Book the tickets for the trip"
+      ask #1 "Which trip are these tickets for?"
+    answers: {new_1: "for Umma's surgery we are going to Coimbatore by train"}
+    out: |
+      + task "book the tickets for the trip" P6 "Book the train tickets to Coimbatore"
+  - k: clarification_round
+    in: fix the thing in the office
+    previous: |
+      + task "fix the thing in the office" INBOX "Fix the thing in the office"
+      ask #1 "What needs fixing in the office?"
+    answers: {new_1: "the meeting room projector it is not working"}
+    out: |
+      + task "the meeting room projector it is not working" S1 "Fix the meeting room projector"

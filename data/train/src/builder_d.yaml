@@ -1,0 +1,170 @@
+tree: train_builder
+now: "2027-05-20T19:45:00+04:00"
+cases:
+  - k: mark_done
+    in: weekly timesheets approved, DEWA bill also paid, and the beam calculations I finished last night
+    out: |
+      done "weekly timesheets approved" T5
+      done "DEWA bill also paid" T17
+      done "the beam calculations I finished" T19
+  - k: mark_done
+    in: sent the invoice to Kapoor's friend for the villa
+    out: |
+      done "sent the invoice to Kapoor's friend for the villa" T20
+  - k: mark_done
+    in: summer flights booked finally
+    out: |
+      done "summer flights booked" T23
+  - k: partly_done
+    in: water connection application Naser says it is 80% done, only the panchayat signature is remaining
+    out: |
+      note "water connection application Naser says it is 80% done" "80% done, only the panchayat signature remaining" T11
+  - k: reschedule
+    in: progress report send it tomorrow instead
+    out: |
+      move "progress report send it tomorrow" T6 due=T1
+  - k: reschedule
+    in: the facade sealant inspection, let's move it to Monday at 7 in the morning because it's cooler then
+    out: |
+      move "the facade sealant inspection, let's move it to Monday at 7" T4 start=T1
+  - k: reschedule
+    in: so Rajeev called and said the electrician can come only next week, so the electrical layout approval, I'll follow up with Rajeev on Tuesday instead
+    out: |
+      move "the electrical layout approval, I'll follow up with Rajeev on Tuesday" T8 follow=T1
+  - k: hand_over
+    in: Engineer Suresh will close the snag list from now on, I'll check with him on Monday
+    out: |
+      hand "Engineer Suresh will close the snag list" T1 to=PE2 follow=T1
+  - k: mixed_add_and_edit
+    in: the facade inspection is done, and add a task to get the sealant warranty letter from the supplier
+    out: |
+      done "the facade inspection is done" T4
+      + task "get the sealant warranty letter from the supplier" P1 "Get the sealant warranty letter from the supplier"
+  - k: mixed_add_and_edit
+    in: Rajiv got the tile samples photographed, and remind me on Saturday at 10 to choose the floor tiles
+    out: |
+      done "Rajiv got the tile samples photographed" ST1
+      move "remind me on Saturday at 10 to choose the floor tiles" T10 remind=T1
+  - k: single_item_existing_project
+    in: for the Kannur house I need to choose the paint colours
+    out: |
+      + task "choose the paint colours" P2 "Choose the paint colours"
+  - k: single_item_existing_project
+    in: Al Barsha tower handover, arrange the final cleaning crew
+    out: |
+      + task "arrange the final cleaning crew" P1 "Arrange the final cleaning crew"
+  - k: ongoing_task_no_project
+    in: book a deep cleaning for the flat before Eid
+    out: |
+      + task "book a deep cleaning for the flat" S4 "Book a deep cleaning for the flat"
+  - k: no_parent_fits
+    in: I should write a will, it's been on my mind
+    out: |
+      + task "write a will" INBOX "Write a will"
+  - k: repeating_task
+    in: every year I have to renew the car registration
+    out: |
+      + task "every year I have to renew the car registration" S4 "Renew the car registration" repeat=R1
+  - k: project_or_stream
+    in: the parents' medical stuff back home is going to be a constant thing, make a separate place for it
+    out: |
+      + stream "the parents' medical stuff back home is going to be a constant thing" D3 "Parents' medical care"
+  - k: list_of_unrelated_items
+    in: renew the trade licence for the consultancy, fix the balcony door lock, and get Rayan's eyes tested
+    out: |
+      + task "renew the trade licence for the consultancy" INBOX "Renew the consultancy trade licence"
+      + task "fix the balcony door lock" S4 "Fix the balcony door lock"
+      + task "get Rayan's eyes tested" INBOX "Get Rayan's eyes tested"
+  - k: brain_dump_one_project
+    in: my back pain is getting worse, the doctor said I need physio twice a week for a month and also an MRI, and I should change the office chair also, so let me make this a proper thing, fix my back pain, first book the MRI, then the physio sessions and order a new chair
+    out: |
+      + project "fix my back pain" D5 "Fix my back pain" outcome="My back pain is treated and under control"
+      + task "book the MRI" #1 "Book the MRI"
+      + task "the physio sessions" #1 "Book the physio sessions"
+      + task "order a new chair" #1 "Order a new office chair"
+  - k: subtask_under_existing_task
+    in: under choosing the floor tiles add visit the showroom in Kannur
+    out: |
+      + subtask "visit the showroom in Kannur" T10 "Visit the tile showroom in Kannur"
+  - k: new_project_existing_domain
+    in: for the family, we are planning Umrah in December, need to book the flights, get the visas and book the hotel in Makkah
+    out: |
+      + project "we are planning Umrah in December" D3 "Umrah trip in December" outcome="The family completes Umrah in December"
+      + task "book the flights" #1 "Book the flights"
+      + task "get the visas" #1 "Get the visas"
+      + task "book the hotel in Makkah" #1 "Book the hotel in Makkah"
+  - k: duplicate
+    in: approve the weekly timesheets
+    out: |
+      same "approve the weekly timesheets" T5
+  - k: self_correction
+    in: call Rajeev on Monday, no, Tuesday morning about the plastering
+    out: |
+      + task "call Rajeev on Monday, no, Tuesday morning about the plastering" P2 "Call Rajeev about the plastering" context=calls start=T2
+  - k: dates_and_contexts
+    in: email the snag closure report to Mr Kapoor on Sunday
+    out: |
+      + task "email the snag closure report to Mr Kapoor on Sunday" P1 "Email the snag closure report to Mr Kapoor" context=computer start=T1
+  - k: reminder
+    in: remind me tonight at 9 pm to check Rayan's homework diary
+    out: |
+      + task "check Rayan's homework diary" S3 "Check Rayan's homework diary" remind=T1
+  - k: reminder
+    in: remind me on the 28th morning to send the progress report
+    out: |
+      move "remind me on the 28th morning to send the progress report" T6 remind=T1
+  - k: deadline
+    in: the site photos album for the client should be ready by Monday
+    out: |
+      + task "the site photos album for the client should be ready by Monday" P1 "Prepare the site photos album for the client" due=T1
+  - k: deadline
+    in: pay Rayan's term fees before the 25th
+    out: |
+      move "pay Rayan's term fees before the 25th" T14 due=T1
+  - k: appointment
+    in: on Saturday at 4 pm Lubna's cousin's wedding reception
+    out: |
+      + task "on Saturday at 4 pm Lubna's cousin's wedding reception" INBOX "Attend Lubna's cousin's wedding reception" start=T1
+  - k: appointment
+    in: the fire inspector is coming to the tower on Monday at 10
+    out: |
+      + task "the fire inspector is coming to the tower on Monday at 10" P1 "Meet the fire inspector at the tower" start=T1
+  - k: waiting_on_person
+    in: Kapoor will confirm the handover ceremony date
+    out: |
+      + task "Kapoor will confirm the handover ceremony date" P1 "Get the handover ceremony date from Mr Kapoor" wait=PE4
+  - k: unclear_reference
+    in: can you push that to later
+    out: |
+      unclear
+      ask "Which item do you want to move, and to when?"
+  - k: question_not_a_capture
+    in: how many things are still open under the tower handover
+    out: |
+      query
+  - k: feedback
+    in: why did you put it in the inbox, that was wrong
+    out: |
+      feedback
+  - k: edit_request
+    in: drop the summer flights task we are not going anymore
+    out: |
+      update
+  - k: right_parent_missing
+    in: for my Revit course add a task to finish module three
+    out: |
+      + task "finish module three" INBOX "Finish module three of the Revit course"
+      ask #1 "Which area does the Revit course belong to?"
+  - k: misheard_name
+    in: Nazar asked for the plot sketch copy for the water connection
+    out: |
+      + subtask "Nazar asked for the plot sketch copy" T11 "Send the plot sketch copy to Nasar"
+  - k: clarification_round
+    in: for my Revit course add a task to finish module three
+    previous: |
+      + task "finish module three" INBOX "Finish module three of the Revit course"
+      ask #1 "Which area does the Revit course belong to?"
+    answers: {new_1: "it's for the consultancy side, the Revit course is a project there"}
+    out: |
+      + task "finish module three" #2 "Finish module three"
+      + project "the Revit course is a project there" D4 "Complete the Revit course" outcome="The Revit course is complete"

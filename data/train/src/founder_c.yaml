@@ -1,0 +1,187 @@
+tree: train_founder
+now: "2027-01-07T19:45:00+05:30"
+cases:
+  - k: mark_done
+    in: foreclosure letter received from the bank
+    out: |
+      done "foreclosure letter received" T36
+  - k: mark_done
+    in: maid paid
+    out: |
+      done "maid paid" T30
+  - k: mark_done
+    in: so Rizvan finished the onboarding mails today so that one is done
+    out: |
+      done "Rizvan finished the onboarding mails" T14
+  - k: partly_done
+    in: demo video is half recorded the voice over part is still pending
+    out: |
+      note "demo video is half recorded" "Half recorded; voice over pending" T15
+  - k: partly_done
+    in: the grafana dashboards I moved like 6 out of the 10 yeah 4 are left
+    out: |
+      note "I moved like 6 out of the 10" "6 of 10 dashboards moved" T6
+  - k: reschedule
+    in: push the HDFC card bill to the 14th
+    out: |
+      move "push the HDFC card bill to the 14th" T33 due=T1
+  - k: reschedule
+    in: the demo video let's do it the day after tomorrow
+    out: |
+      move "the demo video let's do it the day after tomorrow" T15 start=T1
+  - k: reschedule
+    in: casserole return to Noorjahan aunty postpone to Sunday
+    out: |
+      move "casserole return to Noorjahan aunty postpone to Sunday" T44 start=T1
+  - k: reschedule
+    in: failover test on staging, postpone it to the end of the month the new nodes are late
+    out: |
+      move "postpone it to the end of the month" T3 due=T1
+  - k: hand_over
+    in: Sabeer will take care of booking the surgery date I'll ask him on Monday
+    out: |
+      hand "Sabeer will take care of booking the surgery date" T26 to=PE4 follow=T1
+  - k: hand_over
+    in: Hiba will look into the strange charge on the Amazon card
+    out: |
+      hand "Hiba will look into the strange charge on the Amazon card" T43 to=@1
+      person @1 "Hiba"
+  - k: mixed_add_and_edit
+    in: NOC collected and now I need to remove the hypothecation from the RC
+    out: |
+      done "NOC collected" T37
+      + task "I need to remove the hypothecation from the RC" P7 "Remove the hypothecation from the RC"
+  - k: mixed_add_and_edit
+    in: blood test done reports are normal and book a dentist appointment also
+    out: |
+      done "blood test done" T42
+      + task "book a dentist appointment" S10 "Book a dentist appointment"
+  - k: single_item_existing_project
+    in: monitoring revamp set up the pager integration for the critical alerts
+    out: |
+      + task "set up the pager integration for the critical alerts" P2 "Set up paging for the critical alerts"
+  - k: single_item_existing_project
+    in: for the cataract surgery buy the dark glasses she will need after
+    out: |
+      + task "buy the dark glasses she will need after" P6 "Buy the dark glasses for after the surgery"
+  - k: ongoing_task_no_project
+    in: reply to the bad review on the play store from the Edappally shop
+    out: |
+      + task "reply to the bad review on the play store from the Edappally shop" S3 "Reply to the Edappally shop's review"
+  - k: no_parent_fits
+    in: book a hotel for the Munnar trip
+    out: |
+      + task "book a hotel for the Munnar trip" INBOX "Book a hotel for the Munnar trip"
+  - k: repeating_task
+    in: check the AWS costs every month on the 10th
+    out: |
+      + task "check the AWS costs every month on the 10th" S2 "Check the AWS costs" repeat=R1
+  - k: project_or_stream
+    in: the office pantry supplies is going to be an ongoing thing every month someone has to order so track it separately under Nexora
+    out: |
+      + stream "the office pantry supplies is going to be an ongoing thing" D1 "Office pantry supplies"
+  - k: list_of_unrelated_items
+    in: get a haircut, send the rent agreement copy to the bank for the car loan and order a new HDMI cable for the meeting room
+    out: |
+      + task "get a haircut" INBOX "Get a haircut"
+      + task "send the rent agreement copy to the bank for the car loan" P7 "Send the rent agreement copy to the bank"
+      + task "order a new HDMI cable for the meeting room" S1 "Order an HDMI cable for the meeting room"
+  - k: subtask_under_existing_task
+    in: for the failover test also time how long the DNS switch takes
+    out: |
+      + subtask "time how long the DNS switch takes" T3 "Time the DNS switch"
+  - k: new_project_existing_domain
+    in: plan Zara's birthday party it's on February 14th need to book a hall, order the cake and send the invites
+    out: |
+      + project "plan Zara's birthday party" D3 "Zara's birthday party" outcome="Zara's birthday party is held on February 14th" due=T1
+      + task "book a hall" #1 "Book a hall"
+      + task "order the cake" #1 "Order the cake"
+      + task "send the invites" #1 "Send the invites"
+  - k: duplicate
+    in: book the surgery date at Lotus
+    out: |
+      same "book the surgery date at Lotus" T26
+  - k: too_vague
+    in: work on Nexora stuff
+    out: |
+      + task "work on Nexora stuff" INBOX "Work on Nexora stuff"
+      ask #1 "What do you need to do for Nexora?"
+  - k: self_correction
+    in: buy the football shoes for Zara I mean for Ayaan not Zara
+    out: |
+      same "buy the football shoes for Zara I mean for Ayaan" T31
+  - k: talk_about_the_app
+    in: you can also add one more task check the courier for the SSD return that's it I think
+    out: |
+      + task "check the courier for the SSD return" P1 "Check the courier for the SSD return"
+  - k: dates_and_contexts
+    in: pick up the passport photos on Saturday
+    out: |
+      + task "pick up the passport photos on Saturday" P5 "Pick up the passport photos" context=errands start=T1
+  - k: reminder
+    in: remind me on Monday at 9 a.m. to renew the lumio.in domain
+    out: |
+      move "remind me on Monday at 9 a.m. to renew the lumio.in domain" T22 remind=T1
+  - k: deadline
+    in: the AMC invoice from Netcore has to be checked by Friday
+    out: |
+      move "the AMC invoice from Netcore has to be checked by Friday" T12 due=T1
+  - k: appointment
+    in: on Monday at 3 pm the bank manager is coming to the office for the current account
+    out: |
+      + task "the bank manager is coming to the office for the current account" S1 "Meet the bank manager about the current account" start=T1
+  - k: waiting_on_person
+    in: waiting for Riswan to share the API keys for the beta, I will follow up on Monday
+    out: |
+      + task "waiting for Riswan to share the API keys for the beta" P3 "Get the API keys from Rizwan" wait=PE1 follow=T1
+  - k: waiting_on_person
+    in: Priya will send me the list of on-call people
+    out: |
+      + task "Priya will send me the list of on-call people" P2 "Get the on-call list from Priya" wait=PE3
+  - k: task_dependency
+    in: once Ayaan's admission is confirmed buy the school uniform
+    out: |
+      + task "buy the school uniform" P5 "Buy the school uniform" blocked_by=P5
+  - k: question_not_a_capture
+    in: what all is pending for the beta launch
+    out: |
+      query
+  - k: edit_request
+    in: move the badminton task to the kids stream
+    out: |
+      update
+  - k: right_parent_missing
+    in: for the hiring project add a task to post the backend developer job on LinkedIn
+    out: |
+      + task "post the backend developer job on LinkedIn" INBOX "Post the backend developer job on LinkedIn"
+      ask #1 "Which area is the hiring project in, Nexora or Lumio?"
+  - k: right_parent_missing
+    in: add a task to the Lumio website redesign project to pick the new fonts
+    out: |
+      + project "the Lumio website redesign project" D2 "Lumio website redesign" outcome="The redesigned Lumio website is live"
+      + task "pick the new fonts" #1 "Pick the new fonts"
+  - k: misheard_name
+    in: lumi o customer support reply to the shop that complained the app is slow
+    out: |
+      + task "reply to the shop that complained the app is slow" S3 "Reply to the shop about the slow app"
+  - k: misheard_name
+    in: one to one with Annees make it 4 pm
+    now: "2027-01-05T09:30:00+05:30"
+    out: |
+      move "one to one with Annees make it 4 pm" T10 due=T1
+  - k: clarification_round
+    in: the thing for the admission
+    previous: |
+      + task "the thing for the admission" INBOX "Sort out the thing for the admission"
+      ask #1 "What do you need to do for Ayaan's admission?"
+    answers: {new_1: "get the transfer certificate from the old school"}
+    out: |
+      + task "get the transfer certificate from the old school" P5 "Get the transfer certificate from the old school"
+  - k: clarification_round
+    in: sort out the payment
+    previous: |
+      + task "sort out the payment" INBOX "Sort out the payment"
+      ask #1 "Which payment do you mean?"
+    answers: {new_1: "I'm not sure let me check later"}
+    out: |
+      + task "sort out the payment" INBOX "Sort out the payment"

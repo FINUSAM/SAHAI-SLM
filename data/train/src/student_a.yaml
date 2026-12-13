@@ -1,0 +1,180 @@
+tree: train_student
+now: "2026-09-01T19:30:00+05:30"
+cases:
+  - k: mark_done
+    in: compiler design assignment submitted
+    out: |
+      done "compiler design assignment submitted" T4
+  - k: mark_done
+    in: studs bought
+    out: |
+      done "studs bought" T11
+  - k: mark_done
+    in: ok so I finally recharged the phone
+    out: |
+      done "I finally recharged the phone" T13
+  - k: mark_done
+    in: sent the three logo drafts to Snaha just now
+    out: |
+      done "sent the three logo drafts" T9
+  - k: mark_done
+    in: Arjun booked the lab for the demo
+    out: |
+      done "Arjun booked the lab for the demo" T3
+  - k: partly_done
+    in: chapter 3 is like half done I have written the methodology part, results part is pending
+    out: |
+      note "chapter 3 is like half done" "Half done: methodology written, results pending" T2
+  - k: reschedule
+    in: move the exam fee payment to the 15th
+    out: |
+      move "move the exam fee payment to the 15th" T5 due=T1
+  - k: reschedule
+    in: dataset cleaning I'll do it on Saturday
+    out: |
+      move "dataset cleaning I'll do it on Saturday" T1 start=T1
+  - k: hand_over
+    in: Nihal said he will finish the dataset cleaning, I'll check with him on Friday
+    out: |
+      hand "Nihal said he will finish the dataset cleaning" T1 to=PE2 follow=T1
+  - k: mixed_add_and_edit
+    in: resume updated. also need to make a LinkedIn post about the internship
+    out: |
+      done "resume updated" T7
+      + task "make a LinkedIn post about the internship" S2 "Write a LinkedIn post about the internship"
+  - k: single_item_existing_project
+    in: for the main project I have to make the architecture diagram
+    out: |
+      + task "make the architecture diagram" P1 "Make the architecture diagram"
+  - k: single_item_existing_project
+    in: bakery logo also need to do a version in black and white
+    out: |
+      + task "do a version in black and white" P2 "Make a black and white version of the logo"
+  - k: ongoing_task_no_project
+    in: need to get my bike's puncture fixed
+    out: |
+      + task "get my bike's puncture fixed" S4 "Get the bike puncture fixed"
+  - k: ongoing_task_no_project
+    in: practise mock interviews with the seniors
+    out: |
+      + task "practise mock interviews with the seniors" S2 "Practise mock interviews with the seniors"
+  - k: no_parent_fits
+    in: apply for the passport
+    note: Nothing in the tree is about documents or travel; Home stuff is chores. One clear task goes to the Inbox.
+    out: |
+      + task "apply for the passport" INBOX "Apply for the passport"
+  - k: repeating_task
+    in: every Sunday I need to wash the football jersey
+    out: |
+      + task "every Sunday I need to wash the football jersey" S3 "Wash the football jersey" repeat=R1
+  - k: repeating_task
+    in: pay the hostel rent on the 5th of every month
+    out: |
+      + task "pay the hostel rent on the 5th of every month" S4 "Pay the hostel rent" repeat=R1
+  - k: project_or_stream
+    in: my gym stuff is going to be an ongoing thing so keep track of it separately
+    out: |
+      + stream "my gym stuff is going to be an ongoing thing" D4 "Gym"
+  - k: list_of_unrelated_items
+    in: buy a new charger, ask Arjun for the DBMS notes and call home
+    out: |
+      + task "buy a new charger" S4 "Buy a new charger"
+      + task "ask Arjun for the DBMS notes" S1 "Ask Arjun for the DBMS notes"
+      + task "call home" S4 "Call home" context=calls
+  - k: brain_dump_one_project
+    in: so for the hackathon there's a lot, we have to form a team of four, register on the website, and also figure out the problem statement before we go, I think it's a project
+    out: |
+      + project "the hackathon" D1 "Take part in the hackathon" outcome="We take part in the hackathon as a team of four"
+      + task "form a team of four" #1 "Form a team of four"
+      + task "register on the website" #1 "Register on the hackathon website"
+      + task "figure out the problem statement" #1 "Figure out the problem statement"
+  - k: subtask_under_existing_task
+    in: for the dataset cleaning first remove the duplicate rows
+    out: |
+      + subtask "remove the duplicate rows" T1 "Remove the duplicate rows"
+  - k: new_project_existing_domain
+    in: I want to build my portfolio website before placements start, need to pick a template and write the project descriptions
+    out: |
+      + project "build my portfolio website" D2 "Build my portfolio website" outcome="My portfolio website is live"
+      + task "pick a template" #1 "Pick a template"
+      + task "write the project descriptions" #1 "Write the project descriptions"
+  - k: new_domain
+    in: add a new area for my YouTube channel, I'm going to start posting coding videos
+    out: |
+      + domain "add a new area for my YouTube channel" - "YouTube channel"
+  - k: duplicate
+    in: need to buy new studs for football
+    out: |
+      same "buy new studs" T11
+  - k: too_vague
+    in: the thing with the college
+    out: |
+      + task "the thing with the college" INBOX "Sort out the thing with the college"
+      ask #1 "What do you need to do for college?"
+  - k: self_correction
+    in: practice match on Thursday no wait it's Friday at 4 pm
+    out: |
+      + task "practice match" S3 "Play the practice match" start=T2
+  - k: talk_about_the_app
+    in: add submit the internship certificate copy to the placement cell, I don't know where you will keep this
+    out: |
+      + task "submit the internship certificate copy to the placement cell" S2 "Submit the internship certificate to the placement cell"
+  - k: dates_and_contexts
+    in: call coach Vinod tomorrow at 10 about the team selection
+    out: |
+      + task "call coach Vinod tomorrow at 10 about the team selection" S3 "Call Coach Vinod about the team selection" context=calls start=T1
+  - k: reminder
+    in: remind me on Friday to send the invoice to Sneha
+    out: |
+      + task "send the invoice to Sneha" P2 "Send the invoice to Sneha" remind=T1
+  - k: deadline
+    in: need to finish the OS lab record by Monday
+    out: |
+      + task "finish the OS lab record by Monday" S1 "Finish the OS lab record" due=T1
+  - k: appointment
+    in: Thursday at 3 pm I have the dentist appointment
+    out: |
+      + task "I have the dentist appointment" INBOX "Go to the dentist appointment" start=T1
+  - k: waiting_on_person
+    in: waiting for Arjunan to share the test results for chapter 3
+    out: |
+      + task "waiting for Arjunan to share the test results" P1 "Get the test results from Arjun" wait=PE1
+  - k: task_dependency
+    in: after the logo drafts are sent I need to prepare the final files for print
+    out: |
+      + task "prepare the final files for print" P2 "Prepare the final files for print" blocked_by=T9
+  - k: unclear_reference
+    in: move that one I can't do it
+    out: |
+      unclear
+      ask "Which item do you want to move, and to when?"
+  - k: question_not_a_capture
+    in: what's pending for the final year project
+    out: |
+      query
+  - k: feedback
+    in: too long man just keep it short
+    out: |
+      feedback
+  - k: edit_request
+    in: rename home stuff to hostel
+    out: |
+      update
+  - k: right_parent_missing
+    in: for the mini project in the networks lab add a task to write the socket code
+    note: No networks lab project exists. The user named it and it is clearly college work, so it is created.
+    out: |
+      + project "the mini project in the networks lab" D1 "Networks lab mini project" outcome="The networks lab mini project is submitted"
+      + task "write the socket code" #1 "Write the socket code"
+  - k: misheard_name
+    in: Nehal needs the compiler assignment answers, send them to him tonight
+    out: |
+      + task "send them to him tonight" S1 "Send the compiler assignment answers to Nihal"
+  - k: clarification_round
+    in: add the thing for Sneha
+    previous: |
+      + task "add the thing for Sneha" INBOX "Do the thing for Sneha"
+      ask #1 "What do you need to do for Sneha?"
+    answers: {new_1: "send her the colour palette options"}
+    out: |
+      + task "send her the colour palette options" P2 "Send the colour palette options to Sneha"

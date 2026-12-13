@@ -1,0 +1,195 @@
+tree: train_founder
+now: "2027-01-05T09:30:00+05:30"
+cases:
+  - k: mark_done
+    in: SIP amount increased
+    out: |
+      done "SIP amount increased" T38
+  - k: mark_done
+    in: okay so the maintenance window got approved finally Mr Mathew signed off yesterday evening
+    out: |
+      done "the maintenance window got approved" T2
+  - k: mark_done
+    in: Visited Bhavans school today. nice campus
+    now: "2027-01-05T18:10:00+05:30"
+    out: |
+      done "Visited Bhavans school" T24
+  - k: mark_done
+    in: yeah the traction slide is updated with the December numbers and the Kakkanad pilot shop also I called them they are happy
+    out: |
+      done "the traction slide is updated" T17
+      done "the Kakkanad pilot shop also I called them" T20
+  - k: partly_done
+    in: car loan foreclosure letter I went to the bank they said half the process is done they will mail the rest
+    out: |
+      note "they said half the process is done" "Half done; the bank will mail the rest" T36
+  - k: partly_done
+    in: the OTP bug is mostly fixed it works on Android but iOS is still failing
+    out: |
+      note "the OTP bug is mostly fixed" "Works on Android; iOS still failing" T13
+  - k: reschedule
+    in: cloudflare renewal let's do it on the 25th
+    out: |
+      move "cloudflare renewal let's do it on the 25th" T11 due=T1
+  - k: reschedule
+    in: I think I can't pick up Zara this Thursday so maybe move it to Friday at 5:30 pm
+    out: |
+      move "move it to Friday at 5:30 pm" T32 due=T1
+  - k: reschedule
+    in: the blood test I will do it tomorrow morning at 7 am because it needs fasting
+    out: |
+      move "the blood test I will do it tomorrow morning at 7 am" T42 start=T1
+  - k: reschedule
+    in: move the Rajagiri form to the 20th
+    out: |
+      move "move the Rajagiri form to the 20th" T25 due=T1
+  - k: hand_over
+    in: the leave approvals Anees will do it this week I'm travelling so I'll check with him on Friday
+    out: |
+      hand "the leave approvals Anees will do it this week" T8 to=PE2 follow=T1
+  - k: hand_over
+    in: purifier service Noorjahan aunty said she will arrange it
+    out: |
+      hand "purifier service Noorjahan aunty said she will arrange it" T28 to=PE6
+  - k: mixed_add_and_edit
+    in: runbook is done and add a task to do a dry run of the runbook with the team
+    out: |
+      done "runbook is done" T1
+      + task "do a dry run of the runbook with the team" P1 "Do a dry run of the runbook"
+  - k: mixed_add_and_edit
+    in: gym renewed and I also need to buy new badminton shuttles
+    out: |
+      done "gym renewed" T41
+      + task "buy new badminton shuttles" S9 "Buy new badminton shuttles"
+  - k: mixed_add_and_edit
+    in: the alerts list is done Priya will draft the rota by herself and we need to add a runbook link to every alert
+    out: |
+      done "the alerts list is done" T5
+      hand "Priya will draft the rota by herself" T7 to=PE3
+      + task "add a runbook link to every alert" P2 "Add a runbook link to every alert"
+  - k: single_item_existing_project
+    in: for the car loan closure I also need to update the insurance with the bank's name removed
+    out: |
+      + task "update the insurance with the bank's name removed" P7 "Remove the bank's name from the insurance"
+  - k: single_item_existing_project
+    in: beta launch, set up crash reporting
+    out: |
+      + task "set up crash reporting" P3 "Set up crash reporting"
+  - k: ongoing_task_no_project
+    in: sign the new NDA from the Netcore people
+    out: |
+      + task "sign the new NDA from the Netcore people" S2 "Sign the new NDA from Netcore"
+  - k: ongoing_task_no_project
+    in: I need to get the kitchen chimney cleaned it is very oily
+    out: |
+      + task "get the kitchen chimney cleaned" S5 "Get the kitchen chimney cleaned"
+  - k: no_parent_fits
+    in: renew my driving licence
+    out: |
+      + task "renew my driving licence" INBOX "Renew my driving licence"
+  - k: no_parent_fits
+    in: find a good tailor for the wedding suit
+    out: |
+      + task "find a good tailor for the wedding suit" INBOX "Find a tailor for the wedding suit"
+  - k: repeating_task
+    in: every Saturday check the backups actually restored properly
+    out: |
+      + task "every Saturday check the backups actually restored properly" S1 "Check the backups restore properly" repeat=R1
+  - k: repeating_task
+    in: clean the water tank every 3 months
+    out: |
+      + task "clean the water tank every 3 months" S5 "Clean the water tank" repeat=R1 from=completion
+  - k: project_or_stream
+    in: Zara's swimming classes will go on the whole year so make it a separate thing to track
+    out: |
+      + stream "Zara's swimming classes will go on the whole year" D3 "Zara's swimming classes"
+  - k: list_of_unrelated_items
+    in: so three things buy a birthday gift for Priya, check the PPF interest rate and get the car washed
+    out: |
+      + task "buy a birthday gift for Priya" INBOX "Buy a birthday gift for Priya"
+      + task "check the PPF interest rate" S8 "Check the PPF interest rate"
+      + task "get the car washed" INBOX "Get the car washed"
+  - k: brain_dump_one_project
+    in: okay so for Lumio I'm thinking we should do a referral program because the pilot shops keep telling other shops about us anyway so we should give them one month free for every shop they bring and I need to work out the cost first and then talk to Rizwan about building the referral code thing in the app and also the terms and conditions page for it
+    out: |
+      + project "we should do a referral program" D2 "Launch the shop referral program" outcome="Shops get a free month for every shop they bring" notes="Pilot shops already tell other shops about us. One month free per referred shop."
+      + task "I need to work out the cost first" #1 "Work out the cost of the referrals"
+      + task "talk to Rizwan about building the referral code thing in the app" #1 "Talk to Rizwan about referral codes in the app"
+      + task "the terms and conditions page for it" #1 "Write the referral terms and conditions page"
+  - k: subtask_under_existing_task
+    in: for the Rajagiri application I need passport size photos of Ayaan
+    out: |
+      + subtask "I need passport size photos of Ayaan" T25 "Get passport size photos of Ayaan"
+  - k: new_project_existing_domain
+    in: we want to repaint the house before Ramadan so I need to get quotes, choose the colours and book the painters
+    out: |
+      + project "we want to repaint the house before Ramadan" D3 "Repaint the house" outcome="The house is repainted before Ramadan"
+      + task "get quotes" #1 "Get painting quotes"
+      + task "choose the colours" #1 "Choose the colours"
+      + task "book the painters" #1 "Book the painters"
+  - k: new_domain
+    in: I'm starting to teach a weekend class at the engineering college that's a new area altogether so add it separately
+    out: |
+      + domain "I'm starting to teach a weekend class at the engineering college" - "Weekend teaching"
+  - k: duplicate
+    in: get the NOC for the car loan
+    out: |
+      same "get the NOC for the car loan" T37
+  - k: too_vague
+    in: the Lumio thing
+    out: |
+      + task "the Lumio thing" INBOX "Sort out the Lumio thing"
+      ask #1 "What do you need to do for Lumio?"
+  - k: self_correction
+    in: call Mr Mathew on Thursday no wait Wednesday about the window
+    out: |
+      + task "call Mr Mathew on Thursday no wait Wednesday about the window" P1 "Call Mr Mathew about the maintenance window" context=calls start=T2
+  - k: self_correction
+    in: add a task to renew the gym, sorry not the gym, renew the badminton club membership
+    out: |
+      + task "renew the badminton club membership" S9 "Renew the badminton club membership"
+  - k: talk_about_the_app
+    in: I don't know if this is a task or what but put down that we need to order the new office chairs
+    out: |
+      + task "we need to order the new office chairs" S1 "Order the new office chairs"
+  - k: dates_and_contexts
+    in: email the investors the updated deck on Friday at 10
+    out: |
+      + task "email the investors the updated deck on Friday at 10" P4 "Email the investors the updated deck" context=computer start=T1
+  - k: dates_and_contexts
+    in: ring the Lotus hospital tomorrow at 11 about the surgery package
+    out: |
+      + task "ring the Lotus hospital tomorrow at 11 about the surgery package" P6 "Ask Lotus hospital about the surgery package" context=calls start=T1
+  - k: reminder
+    in: remind me on Friday to send the GST documents to the CA
+    out: |
+      + task "send the GST documents to the CA" S4 "Send the GST documents to the CA" remind=T1
+  - k: deadline
+    in: the investor deck must go out before the 20th
+    out: |
+      move "the investor deck must go out before the 20th" P4 due=T1
+  - k: appointment
+    in: Saturday at 10 a.m. parent teacher meeting at Zara's school
+    out: |
+      + task "parent teacher meeting at Zara's school" S6 "Attend the parent teacher meeting" start=T1
+  - k: waiting_on_person
+    in: Shabir will send the corrected deck comments by Thursday
+    out: |
+      + task "Shabir will send the corrected deck comments by Thursday" P4 "Get the deck comments from Shabeer" wait=PE4 due=T1
+  - k: task_dependency
+    in: after the foreclosure letter comes I need to pay the closing amount
+    out: |
+      + task "I need to pay the closing amount" P7 "Pay the closing amount" blocked_by=T36
+  - k: unclear_reference
+    in: move it to next week
+    out: |
+      unclear
+      ask "Which item should move to next week?"
+  - k: question_not_a_capture
+    in: did I already book the badminton court
+    out: |
+      query
+  - k: feedback
+    in: you put the shoes under the wrong place it should be under kids
+    out: |
+      feedback

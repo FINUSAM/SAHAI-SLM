@@ -81,6 +81,22 @@ def expand(case: dict, tree: str, default_now: str, case_id: str) -> tuple[dict,
         for f in checked.flags
         if f.code not in INFORMATIONAL
     ]
+    # The validator turns an update it cannot apply into a question, also without a flag; in a
+    # written case that is a mistake (a quote not said, a wrong target), never the intent.
+    left = {i.ref for i in checked.proposal.items}
+    problems += [
+        f"{i.ref}: the validator removed this {i.action} item and asked instead"
+        for i in shown.items
+        if i.ref not in left
+    ]
+    # The validator drops a context the rules module did not offer, without a flag; a written
+    # context that disappears is the author's mistake.
+    kept = {i.ref: i.context for i in checked.proposal.items}
+    problems += [
+        f"{i.ref}: context={i.context} is not offered by the rules (no trigger word)"
+        for i in shown.items
+        if i.context and kept.get(i.ref) != i.context
+    ]
     full = {
         "id": case_id,
         "case_type": case["k"],
@@ -134,7 +150,8 @@ def expand_file(path: Path) -> tuple[list[dict], list[str]]:
 def main(src: str, dest: str) -> int:
     Path(dest).mkdir(parents=True, exist_ok=True)
     total, bad = 0, 0
-    for path in sorted(Path(src).glob("*.yaml")):
+    paths = [Path(src)] if Path(src).is_file() else sorted(Path(src).glob("*.yaml"))
+    for path in paths:
         cases, problems = expand_file(path)
         total += len(cases) + len({p.split(" ")[0] for p in problems})
         bad += len({p.split(" ")[0] for p in problems})

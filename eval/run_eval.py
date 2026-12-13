@@ -123,12 +123,16 @@ def main() -> None:
     parser.add_argument("--passes", type=int, default=None, help="1 or 2")
     parser.add_argument("--only", default=None, help="comma-separated case IDs")
     parser.add_argument("--format", default=None, help="json or compact: how the model answers")
+    parser.add_argument("--tuned", default=None,
+                        help="a fine-tuned GGUF (M4); --model names its base model")  # fmt: skip
     args = parser.parse_args()
     cases = load_cases(args.folder)
     if args.only:
         wanted = set(args.only.split(","))
         cases = [c for c in cases if c["id"] in wanted]
     placer = None
+    if args.tuned:
+        args.placer, args.format = "llamacpp", "compact"
     if args.placer or args.model or args.passes or args.format:
         placer = load_config(args.config).modules["placer"]
         placer = ModuleChoice(use=args.placer or placer.use, options=dict(placer.options))
@@ -138,6 +142,8 @@ def main() -> None:
             placer.options["passes"] = args.passes
         if args.format:
             placer.options["format"] = args.format
+        if args.tuned:
+            placer.options["tuned"] = args.tuned
     partial = args.json + ".partial" if args.json else None
     rows = run_all(cases, args.config, placer, partial)
     name = placer.use if placer else load_config(args.config).modules["placer"].use
@@ -147,6 +153,7 @@ def main() -> None:
         run = {"placer": name, "model": options.get("model") if name == "llamacpp" else None,
                "passes": int(options.get("passes", 1)),
                "format": options.get("format", "json") if name == "llamacpp" else None,
+               "tuned": options.get("tuned"),
                "rows": rows}  # fmt: skip
         with open(args.json, "w") as f:
             json.dump(run, f, indent=1)

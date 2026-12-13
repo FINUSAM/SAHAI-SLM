@@ -1,0 +1,181 @@
+tree: train_student
+now: "2026-09-03T07:10:00+05:30"
+cases:
+  - k: mark_done
+    in: aptitude practice done and the resume also done
+    out: |
+      done "aptitude practice done" T8
+      done "the resume also done" T7
+  - k: mark_done
+    in: exam fees paid
+    out: |
+      done "exam fees paid" T5
+  - k: mark_done
+    now: "2026-09-03T23:40:00+05:30"
+    in: today was a crazy day man we had the internals and then football and I was so tired but yeah I did the leetcode problems at night so that's done
+    out: |
+      done "I did the leetcode problems at night so that's done" T6
+  - k: mark_done
+    in: Sneha gave the feedback on the logo
+    out: |
+      done "Sneha gave the feedback on the logo" T10
+  - k: partly_done
+    in: dataset cleaning almost done, just the null values left
+    out: |
+      note "dataset cleaning almost done" "Almost done, only the null values left" T1
+  - k: partly_done
+    in: logo drafts I've done two out of three
+    out: |
+      note "logo drafts I've done two out of three" "Two of the three drafts done" T9
+  - k: reschedule
+    in: the compiler assignment submission got extended to the 18th
+    out: |
+      move "the compiler assignment submission got extended to the 18th" T4 due=T1
+  - k: reschedule
+    in: move the resume update to Sunday
+    out: |
+      move "move the resume update to Sunday" T7 start=T1
+  - k: reschedule
+    in: aptitude practice let's do it tomorrow at 6 pm
+    out: |
+      move "aptitude practice let's do it tomorrow at 6 pm" T8 start=T1
+  - k: hand_over
+    in: gave the report chapter 3 to Nihaal, he'll write it, follow up Monday
+    out: |
+      hand "gave the report chapter 3 to Nihaal" T2 to=PE2 follow=T1
+  - k: hand_over
+    in: Joel from my class will clean the dataset now, I'll check on Thursday
+    out: |
+      hand "Joel from my class will clean the dataset" T1 to=@1 follow=T1
+      person @1 "Joel"
+  - k: mixed_add_and_edit
+    in: LeetCode done for today and also add one more thing, revise the DBMS normalization before Friday
+    out: |
+      done "LeetCode done for today" T6
+      + task "revise the DBMS normalization before Friday" S1 "Revise DBMS normalization" due=T2
+  - k: mixed_add_and_edit
+    in: so I talked to Sneha today she liked the second draft mostly, so the feedback part is done, and now I need to make the colours a bit warmer and send her the final by the 10th
+    out: |
+      done "the feedback part is done" T10
+      + task "make the colours a bit warmer" P2 "Make the logo colours warmer"
+      + task "send her the final by the 10th" P2 "Send the final logo to Sneha" due=T2
+  - k: single_item_existing_project
+    in: final project need to train the model again with the clean data
+    out: |
+      + task "train the model again with the clean data" P1 "Train the model again on the clean data"
+  - k: ongoing_task_no_project
+    in: get the hostel room's fan repaired
+    out: |
+      + task "get the hostel room's fan repaired" S4 "Get the room fan repaired"
+  - k: ongoing_task_no_project
+    in: ask the coach about the inter college tournament
+    out: |
+      + task "ask the coach about the inter college tournament" S3 "Ask Coach Vinod about the inter college tournament"
+  - k: no_parent_fits
+    in: book train tickets to Bangalore for my cousin's wedding
+    out: |
+      + task "book train tickets to Bangalore for my cousin's wedding" INBOX "Book train tickets to Bangalore"
+  - k: no_parent_fits
+    in: return the book to the public library in town
+    out: |
+      + task "return the book to the public library in town" INBOX "Return the book to the public library"
+  - k: repeating_task
+    in: every Tuesday and Friday I have to update the project log for the guide
+    note: A repeat said about a project task is created without the repeat, with a question (decision rules 8).
+    out: |
+      + task "update the project log for the guide" P1 "Update the project log for the guide"
+      ask #1 "Repeating tasks live in a stream. Should this repeat, and in which stream?"
+  - k: repeating_task
+    in: every Monday post a coding video on the channel
+    note: No stream holds YouTube work, so the task waits in the Inbox without the repeat, and a question asks where it belongs (decision rules 8).
+    out: |
+      + task "post a coding video on the channel" INBOX "Post a coding video on the channel"
+      ask #1 "Which stream should this weekly task go in?"
+  - k: list_of_unrelated_items
+    in: three things, do the laundry, send Sneha the invoice, and register for the TCS ninja test
+    out: |
+      + task "do the laundry" S4 "Do the laundry"
+      + task "send Sneha the invoice" P2 "Send Sneha the invoice"
+      + task "register for the TCS ninja test" S2 "Register for the TCS Ninja test"
+  - k: subtask_under_existing_task
+    in: for the chapter 3 write up, I need to make the results tables first
+    out: |
+      + subtask "make the results tables" T2 "Make the results tables"
+  - k: subtask_under_existing_task
+    in: under buy new studs, check the Decathlon sale
+    out: |
+      + subtask "check the Decathlon sale" T11 "Check the Decathlon sale"
+  - k: new_project_existing_domain
+    in: freelance side, a new client Ravi wants a menu card design for his cafe by the end of September
+    out: |
+      + project "a menu card design for his cafe by the end of September" D3 "Menu card design for Ravi's cafe" outcome="Ravi approves the menu card design" due=T1
+  - k: duplicate
+    in: send three drafts of the logo
+    out: |
+      same "send three drafts of the logo" T9
+  - k: duplicate
+    in: practise aptitude
+    out: |
+      same "practise aptitude" T8
+  - k: too_vague
+    in: football stuff
+    out: |
+      + task "football stuff" INBOX "Sort out the football stuff"
+      ask #1 "What do you need to do for football?"
+  - k: self_correction
+    in: remind me to pay the exam fees on the 12th, no sorry the 14th
+    note: The fee task exists, so this is a reminder on it, not a new task. The last date said wins.
+    out: |
+      move "remind me to pay the exam fees on the 12th, no sorry the 14th" T5 remind=T2
+  - k: talk_about_the_app
+    in: ok so I don't know if you can handle this but I have to return Nihal's calculator before the exam
+    out: |
+      + task "return Nihal's calculator before the exam" S1 "Return Nihal's calculator"
+  - k: dates_and_contexts
+    in: email the HOD about the project guide change on Thursday
+    out: |
+      + task "email the HOD about the project guide change on Thursday" P1 "Email the HOD about the guide change" context=computer start=T1
+  - k: reminder
+    in: remind me tomorrow at 6 am to carry the football boots
+    out: |
+      + task "carry the football boots" S3 "Carry the football boots" remind=T1
+  - k: reminder
+    in: remind me tomorrow at 9 about the exam fees
+    note: The fee task exists, so the reminder goes on it.
+    out: |
+      move "remind me tomorrow at 9 about the exam fees" T5 remind=T1
+  - k: deadline
+    in: the bakery logo has to be done by the 20th, not the 25th
+    out: |
+      move "the bakery logo has to be done by the 20th" P2 due=T1
+  - k: deadline
+    in: submit the internship report before the 30th
+    out: |
+      + task "submit the internship report before the 30th" S1 "Submit the internship report" due=T1
+  - k: appointment
+    in: on Saturday at 9 there's a placement talk by Infosys in the seminar hall
+    out: |
+      + task "a placement talk by Infosys in the seminar hall" S2 "Attend the Infosys placement talk" start=T1
+  - k: waiting_on_person
+    in: Sneha will send the bakery photos for the logo
+    out: |
+      + task "Sneha will send the bakery photos for the logo" P2 "Get the bakery photos from Sneha" wait=PE3
+  - k: task_dependency
+    in: once the dataset cleaning is done start training the baseline model
+    out: |
+      + task "start training the baseline model" P1 "Train the baseline model" blocked_by=T1
+  - k: unclear_reference
+    in: finish it today
+    out: |
+      unclear
+      ask "What do you want to finish today?"
+  - k: right_parent_missing
+    in: put write the abstract under the paper project
+    note: No paper project is offered, and nothing says whether it is college or freelance work, so the engine asks.
+    out: |
+      + task "write the abstract" INBOX "Write the abstract"
+      ask #1 "Which area is the paper project in?"
+  - k: misheard_name
+    in: snaha bakery logo change the font to something bolder
+    out: |
+      + task "change the font to something bolder" P2 "Change the logo font to something bolder"

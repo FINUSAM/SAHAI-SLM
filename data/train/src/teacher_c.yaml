@@ -1,0 +1,161 @@
+tree: train_teacher
+now: "2026-11-20T16:45:00+05:30"
+cases:
+  - k: mark_done
+    in: so today was a very hectic day because the DEO people came and we had to show all the registers and all that and in between I somehow managed to call Adil's parents also they said he was sick that's why he was absent so yeah that is sorted
+    out: |
+      done "I somehow managed to call Adil's parents also" T7
+  - k: mark_done
+    in: trigonometry worksheet ready and printed
+    out: |
+      done "trigonometry worksheet ready and printed" T8
+  - k: partly_done
+    in: the November fees see I collected from most of them maybe 18 out of 25 students paid the remaining ones I will ask again
+    out: |
+      note "maybe 18 out of 25 students paid" "18 of 25 students paid" T11
+  - k: partly_done
+    in: choosing the model ideas we finalised two one more is pending
+    out: |
+      note "choosing the model ideas we finalised two one more is pending" "Two ideas finalised, one pending" T4
+  - k: reschedule
+    in: move the Arduino purchase to Saturday
+    out: |
+      move "move the Arduino purchase to Saturday" T5 start=T1
+  - k: reschedule
+    in: subscription collection for the committee, this time do it on the 12th.
+    out: |
+      move "this time do it on the 12th" T19 due=T1
+  - k: reschedule
+    in: Umma's eye appointment they called and said move it to 2 p.m.
+    out: |
+      move "Umma's eye appointment they called and said move it to 2 p.m." T21 start=T1
+  - k: reschedule
+    in: I was planning to get the building permit thing done this week but the village office is closed for some function or something till Wednesday so let's keep the permit for Thursday
+    out: |
+      move "let's keep the permit for Thursday" T23 start=T2
+  - k: reschedule
+    in: the minutes I'll write tomorrow morning
+    out: |
+      move "the minutes I'll write tomorrow morning" T18 start=T1
+  - k: reschedule
+    in: class 9 paper deadline extended to December 2nd
+    out: |
+      move "class 9 paper deadline extended to December 2nd" T1 due=T1
+  - k: hand_over
+    in: Shamima is taking over the water bill from now on
+    out: |
+      hand "Shamima is taking over the water bill" T22 to=PE5
+  - k: hand_over
+    in: the substitute for Haris on Saturdays, principal said he will find someone, let me check with him on Wednesday
+    out: |
+      hand "principal said he will find someone" T13 to=PE1 follow=T1
+  - k: mixed_add_and_edit
+    in: okay roof repair update the three quotations are collected the lowest one is from Kareem constructions and also we need to arrange the scaffolding before the work starts
+    out: |
+      done "the three quotations are collected" T16
+      + task "we need to arrange the scaffolding before the work starts" P4 "Arrange the scaffolding"
+  - k: mixed_add_and_edit
+    in: gas booked and remind me Monday to pay the cable bill
+    out: |
+      done "gas booked" T20
+      + task "pay the cable bill" S5 "Pay the cable bill" remind=T1
+  - k: mixed_add_and_edit
+    in: Jasila checked the paper now I need to send it for printing by Wednesday
+    out: |
+      done "Jasila checked the paper" T2
+      + task "I need to send it for printing by Wednesday" P1 "Send the question paper for printing" due=T1
+  - k: single_item_existing_project
+    in: for the science fair get certificates printed for the students
+    out: |
+      + task "get certificates printed for the students" P2 "Get certificates printed for the students"
+  - k: single_item_existing_project
+    in: upstairs work call the electrician for the wiring
+    out: |
+      + task "call the electrician for the wiring" P5 "Call the electrician for the wiring" context=calls
+  - k: single_item_existing_project
+    in: second floor construction need to choose the paint colour
+    out: |
+      + task "need to choose the paint colour" P5 "Choose the paint colour"
+  - k: single_item_existing_project
+    in: new batch for plus one make a WhatsApp group for the parents
+    out: |
+      + task "make a WhatsApp group for the parents" P3 "Make a WhatsApp group for the parents"
+  - k: ongoing_task_no_project
+    in: 9 B revision test on circles next class
+    out: |
+      + task "9 B revision test on circles" S1 "Conduct a revision test on circles"
+  - k: ongoing_task_no_project
+    in: order new attendance registers for the school office
+    out: |
+      + task "order new attendance registers for the school office" S2 "Order new attendance registers"
+  - k: no_parent_fits
+    in: book train tickets for the Bangalore trip
+    out: |
+      + task "book train tickets for the Bangalore trip" INBOX "Book train tickets for the Bangalore trip"
+  - k: no_parent_fits
+    in: find a good tailor for my shirts
+    out: |
+      + task "find a good tailor for my shirts" INBOX "Find a good tailor for my shirts"
+  - k: repeating_task
+    in: pay the cable bill every month on the 15th
+    out: |
+      + task "pay the cable bill every month on the 15th" S5 "Pay the cable bill" repeat=R1
+  - k: repeating_task
+    in: every Friday write the committee notice for the masjid board
+    out: |
+      + task "every Friday write the committee notice for the masjid board" S4 "Write the committee notice for the masjid board" repeat=R1
+  - k: project_or_stream
+    in: the tuition accounts are an ongoing thing fees salaries all that make a separate section for it
+    out: |
+      + stream "the tuition accounts are an ongoing thing" D2 "Tuition accounts"
+  - k: project_or_stream
+    in: the kids school stuff keeps coming up so keep a separate list for the kids
+    out: |
+      + stream "the kids school stuff keeps coming up" D4 "Kids' school"
+  - k: list_of_unrelated_items
+    in: okay few things the inverter is beeping need to check the battery, Ameen's school fees has to be paid, and the tuition centre fan is not working
+    out: |
+      + task "the inverter is beeping need to check the battery" S5 "Check the inverter battery"
+      + task "Ameen's school fees has to be paid" S5 "Pay Ameen's school fees"
+      + task "the tuition centre fan is not working" S3 "Fix the tuition centre fan"
+  - k: brain_dump_one_project
+    in: so we are helping with Shameema's sister's wedding in February there is the hall booking the catering and the invitation cards also and my part is mostly the cards and the catering because her family is handling the hall I don't know how you will save this but yeah
+    out: |
+      + project "we are helping with Shameema's sister's wedding in February" D4 "Help with Shameema's sister's wedding" outcome="The wedding is held with our part done" notes="Wedding in February. Her family handles the hall."
+      + task "my part is mostly the cards" #1 "Get the invitation cards done"
+      + task "the catering" #1 "Arrange the catering"
+  - k: brain_dump_one_project
+    in: the second floor thing so the plumbing is pending the window frames have not come yet carpenter is delaying and the electrician wants the advance before starting
+    out: |
+      + task "the plumbing is pending" P5 "Get the plumbing done"
+      + task "the window frames have not come yet" P5 "Get the window frames from the carpenter"
+      + task "the electrician wants the advance before starting" P5 "Pay the electrician's advance"
+  - k: new_project_existing_domain
+    in: the tuition centre needs a website I want to get it done by the end of December buy the domain and get someone to design it
+    out: |
+      + project "the tuition centre needs a website I want to get it done by the end of December" D2 "Make a website for the tuition centre" outcome="The tuition centre website is live" due=T1
+      + task "buy the domain" #1 "Buy the domain"
+      + task "get someone to design it" #1 "Get someone to design the website"
+  - k: new_project_existing_domain
+    in: I want to get the house painted get quotes from two painters and pick the colours with Shameema
+    out: |
+      + project "I want to get the house painted" D4 "Paint the house" outcome="The house is freshly painted"
+      + task "get quotes from two painters" #1 "Get quotes from two painters"
+      + task "pick the colours with Shameema" #1 "Pick the colours with Shameema"
+  - k: new_domain
+    in: add a new area for my PhD I have registered for part time PhD in maths education
+    out: |
+      + domain "add a new area for my PhD" - "PhD"
+  - k: duplicate
+    in: I need to take Umma to the eye doctor
+    out: |
+      same "take Umma to the eye doctor" T21
+  - k: duplicate
+    in: have to choose three ideas for the science models
+    out: |
+      same "choose three ideas for the science models" T4
+  - k: too_vague
+    in: need to do something about the house
+    out: |
+      + task "need to do something about the house" INBOX "Do something about the house"
+      ask #1 "What needs doing at the house?"

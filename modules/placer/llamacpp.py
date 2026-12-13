@@ -29,6 +29,7 @@ from modules.placer.prompt import (
     examples,
     instructions,
     request_text,
+    tuned_instructions,
 )
 
 
@@ -57,14 +58,18 @@ class LlamaCppPlacer:
         retry_temperature: float = 0.4,
         models_dir: str = MODELS_DIR,
         format: str = "json",  # "compact": one short line per item (modules/placer/compact.py)
+        tuned: str | None = None,  # a fine-tuned GGUF (M4), e.g. models/llm/tuned/x_full.gguf
     ):
         from llama_cpp import Llama  # imported here so tests without the library still run
 
         card = KNOWN_LLMS[model]
-        path = Path(models_dir) / card.file
+        path = Path(tuned) if tuned else Path(models_dir) / card.file
         if not path.exists():
-            raise ModelFileMissing(f"{path} is missing. Run: make llm MODEL={model}")
-        self.version = card.version
+            hint = "see docs/m4_training.md" if tuned else f"Run: make llm MODEL={model}"
+            raise ModelFileMissing(f"{path} is missing. {hint}")
+        if tuned and format != "compact":
+            raise ValueError("a fine-tuned model answers in the compact format (format: compact)")
+        self.version = f"{card.version}+{path.stem}" if tuned else card.version
         self.max_tokens = max_tokens
         self.retry_temperature = retry_temperature
         if format not in FORMATS:
@@ -75,10 +80,13 @@ class LlamaCppPlacer:
         self.template = _chat_template(self.llm)
         self.stats = CallStats()
         self._split_stats: CallStats | None = None
-        self._prefix = [{"role": "system", "content": instructions(format)}]
-        for request, answer in examples(format):
-            self._prefix += [{"role": "user", "content": request},
-                             {"role": "assistant", "content": answer}]  # fmt: skip
+        if tuned:  # it learned the rules and the format in training: no long prompt
+            self._prefix = [{"role": "system", "content": tuned_instructions()}]
+        else:
+            self._prefix = [{"role": "system", "content": instructions(format)}]
+            for request, answer in examples(format):
+                self._prefix += [{"role": "user", "content": request},
+                                 {"role": "assistant", "content": answer}]  # fmt: skip
 
     def propose(
         self,

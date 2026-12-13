@@ -1,0 +1,177 @@
+tree: train_doctor
+now: "2027-03-10T08:15:00+05:30"
+cases:
+  - k: reschedule
+    in: duty preferences I'll submit on Friday they extended the deadline
+    out: |
+      move "duty preferences I'll submit on Friday" T11 due=T1
+  - k: reschedule
+    now: "2027-03-11T21:40:00+05:30"
+    in: so today was crazy in the NICU three admissions back to back so the PALS course I couldn't even open it, let's do the PALS refresher on Sunday morning
+    out: |
+      move "let's do the PALS refresher on Sunday" T27 start=T2
+  - k: reschedule
+    in: shift the vaccine fridge restock to Tuesday, Monday the supplier is closed
+    out: |
+      move "shift the vaccine fridge restock to Tuesday" T4 due=T1
+  - k: reschedule
+    in: move the follow-up on the vaccine fridge shifting to Monday
+    out: |
+      move "move the follow-up on the vaccine fridge shifting to Monday" T3 follow=T1
+  - k: reschedule
+    in: the car servicing let's do it at the end of April instead of May
+    out: |
+      move "the car servicing let's do it at the end of April" T24 due=T1
+  - k: hand_over
+    in: now the waiting room chairs quotes is Fathima's job, follow up with her on Monday
+    out: |
+      hand "the waiting room chairs quotes is Fathima's job" T2 to=PE3 follow=T1
+  - k: hand_over
+    in: I have given the circulating of the draft to Leena sister she'll send it to all the nurses
+    out: |
+      hand "I have given the circulating of the draft to Leena sister" T13 to=PE1
+  - k: hand_over
+    in: the WhatsApp reunion reply my wife Fatima will do it
+    out: |
+      hand "the WhatsApp reunion reply my wife Fatima will do it" T29 to=PE3
+  - k: mixed_add_and_edit
+    in: inverter battery Ramesh fixed it yesterday and he also said the earthing in the kitchen needs checking
+    out: |
+      done "inverter battery Ramesh fixed it" T26
+      + task "the earthing in the kitchen needs checking" P4 "Check the earthing in the kitchen"
+  - k: mixed_add_and_edit
+    in: Hamdan's fees paid. also need to get his uniform stitched before school reopens
+    out: |
+      done "Hamdan's fees paid" T22
+      + task "get his uniform stitched" S5 "Get Hamdan's uniform stitched"
+  - k: mixed_add_and_edit
+    in: the IAP guidelines I read them, very useful. next thing is to make a one page summary for the clinic staff
+    out: |
+      done "the IAP guidelines I read them" T28
+      + task "make a one page summary for the clinic staff" S7 "Make a one page summary for the staff"
+  - k: single_item_existing_project
+    in: kitchen work we need to decide the chimney model
+    out: |
+      + task "decide the chimney model" P4 "Decide the chimney model"
+  - k: single_item_existing_project
+    in: for the NICU protocol update I should add the new blood culture flow chart
+    out: |
+      + task "add the new blood culture flow chart" P2 "Add the blood culture flow chart"
+  - k: ongoing_task_no_project
+    in: Nida needs new swimming goggles
+    out: |
+      + task "Nida needs new swimming goggles" S5 "Buy swimming goggles for Nida"
+  - k: ongoing_task_no_project
+    in: get the clinic AC filters cleaned
+    out: |
+      + task "get the clinic AC filters cleaned" S1 "Get the clinic AC filters cleaned"
+  - k: repeating_task
+    in: pay the clinic electricity bill every month on the 10th
+    out: |
+      + task "pay the clinic electricity bill every month on the 10th" S1 "Pay the clinic electricity bill" repeat=R1
+  - k: repeating_task
+    in: every Sunday evening I want to plan the week's duty and clinic timings
+    out: |
+      + task "every Sunday evening I want to plan the week's duty and clinic timings" S3 "Plan the week's duty and clinic timings" repeat=R1
+  - k: project_or_stream
+    in: Hamdan's football coaching is going to be a regular thing now, keep it as its own area under home
+    out: |
+      + stream "Hamdan's football coaching is going to be a regular thing now" D4 "Hamdan's football coaching"
+  - k: list_of_unrelated_items
+    in: so a few things, renew my medical council registration, get the clinic signboard light fixed, and buy a birthday gift for Nida
+    out: |
+      + task "renew my medical council registration" S7 "Renew the medical council registration"
+      + task "get the clinic signboard light fixed" S1 "Get the clinic signboard light fixed"
+      + task "buy a birthday gift for Nida" S5 "Buy a birthday gift for Nida"
+  - k: brain_dump_one_project
+    in: okay the kitchen renovation, what's left basically is we still need the plumber to move the sink line, then the tiles for the backsplash have to be selected, Fathima wants the white ones I want grey, and the electrician has to put extra sockets near the counter because now there's only one, so yeah these are the things for the kitchen
+    out: |
+      + task "the plumber to move the sink line" P4 "Get the plumber to move the sink line"
+      + task "the tiles for the backsplash have to be selected" P4 "Select the backsplash tiles" notes="Fathima wants white, I want grey"
+      + task "the electrician has to put extra sockets near the counter" P4 "Get extra sockets near the counter" notes="Now there is only one socket"
+  - k: subtask_under_existing_task
+    in: for signing the lease I need to get the stamp paper first
+    out: |
+      + subtask "get the stamp paper first" T1 "Get the stamp paper"
+  - k: new_project_existing_domain
+    in: I want to start a weekend asthma clinic at Little Steps by June, need to decide the timings, make a poster and train Leena sister on the spirometer
+    out: |
+      + project "start a weekend asthma clinic at Little Steps" D1 "Start a weekend asthma clinic" outcome="The weekend asthma clinic is running"
+      + task "decide the timings" #1 "Decide the timings"
+      + task "make a poster" #1 "Make a poster"
+      + task "train Leena sister on the spirometer" #1 "Train Sister Leena on the spirometer"
+  - k: new_domain
+    in: I'm going to start teaching at the medical college as a guest lecturer, that's a completely new area so make a separate area for it
+    out: |
+      + domain "start teaching at the medical college as a guest lecturer" - "Guest lecturing"
+  - k: duplicate
+    in: get the quotes for the waiting room chairs
+    out: |
+      same "get the quotes for the waiting room chairs" T2
+  - k: duplicate
+    in: add a task to write the discussion part of the jaundice paper
+    out: |
+      same "write the discussion part of the jaundice paper" T16
+  - k: too_vague
+    in: something about the kids I need to sort out
+    out: |
+      + task "something about the kids I need to sort out" INBOX "Sort out something about the kids"
+      ask #1 "What do you need to sort out for the kids?"
+  - k: self_correction
+    in: remind me Thursday, sorry Friday, to send the duty swap request
+    out: |
+      + task "send the duty swap request" S3 "Send the duty swap request" remind=T2
+  - k: talk_about_the_app
+    in: okay testing if this works, add pick up the passport photos from the studio
+    out: |
+      + task "pick up the passport photos from the studio" INBOX "Pick up the passport photos from the studio" context=errands
+  - k: dates_and_contexts
+    in: email Dr Ashraf the cleaned data sheet tomorrow
+    out: |
+      + task "email Dr Ashraf the cleaned data sheet tomorrow" P3 "Email Dr Ashraf the cleaned data sheet" context=computer start=T1
+  - k: reminder
+    in: remind me on Monday at 9 to pay the carpenter advance
+    out: |
+      move "remind me on Monday at 9 to pay the carpenter advance" T20 remind=T1
+  - k: reminder
+    in: remind me at 6 pm to ring the BMH pharmacy about the surfactant stock
+    out: |
+      + task "ring the BMH pharmacy about the surfactant stock" INBOX "Ring the BMH pharmacy about the surfactant stock" context=calls remind=T1
+  - k: deadline
+    in: the sepsis section has to be done before March 31
+    out: |
+      move "the sepsis section has to be done before March 31" T12 due=T1
+  - k: appointment
+    in: tomorrow at 10 the plumber is coming home for the kitchen sink
+    out: |
+      + task "the plumber is coming home for the kitchen sink" P4 "Let the plumber in for the kitchen sink" start=T1
+  - k: appointment
+    in: Saturday at 5 p.m. Nida's dance recital at school
+    out: |
+      + task "Nida's dance recital at school" S5 "Attend Nida's dance recital" start=T1
+  - k: waiting_on_person
+    in: Ramesh will send the estimate for the new clinic wiring
+    out: |
+      + task "Ramesh will send the estimate for the new clinic wiring" P1 "Get the clinic wiring estimate from Ramesh" wait=PE4
+  - k: task_dependency
+    in: once the lease is signed I need to apply for the new trade licence
+    out: |
+      + task "I need to apply for the new trade licence" P1 "Apply for the new trade licence" blocked_by=T1
+  - k: unclear_reference
+    in: did that, tick it
+    out: |
+      unclear
+      ask "Which item did you finish?"
+  - k: question_not_a_capture
+    in: when is the car insurance due
+    out: |
+      query
+  - k: right_parent_missing
+    in: for the Kerala pediatrics society quiz that I am organising add a task to book the hall
+    out: |
+      + project "the Kerala pediatrics society quiz that I am organising" D2 "Organise the Kerala pediatrics society quiz" outcome="The pediatrics society quiz is held"
+      + task "book the hall" #1 "Book the hall"
+  - k: misheard_name
+    in: Ashraf sir has not sent the stats yet so the jaundice paper is stuck, follow up with him Friday
+    out: |
+      move "follow up with him Friday" T15 follow=T1

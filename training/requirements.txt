@@ -1,0 +1,8 @@
+# For the GPU training machine only (M4), not the project's own environment.
+# Versions checked against PyPI on 2026-12-13. torch from PyPI brings its own CUDA libraries.
+torch==2.15.0
+transformers==5.27.1
+trl==1.20.0
+peft==0.22.0
+accelerate==1.16.0
+datasets==5.2.0

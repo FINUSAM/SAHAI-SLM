@@ -1,0 +1,186 @@
+tree: train_trader
+now: "2027-08-20T19:15:00+05:30"
+cases:
+  - k: mark_done
+    in: cash drawer counted tallied correctly
+    out: |
+      done "cash drawer counted" T12
+  - k: mark_done
+    in: both the vaccines done for Uppa and Umma and mine also
+    out: |
+      done "both the vaccines done" T16
+  - k: mark_done
+    now: "2027-09-11T20:00:00+05:30"
+    in: ok so update from my side the Onam sale is over, everything sold out, gift boxes finished on the second day itself alhamdulillah
+    out: |
+      done "the Onam sale is over" P3
+  - k: partly_done
+    in: the price list for Basheer I made it for pepper and cardamom, the clove rates I still have to add
+    out: |
+      note "the price list for Basheer I made it for pepper and cardamom" "Pepper and cardamom done, clove rates pending" T8
+  - k: reschedule
+    in: lets shift the GST filing to Tuesday the CA is out
+    out: |
+      move "lets shift the GST filing to Tuesday" T19 due=T1
+  - k: reschedule
+    in: the AC service is fixed for Wednesday at 11
+    out: |
+      move "the AC service is fixed for Wednesday at 11" T24 start=T1
+  - k: reschedule
+    in: the passports move the reminder to Sunday
+    out: |
+      move "the passports move the reminder to Sunday" T15 remind=T1
+  - k: hand_over
+    in: Ajmal bhai will design the gift box label, he's good with Canva, I'll check on Tuesday
+    out: |
+      hand "Ajmal bhai will design the gift box label" T13 to=PE4 follow=T1
+  - k: mixed_add_and_edit
+    in: salary for Salim paid, and Salim asked for a salary advance for his sister's wedding, put that also, need to decide by Monday
+    out: |
+      done "salary for Salim paid" T10
+      + task "Salim asked for a salary advance for his sister's wedding" S2 "Decide on Salim's salary advance" due=T1
+  - k: mixed_add_and_edit
+    in: the price list went to Bashir yesterday, also call Basher tomorrow to confirm he got it
+    out: |
+      done "the price list went to Bashir" T8
+      + task "call Basher tomorrow to confirm he got it" S1 "Call Basheer to confirm he got the price list" context=calls start=T1
+  - k: single_item_existing_project
+    in: for the Dubai shipment get the insurance for the container
+    out: |
+      + task "get the insurance for the container" P1 "Get insurance for the container"
+  - k: single_item_existing_project
+    in: Onam offer make a WhatsApp poster
+    out: |
+      + task "make a WhatsApp poster" P3 "Make a WhatsApp poster"
+  - k: ongoing_task_no_project
+    in: renew the shop's FSSAI licence
+    out: |
+      + task "renew the shop's FSSAI licence" S2 "Renew the shop's FSSAI licence"
+  - k: no_parent_fits
+    in: learn to drive the new automatic car
+    out: |
+      + task "learn to drive the new automatic car" INBOX "Learn to drive the automatic car"
+  - k: repeating_task
+    in: every Sunday evening call Uppa's doctor to update about his sugar
+    out: |
+      + task "every Sunday evening call Uppa's doctor to update about his sugar" S5 "Call Uppa's doctor about his sugar" context=calls repeat=R1
+  - k: list_of_unrelated_items
+    in: buy a new phone charger, pay the advance tax online and book the hall for the shop staff Onam lunch
+    out: |
+      + task "buy a new phone charger" INBOX "Buy a new phone charger"
+      same "pay the advance tax online" T21
+      + task "book the hall for the shop staff Onam lunch" P3 "Book the hall for the staff Onam lunch"
+  - k: subtask_under_existing_task
+    in: for the renewal form first scan the old certificate
+    out: |
+      + subtask "scan the old certificate" T6 "Scan the old certificate"
+  - k: new_project_existing_domain
+    in: for the export side I want to get a stall at the Gulfood expo in February, booking, samples, brochures
+    out: |
+      + project "I want to get a stall at the Gulfood expo in February" D1 "Get a stall at the Gulfood expo" outcome="We exhibit at Gulfood in February"
+      + task "booking" #1 "Book the stall"
+      + task "samples" #1 "Prepare the samples"
+      + task "brochures" #1 "Print the brochures"
+  - k: duplicate
+    in: follow up with the Muscat buyer about the samples
+    out: |
+      same "follow up with the Muscat buyer about the samples" T7
+  - k: self_correction
+    in: order two racks for the store room, no, make it three racks
+    out: |
+      + task "order two racks for the store room, no, make it three racks" S2 "Order three racks for the store room"
+  - k: dates_and_contexts
+    in: drop off the documents at Jayan's office on Monday
+    out: |
+      + task "drop off the documents at Jayan's office on Monday" S3 "Drop off the documents at Jayan's office" context=errands start=T1
+  - k: reminder
+    in: remind me to pay the EMI on the 4th
+    out: |
+      move "remind me to pay the EMI on the 4th" T22 remind=T1
+  - k: deadline
+    in: the passport photos must reach Musthafa before Thursday
+    out: |
+      + task "the passport photos must reach Musthafa before Thursday" P4 "Send the passport photos to Haji Musthafa" due=T1
+  - k: appointment
+    in: Tuesday at 2 p.m. the spice board officer is visiting the godown for inspection
+    out: |
+      + task "the spice board officer is visiting the godown for inspection" P2 "Be at the godown for the inspection" start=T1
+  - k: waiting_on_person
+    in: waiting for Basheer to confirm the container size
+    out: |
+      + task "waiting for Basheer to confirm the container size" P1 "Get the container size from Basheer" wait=PE1
+  - k: unclear_reference
+    in: do this one first
+    out: |
+      unclear
+      ask "Which item should come first?"
+  - k: question_not_a_capture
+    in: when is the GST due
+    out: |
+      query
+  - k: feedback
+    in: you added the wrong date it should be the 25th
+    out: |
+      feedback
+  - k: feedback
+    in: stop asking me so many questions
+    out: |
+      feedback
+  - k: edit_request
+    in: rename the Onam sale project to Onam 2027
+    out: |
+      update
+  - k: edit_request
+    in: drop the courier rates task not needed
+    out: |
+      update
+  - k: right_parent_missing
+    in: for my son's school admission I need to collect the transfer certificate
+    out: |
+      + project "my son's school admission" D5 "Get my son admitted to the new school" outcome="My son is admitted to the new school"
+      + task "I need to collect the transfer certificate" #1 "Collect the transfer certificate"
+  - k: right_parent_missing
+    in: for the godown renovation get the roof sheets quote
+    out: |
+      + task "get the roof sheets quote" INBOX "Get a quote for the roof sheets"
+      ask #1 "Is the godown renovation for the export business or the shop?"
+  - k: misheard_name
+    in: Ajmel fixed the billing printer
+    out: |
+      done "Ajmel fixed the billing printer" T11
+  - k: misheard_name
+    in: for the RC MC renewal fill the form tonight
+    out: |
+      move "fill the form tonight" T6 start=T1
+  - k: misheard_name
+    in: Salem's salary for this month paid
+    out: |
+      done "Salem's salary for this month paid" T10
+  - k: misheard_name
+    in: the Hajj trip, Mustafa Haji says the second instalment is due by September 25
+    out: |
+      move "the second instalment is due by September 25" T17 due=T1
+  - k: clarification_round
+    in: need to call him about the container
+    previous: |
+      + task "need to call him about the container" INBOX "Call about the container" context=calls
+      ask #1 "Who do you need to call about the container?"
+    answers: {new_1: "Thomas sir"}
+    out: |
+      + task "need to call him about the container" P1 "Call Mr Thomas about the container" context=calls
+  - k: clarification_round
+    in: the label thing
+    previous: |
+      + task "the label thing" INBOX "Sort out the label thing"
+      ask #1 "Which label, and what needs doing?"
+    answers: {new_1: "the Arabic labels for the Dubai order, get them printed"}
+    out: |
+      + task "get them printed" P1 "Get the Arabic labels printed"
+  - k: clarification_round
+    in: fix the thing in the shop
+    previous: |
+      + task "fix the thing in the shop" INBOX "Fix the thing in the shop"
+      ask #1 "What needs fixing in the shop?"
+    answers: {new_1: "I'll tell you later"}
+    out: |
+      + task "fix the thing in the shop" INBOX "Fix the thing in the shop"

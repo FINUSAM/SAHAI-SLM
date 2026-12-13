@@ -1,0 +1,168 @@
+tree: train_teacher
+now: "2026-11-20T16:45:00+05:30"
+cases:
+  - k: mixed_add_and_edit
+    in: lesson plan done and Harris will collect the November fees from his batch I'll check with him on Saturday
+    out: |
+      done "lesson plan done" T9
+      hand "Harris will collect the November fees from his batch" T11 to=PE3 follow=T1
+  - k: list_of_unrelated_items
+    in: pick up the dress from the tailor, email the timetable to Jaseela and renew the newspaper subscription
+    out: |
+      + task "pick up the dress from the tailor" S5 "Pick up the dress from the tailor" context=errands
+      + task "email the timetable to Jaseela" S2 "Email the timetable to Jaseela" context=computer
+      + task "renew the newspaper subscription" S5 "Renew the newspaper subscription"
+  - k: list_of_unrelated_items
+    in: so a few things came up in the committee meeting we need to repaint the madrasa board and also somebody has to talk to the electricity office about the masjid meter and I have to type the new members list
+    out: |
+      + task "we need to repaint the madrasa board" S4 "Repaint the madrasa board"
+      + task "somebody has to talk to the electricity office about the masjid meter" S4 "Talk to the electricity office about the masjid meter"
+      + task "I have to type the new members list" S4 "Type the new members list"
+  - k: subtask_under_existing_task
+    in: plus one admission notice need to add the fee table in it
+    out: |
+      + subtask "need to add the fee table in it" T14 "Add the fee table"
+  - k: self_correction
+    in: call the cable operator on Monday no Tuesday Monday he is not available
+    out: |
+      + task "call the cable operator on Monday no Tuesday" S5 "Call the cable operator" context=calls start=T2
+  - k: self_correction
+    in: for the science fair buy the Arduino sorry not the Arduino the sensors for the model
+    out: |
+      + task "the sensors for the model" P2 "Buy the sensors for the model"
+  - k: talk_about_the_app
+    in: I don't know if this is a project or what but I need to get the new water tank installed on the terrace
+    out: |
+      + task "I need to get the new water tank installed on the terrace" S5 "Get the new water tank installed on the terrace"
+  - k: dates_and_contexts
+    in: ring Usman Haji on Sunday at 8 about the subscription money
+    out: |
+      + task "ring Usman Haji on Sunday at 8 about the subscription money" S4 "Ring Usman Haji about the subscription money" context=calls start=T1
+  - k: dates_and_contexts
+    in: drop off the answer sheets at the DEO office on Monday
+    out: |
+      + task "drop off the answer sheets at the DEO office on Monday" P1 "Drop off the answer sheets at the DEO office" context=errands start=T1
+  - k: reminder
+    in: remind me on Wednesday at 6 pm to call Haris about the plus one batch timing
+    out: |
+      move "remind me on Wednesday at 6 pm to call Haris about the plus one batch timing" T15 remind=T1
+  - k: reminder
+    in: remind me the day after tomorrow to renew the scooter insurance
+    out: |
+      + task "renew the scooter insurance" S5 "Renew the scooter insurance" remind=T1
+  - k: reminder
+    in: remind me tonight at 8 pm to correct the homework notebooks
+    out: |
+      move "remind me tonight at 8 pm to correct the homework notebooks" T6 remind=T1
+  - k: deadline
+    in: enter the marks before the 15th of December
+    out: |
+      move "enter the marks before the 15th of December" T3 due=T1
+  - k: deadline
+    in: the paint colour for the second floor we should decide by Sunday
+    out: |
+      + task "the paint colour for the second floor we should decide by Sunday" P5 "Decide the paint colour" due=T1
+  - k: deadline
+    in: the roof work has to be fully done before Ramadan which is around the end of February
+    out: |
+      move "the roof work has to be fully done before Ramadan which is around the end of February" P4 due=T1
+  - k: appointment
+    in: on Thursday at 11 the auditor is coming to check the committee accounts
+    out: |
+      + task "on Thursday at 11 the auditor is coming to check the committee accounts" S4 "Meet the auditor about the committee accounts" start=T1
+  - k: appointment
+    in: tomorrow at 5 the plumber will come for the upstairs bathroom
+    out: |
+      + task "tomorrow at 5 the plumber will come for the upstairs bathroom" P5 "Let the plumber in for the upstairs bathroom" start=T1
+  - k: appointment
+    in: December 5 at 10 am is the parents meeting for 9 B
+    out: |
+      + task "December 5 at 10 am is the parents meeting for 9 B" S1 "Attend the 9B parents meeting" start=T1
+  - k: waiting_on_person
+    in: Shamima will send the list of things for the kitchen waiting for that
+    out: |
+      + task "Shamima will send the list of things for the kitchen" S5 "Get the kitchen list from Shameema" wait=PE5
+  - k: waiting_on_person
+    in: Usman Hajji will confirm the auditor date I'm waiting, follow up on Monday
+    out: |
+      + task "Usman Hajji will confirm the auditor date" S4 "Get the auditor date from Usman Haji" wait=PE4 follow=T1
+  - k: waiting_on_person
+    in: waiting for Rasheed master to return the science lab key
+    out: |
+      + task "waiting for Rasheed master to return the science lab key" S2 "Get the science lab key back from Rasheed master" wait=@1
+      person @1 "Rasheed master"
+  - k: task_dependency
+    in: once Jaseela checks the paper I can send it to the press
+    out: |
+      + task "I can send it to the press" P1 "Send the question paper to the press" blocked_by=T2
+  - k: unclear_reference
+    in: move that to tomorrow
+    out: |
+      unclear
+      ask "Which item should move to tomorrow?"
+  - k: question_not_a_capture
+    in: did I pay the water bill
+    out: |
+      query
+  - k: feedback
+    in: you put that in the wrong place it should be under tuition
+    out: |
+      feedback
+  - k: feedback
+    in: make it shorter
+    out: |
+      feedback
+  - k: edit_request
+    in: the plus one batch project change it to a stream
+    out: |
+      update
+  - k: right_parent_missing
+    in: add collect the receipts to the accounts project
+    out: |
+      + task "collect the receipts" INBOX "Collect the receipts"
+      ask #1 "Which area is the accounts project in?"
+  - k: right_parent_missing
+    in: add a task to the sports day project to buy the medals
+    out: |
+      + project "the sports day project" D1 "Sports day" outcome="Sports day has been held"
+      + task "buy the medals" #1 "Buy the medals"
+  - k: misheard_name
+    in: nine B homework notebooks correction is done
+    out: |
+      done "nine B homework notebooks correction is done" T6
+  - k: misheard_name
+    in: Bright tuition plus one batch print 50 more notices
+    out: |
+      + task "print 50 more notices" P3 "Print 50 more admission notices"
+  - k: misheard_name
+    in: mahal committee collect the subscription from the shop owners also
+    out: |
+      + task "collect the subscription from the shop owners also" S4 "Collect the subscription from the shop owners"
+  - k: misheard_name
+    in: GHSS science expo the hall booking for the expo
+    out: |
+      + task "the hall booking for the expo" P2 "Book the hall for the expo"
+  - k: clarification_round
+    in: do the paper thing
+    previous: |
+      + task "do the paper thing" INBOX "Do the paper thing"
+      ask #1 "Which paper do you mean?"
+    answers: {new_1: "the class 9 question paper it is done actually"}
+    out: |
+      done "the class 9 question paper it is done" T1
+  - k: clarification_round
+    in: add the meeting
+    previous: |
+      + task "add the meeting" INBOX "Attend the meeting"
+      ask #1 "Which meeting, and when is it?"
+    answers: {new_1: "the committee meeting on Sunday at 4 pm"}
+    out: |
+      + task "the committee meeting on Sunday at 4 pm" S4 "Attend the committee meeting" start=T1
+  - k: clarification_round
+    in: Haris thing
+    previous: |
+      + task "Haris thing" INBOX "Sort out the Haris thing"
+      ask #1 "What do you need to do about Haris?"
+    answers: {new_1: "he will send the plus one timetable I am waiting for it"}
+    out: |
+      + task "he will send the plus one timetable" P3 "Get the plus one timetable from Haris" wait=PE3

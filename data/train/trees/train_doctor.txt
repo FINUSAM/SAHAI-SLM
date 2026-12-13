@@ -28,7 +28,7 @@ D Hospital ~ Baby Memorial, BMH
   P NICU protocol update ~ NICU protocol, nick you protocol ; outcome=The new sepsis protocol is approved by the committee ; due=2027-05-15
     T Draft the sepsis section
     T Circulate the draft to the nurses
-D Research ~ the paper, research paper
+D Research ~ research, research work
   P Neonatal jaundice paper ~ jaundice paper, the paper ; outcome=The paper is submitted to the Indian Pediatrics journal ; due=2027-06-30
     T Clean the data sheet
     T Run the statistics with Dr Ashraf ; waiting=Dr Ashraf

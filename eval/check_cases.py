@@ -7,6 +7,7 @@ whether a case is the *right* answer; cases marked with "review" are for the own
     python -m eval.check_cases data/dev
 """
 
+import re
 import sys
 from collections import Counter
 
@@ -56,16 +57,22 @@ class _Tree:
         self.people = {p.id: p for p in engine.people()}
         self.contexts = {c.name: c for c in engine.contexts()}
 
-    def names(self) -> dict[str, str]:
-        """Every whole title, name and alias in lower case -> the ID it belongs to."""
-        table = {}
+    def names(self) -> dict[str, set[str]]:
+        """Every whole title, name and alias, folded -> the IDs it belongs to. Two nodes can
+        share a title ("Health" the domain and "Health" the stream)."""
+        table: dict[str, set[str]] = {}
         for node in self.nodes.values():
             for name in [node.title, *node.aliases]:
-                table[name.lower()] = node.id
+                table.setdefault(_fold(name), set()).add(node.id)
         for person in self.people.values():
             for name in [person.name, *person.aliases]:
-                table[name.lower()] = person.id
+                table.setdefault(_fold(name), set()).add(person.id)
         return table
+
+
+def _fold(name: str) -> str:
+    """Lower case, punctuation removed: "Kids' school" and "kids school" are one name."""
+    return " ".join(re.sub(r"[^\w\s]", " ", name.lower()).split())
 
 
 # --- hints ------------------------------------------------------------------------------------
@@ -83,7 +90,7 @@ def _hint_problems(hints: dict, everything_said: str, tree: _Tree) -> list[str]:
         if "T" in hint["value"] and not any(ch.isdigit() for ch in hint["text"]):
             problems.append(f"date hint {hint['text']!r} has a time nobody said")
     for hint in hints["names"]:
-        if names.get(hint["text"].lower()) != hint["id"]:
+        if hint["id"] not in names.get(_fold(hint["text"]), set()):
             problems.append(
                 f"name hint {hint['text']!r} is not a whole title, name or alias of {hint['id']}"
             )

@@ -148,7 +148,7 @@ cases:
   - k: list_of_unrelated_items
     in: buy printer ink, call the CA about advance tax and order Zara's school bag
     out: |
-      + task "buy printer ink" INBOX "Buy printer ink" context=errands
+      + task "buy printer ink" INBOX "Buy printer ink"
       + task "call the CA about advance tax" S4 "Call the CA about advance tax" context=calls
       + task "order Zara's school bag" S6 "Order Zara's school bag"
   - k: misheard_name

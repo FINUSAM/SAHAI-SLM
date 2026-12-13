@@ -1,0 +1,183 @@
+tree: train_doctor
+now: "2027-03-16T19:05:00+05:30"
+cases:
+  - k: mark_done
+    in: draft circulated to the nurses
+    out: |
+      done "draft circulated to the nurses" T13
+  - k: mark_done
+    in: so today we finally got the vaccine fridge shifted, Ramesh came with two helpers and it's running fine in the new room, temperature is stable
+    out: |
+      done "we finally got the vaccine fridge shifted" T3
+  - k: mark_done
+    in: nida science project stuff bought
+    out: |
+      done "nida science project stuff bought" T21
+  - k: partly_done
+    in: chairs quotes I got two, one more shop to go
+    out: |
+      note "chairs quotes I got two, one more shop to go" "Two quotes in, one more shop to go" T2
+  - k: partly_done
+    in: the IAP guidelines I'm halfway through, the vaccination chapter is left
+    out: |
+      note "the IAP guidelines I'm halfway through, the vaccination chapter is left" "Halfway, vaccination chapter left" T28
+  - k: reschedule
+    in: renewing the car insurance, do it on Saturday
+    out: |
+      move "renewing the car insurance, do it on Saturday" T25 due=T1
+  - k: reschedule
+    in: the abstract submission is fine but PEDICON registration push it to the end of the month, the early bird got extended
+    out: |
+      move "PEDICON registration push it to the end of the month" T18 due=T1
+  - k: mixed_add_and_edit
+    in: Sunday night duty swap is done, and Kavya wants me to cover her Holi shift on the 25th so add that
+    out: |
+      done "Sunday night duty swap is done" T10
+      + task "cover her Holi shift on the 25th" S3 "Cover Dr Kavya's Holi shift" start=T2
+  - k: mixed_add_and_edit
+    in: one more thing the references I checked half of them, and need to add the new Lancet paper to the references
+    out: |
+      note "the references I checked half of them" "Half checked" T17
+      + task "add the new Lancet paper to the references" P3 "Add the new Lancet paper to the references"
+  - k: single_item_existing_project
+    in: in the jaundice paper write the abstract
+    out: |
+      + task "write the abstract" P3 "Write the abstract"
+  - k: single_item_existing_project
+    in: NICU protocol, get the pharmacist to check the antibiotic doses
+    out: |
+      + task "get the pharmacist to check the antibiotic doses" P2 "Get the pharmacist to check the antibiotic doses"
+  - k: ongoing_task_no_project
+    in: car wipers are not working properly need to replace them
+    out: |
+      + task "need to replace them" S6 "Replace the car wipers"
+  - k: no_parent_fits
+    in: write a will, I keep postponing it
+    out: |
+      + task "write a will" INBOX "Write a will"
+  - k: repeating_task
+    in: Leena sister's salary, also give her the travel allowance every month on the 1st, make it a separate task under clinic admin
+    out: |
+      + task "give her the travel allowance every month on the 1st" S1 "Give Sister Leena the travel allowance" repeat=R1
+  - k: project_or_stream
+    in: we are going to do the kitchen renovation and then the bathroom also, but the bathroom is a separate one-time job with a few steps, so make a project for the bathroom renovation under home
+    out: |
+      + project "make a project for the bathroom renovation under home" D4 "Bathroom renovation" outcome="The renovated bathroom is in use"
+  - k: list_of_unrelated_items
+    in: get the car washed, reply to Dr Ashraf about the authorship order, and order a new otoscope for the clinic
+    out: |
+      + task "get the car washed" S6 "Get the car washed"
+      + task "reply to Dr Ashraf about the authorship order" P3 "Reply to Dr Ashraf about the authorship order"
+      + task "order a new otoscope for the clinic" S1 "Order a new otoscope"
+  - k: brain_dump_one_project
+    in: for the NICU protocol what needs to happen is the committee wants a section on feeding also, then the nurses need a one page checklist they can stick on the wall, and before all this the old protocol has to be compared with the new WHO one to see what changed, yeah that's what the head of department told me today
+    out: |
+      + task "the committee wants a section on feeding also" P2 "Write the feeding section"
+      + task "the nurses need a one page checklist they can stick on the wall" P2 "Make a one page checklist for the nurses"
+      + task "the old protocol has to be compared with the new WHO one" P2 "Compare the old protocol with the new WHO one"
+  - k: subtask_under_existing_task
+    in: under the sepsis section, add a table of the antibiotic doses
+    out: |
+      + subtask "add a table of the antibiotic doses" T12 "Add a table of the antibiotic doses"
+  - k: new_project_existing_domain
+    in: I want to present the jaundice data at PEDICON as a poster, so make the poster, get it printed and practise the talk, it's a separate thing from the jaundice paper
+    out: |
+      + project "present the jaundice data at PEDICON as a poster" D3 "Present the jaundice poster at PEDICON" outcome="The jaundice poster is presented at PEDICON"
+      + task "make the poster" #1 "Make the poster"
+      + task "get it printed" #1 "Get the poster printed"
+      + task "practise the talk" #1 "Practise the talk"
+  - k: duplicate
+    in: Hamdan's school fees need to be paid
+    out: |
+      same "Hamdan's school fees need to be paid" T22
+  - k: self_correction
+    in: call the granite shop tomorrow at 11, no, tomorrow at 12
+    out: |
+      + task "call the granite shop" P4 "Call the granite shop" context=calls start=T2
+  - k: talk_about_the_app
+    in: hmm I hope you understand my accent, okay, ring the school about Nida's bus pass
+    out: |
+      + task "ring the school about Nida's bus pass" S5 "Ring the school about Nida's bus pass" context=calls
+  - k: dates_and_contexts
+    in: drop off the old clinic files at the new building on Friday
+    out: |
+      + task "drop off the old clinic files at the new building on Friday" P1 "Drop off the old clinic files at the new building" context=errands start=T1
+  - k: reminder
+    in: remind me the day after tomorrow to ask Leena sister about the fridge log
+    out: |
+      + task "ask Leena sister about the fridge log" S1 "Ask Sister Leena about the fridge log" remind=T1
+  - k: deadline
+    in: Hamdan's science fair model has to be ready before April 2
+    out: |
+      + task "Hamdan's science fair model has to be ready before April 2" S5 "Get Hamdan's science fair model ready" due=T1
+  - k: appointment
+    in: on Thursday at 2 p.m. the inspection from the corporation for the new building
+    out: |
+      + task "the inspection from the corporation for the new building" P1 "Attend the corporation inspection" start=T1
+  - k: waiting_on_person
+    in: the carpenter's advance, Fathima is handling it now, I'll check on Friday
+    out: |
+      hand "the carpenter's advance, Fathima is handling it now" T20 to=PE3 follow=T1
+  - k: task_dependency
+    in: once Dr Ashraf finishes the statistics I can write the results section
+    out: |
+      + task "I can write the results section" P3 "Write the results section" blocked_by=T15
+  - k: unclear_reference
+    in: cancel that one
+    out: |
+      unclear
+      ask "Which item do you want to cancel?"
+  - k: question_not_a_capture
+    in: do I have anything with Ramesh pending
+    out: |
+      query
+  - k: feedback
+    in: why did you put it under the clinic, I said home
+    out: |
+      feedback
+  - k: feedback
+    in: stop adding so many suggestions
+    out: |
+      feedback
+  - k: edit_request
+    in: move the Conferences stream under the Self area
+    out: |
+      update
+  - k: edit_request
+    in: drop the PALS refresher, I'm not doing it this year
+    out: |
+      update
+  - k: right_parent_missing
+    in: for the clinic website project add a task to get photos of the waiting area
+    out: |
+      + project "the clinic website project" D1 "Clinic website" outcome="The clinic website is live"
+      + task "get photos of the waiting area" #1 "Get photos of the waiting area"
+  - k: right_parent_missing
+    in: under the Hamdan's admission project add collect the transfer certificate
+    out: |
+      + project "the Hamdan's admission project" D4 "Hamdan's school admission" outcome="Hamdan is admitted to the new school"
+      + task "collect the transfer certificate" #1 "Collect the transfer certificate"
+  - k: misheard_name
+    in: baby memorial duty roster, I need to give the leave letter for April
+    out: |
+      + task "I need to give the leave letter for April" S3 "Give the leave letter for April"
+  - k: misheard_name
+    in: Doctor Asraf wants the data sheet by Monday, the cleaning
+    out: |
+      move "Doctor Asraf wants the data sheet by Monday, the cleaning" T14 due=T1
+  - k: clarification_round
+    in: pay the bill
+    previous: |
+      + task "pay the bill" INBOX "Pay the bill"
+      ask #1 "Which bill do you need to pay?"
+    answers: {new_1: "the clinic water bill"}
+    out: |
+      + task "pay the bill" S1 "Pay the clinic water bill"
+  - k: clarification_round
+    in: call him about the jaundice paper
+    previous: |
+      + task "call him about the jaundice paper" P3 "Call him about the jaundice paper" context=calls
+      ask #1 "Who do you need to call about the jaundice paper?"
+    answers: {new_1: "Dr Ashraf"}
+    out: |
+      + task "call him about the jaundice paper" P3 "Call Dr Ashraf about the jaundice paper" context=calls

@@ -1,0 +1,169 @@
+tree: train_doctor
+now: "2027-03-10T08:15:00+05:30"
+cases:
+  - k: mark_done
+    in: lease agreement signed
+    out: |
+      done "lease agreement signed" T1
+  - k: mark_done
+    in: so yeah finally I submitted the March duty preferences yesterday night itself
+    out: |
+      done "I submitted the March duty preferences" T11
+  - k: mark_done
+    in: vaccine fridge restocked
+    out: |
+      done "vaccine fridge restocked" T4
+  - k: mark_done
+    in: Leena sister salary paid
+    out: |
+      done "Leena sister salary paid" T5
+  - k: mark_done
+    in: I called back baby Irfan's mother, she said the fever is down so that's done
+    out: |
+      done "I called back baby Irfan's mother" T8
+  - k: mark_done
+    in: the growth chart sent to the Nair family on WhatsApp and the references also I checked all of them
+    out: |
+      done "the growth chart sent to the Nair family" T9
+      done "the references also I checked all of them" T17
+  - k: mark_done
+    in: registered for PEDICON
+    out: |
+      done "registered for PEDICON" T18
+  - k: partly_done
+    in: the sepsis section draft I think maybe 60% is done, the antibiotic part is remaining
+    out: |
+      note "the sepsis section draft I think maybe 60% is done" "60% done, antibiotic part remaining" T12
+  - k: partly_done
+    in: discussion section almost done just the limitations paragraph is pending
+    out: |
+      note "discussion section almost done" "Almost done, limitations paragraph pending" T16
+  - k: reschedule
+    in: let's move the PTA meeting to the 27th
+    out: |
+      move "move the PTA meeting to the 27th" T23 start=T1
+  - k: reschedule
+    in: car insurance renewal push it to the 25th
+    out: |
+      move "car insurance renewal push it to the 25th" T25 due=T1
+  - k: reschedule
+    in: the waste contract renewal I'll do it by the end of April, they gave us one more month
+    out: |
+      move "the waste contract renewal I'll do it by the end of April" T6 due=T1
+  - k: reschedule
+    in: PTA meeting is now at 11 not 10
+    out: |
+      move "PTA meeting is now at 11" T23 start=T1
+  - k: hand_over
+    in: the Google listing timings Leena sister will update it, I'll check with her on Friday
+    out: |
+      hand "the Google listing timings Leena sister will update it" T7 to=PE1 follow=T1
+  - k: hand_over
+    in: Fatima will take care of the countertop granite selection
+    out: |
+      hand "Fatima will take care of the countertop granite selection" T19 to=PE3
+  - k: mixed_add_and_edit
+    in: carpenter advance paid and I need to buy the cabinet handles for the kitchen
+    out: |
+      done "carpenter advance paid" T20
+      + task "buy the cabinet handles for the kitchen" P4 "Buy the cabinet handles"
+  - k: single_item_existing_project
+    in: for the jaundice paper I need to make the flow diagram of patient selection
+    out: |
+      + task "make the flow diagram of patient selection" P3 "Make the patient selection flow diagram"
+  - k: single_item_existing_project
+    in: clinic shifting get the new name board made
+    out: |
+      + task "get the new name board made" P1 "Get the new name board made"
+  - k: ongoing_task_no_project
+    in: order more ORS packets for the clinic
+    out: |
+      + task "order more ORS packets for the clinic" S1 "Order more ORS packets"
+  - k: ongoing_task_no_project
+    in: need to get the washing machine repaired
+    out: |
+      + task "get the washing machine repaired" S6 "Get the washing machine repaired"
+  - k: repeating_task
+    in: every Friday I should check the clinic petty cash
+    out: |
+      + task "every Friday I should check the clinic petty cash" S1 "Check the clinic petty cash" repeat=R1
+  - k: deadline
+    in: Nida's science project material should be bought before Friday
+    out: |
+      move "Nida's science project material should be bought before Friday" T21 due=T1
+  - k: deadline
+    in: I have to send the abstract to PEDICON by March 25
+    out: |
+      + task "send the abstract to PEDICON by March 25" S4 "Send the abstract to PEDICON" due=T1
+  - k: reminder
+    in: remind me tomorrow at 7 to call the lab about the bilirubin reports
+    out: |
+      + task "call the lab about the bilirubin reports" P3 "Call the lab about the bilirubin reports" context=calls remind=T1
+  - k: appointment
+    in: Friday at 3 p.m. the medical rep from Cipla is coming to the clinic
+    out: |
+      + task "the medical rep from Cipla is coming to the clinic" S1 "Meet the Cipla medical rep" start=T1
+  - k: waiting_on_person
+    in: waiting for Dr Kavya to send the ward handover notes
+    out: |
+      + task "waiting for Dr Kavya to send the ward handover notes" S3 "Get the ward handover notes from Dr Kavya" wait=PE5
+  - k: duplicate
+    in: oh and the car insurance renewal I have to do that
+    out: |
+      same "the car insurance renewal" T25
+  - k: too_vague
+    in: do the clinic thing
+    out: |
+      + task "do the clinic thing" INBOX "Do the clinic thing"
+      ask #1 "What do you need to do at the clinic?"
+  - k: question_not_a_capture
+    in: what all is pending for the clinic shifting
+    out: |
+      query
+  - k: feedback
+    in: that is too long just say it in one line
+    out: |
+      feedback
+  - k: misheard_name
+    in: nick you protocol add a section on cord clamping
+    out: |
+      + task "add a section on cord clamping" P2 "Add a section on cord clamping"
+  - k: misheard_name
+    in: Doctor Asraf sent the statistics finally so that one is done
+    out: |
+      done "Doctor Asraf sent the statistics finally" T15
+  - k: edit_request
+    in: change the Self area name to Personal growth
+    out: |
+      update
+  - k: unclear_reference
+    in: move it to next week
+    out: |
+      unclear
+      ask "Which item should move to next week?"
+  - k: self_correction
+    in: call the BMH HR on Monday no wait Tuesday about the leave
+    out: |
+      + task "call the BMH HR on Monday no wait Tuesday about the leave" S3 "Call the BMH HR about the leave" context=calls start=T2
+  - k: list_of_unrelated_items
+    in: buy diapers for the clinic changing room, read the new AAP sleep guideline and book the car wash
+    out: |
+      + task "buy diapers for the clinic changing room" S1 "Buy diapers for the changing room"
+      + task "read the new AAP sleep guideline" S7 "Read the new AAP sleep guideline"
+      + task "book the car wash" S6 "Book the car wash"
+  - k: subtask_under_existing_task
+    in: for the data sheet cleaning first remove the duplicate patient IDs
+    out: |
+      + subtask "remove the duplicate patient IDs" T14 "Remove the duplicate patient IDs"
+  - k: dates_and_contexts
+    in: phone the granite shop on Saturday about the samples
+    out: |
+      + task "phone the granite shop on Saturday about the samples" P4 "Phone the granite shop about the samples" context=calls start=T1
+  - k: talk_about_the_app
+    in: I don't know how you'll keep this but okay, add buy a new stethoscope for the clinic
+    out: |
+      + task "buy a new stethoscope for the clinic" S1 "Buy a new stethoscope"
+  - k: no_parent_fits
+    in: check the plot rates in Kakkodi, thinking of buying some land
+    out: |
+      + task "check the plot rates in Kakkodi" INBOX "Check the plot rates in Kakkodi"

@@ -93,3 +93,17 @@ def test_an_ordinal_that_is_not_a_date(text: str):
 
 def test_the_31st_skips_a_short_month():
     assert find_dates("by the 31st", date(2027, 2, 3))[0].value == "2027-03-31"
+
+
+@pytest.mark.parametrize(
+    ("text", "said", "value"),
+    [
+        ("meeting Saturday 5 p.m.", "Saturday 5 p.m.", "2026-12-12T17:00"),
+        ("call him tonight at 9", "tonight at 9", "2026-12-11T21:00"),
+        ("remind me at 8 tonight", "8 tonight", "2026-12-11T20:00"),
+        ("Saturday the 19th", "Saturday the 19th", "2026-12-19"),
+        ("the 28th principal said", "28th", "2026-12-28"),
+    ],
+)
+def test_spoken_day_and_time_shapes(text: str, said: str, value: str):
+    assert found(text) == [(said, value, False)]
