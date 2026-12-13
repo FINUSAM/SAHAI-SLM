@@ -155,8 +155,11 @@ def _label(node_id: str | None, labels: Labels) -> str | None:
 def _date_label(value: str, labels: Labels) -> str:
     """The T label whose date gives `value`, also after the 09:00 default was added, and for a
     time said alone ("2 p.m."), after the validator moved it to the target's own day."""
+    for label, hint in labels.dates.items():  # an exact match first: "Saturday" and
+        if value == hint.value:  # "Saturday at 10 a.m." can both be said
+            return label
     for label, hint in labels.dates.items():
-        if value == hint.value or value.startswith(hint.value + "T"):
+        if value.startswith(hint.value + "T"):
             return label
     for label, hint in labels.dates.items():
         if hint.time_only and "T" in value and value.split("T")[1] == hint.value.split("T")[1]:

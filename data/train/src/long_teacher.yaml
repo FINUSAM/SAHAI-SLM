@@ -1,0 +1,43 @@
+tree: train_teacher
+now: "2026-11-20T16:45:00+05:30"
+cases:
+  - k: reschedule
+    in: this weekend was already full with Shameema's cousin's wedding on Sunday and all the relatives coming home, and now the eye hospital called saying the doctor is going for a conference next week, so Umma's eye doctor visit we will go on Monday the 30th at 11 instead, she was a bit upset because she was mentally ready for Saturday but what to do, the doctor knows her case well so we don't want to change the doctor
+    out: |
+      move "Umma's eye doctor visit we will go on Monday the 30th at 11 instead" T21 start=T2
+  - k: mark_done
+    in: Usmanji was asking me again and again after Jumuah about the minutes, apparently someone in the committee is questioning what was decided about the madrasa fund, so last night I sat and wrote the minutes of the last meeting and sent them in the committee group, it took me almost two hours because half the points nobody remembered properly and I had to call two people to confirm
+    out: |
+      done "I sat and wrote the minutes of the last meeting" T18
+  - k: brain_dump_one_project
+    in: for the tuition I'm thinking of starting weekend online classes for Gulf students, because many parents in the mahallu have kids studying in Dubai and Sharjah and they keep asking me if I can teach them the Kerala syllabus maths, and online I can easily take maybe ten students at a time, so I need to buy a good drawing tablet, set up a Zoom account, and make a fee structure, I want to start it by the end of December if everything goes well
+    out: |
+      + project "I'm thinking of starting weekend online classes for Gulf students" D2 "Weekend online classes for Gulf students" outcome="Weekend online maths classes for Gulf students are running" due=T1 notes="Parents with kids in Dubai and Sharjah keep asking; Kerala syllabus maths; about ten students a class"
+      + task "buy a good drawing tablet" #1 "Buy a drawing tablet"
+      + task "set up a Zoom account" #1 "Set up a Zoom account"
+      + task "make a fee structure" #1 "Make a fee structure"
+  - k: mark_done
+    in: okay status for the week so far, nine B homework notebooks all corrected finally, my hand is paining, the trigonometry worksheet is half done I'll finish the rest in the bus, the Arduino kits bought from that electronics shop near the bus stand, and the gas cylinder booked, they said delivery in two three days, that's all I can remember now
+    out: |
+      done "nine B homework notebooks all corrected" T6
+      note "the trigonometry worksheet is half done" "Half done" T8
+      done "the Arduino kits bought" T5
+      done "the gas cylinder booked" T20
+  - k: self_correction
+    in: so, um, hi, I'm driving so I'll just talk and you figure it out, the madrasa roof, the quotations, no not the quotations, the budget, I need to present the budget to Usman Hajji, put it on Sunday after Asr, no, after Maghrib is better, Sunday after Maghrib, he'll be free then and the other committee members also come for the class, that's all
+    out: |
+      move "I need to present the budget to Usman Hajji" T17 start=T1
+  - k: ongoing_task_no_project
+    in: Adil's father came to the staff room in the lunch break, very upset, he says the boy is being bullied by some older students at the bus stop and that's why he's been skipping school these weeks, he doesn't want the boy to know that he told me, so I need to talk to the principal about the bus stop bullying, tomorrow at 9 a.m. before the assembly
+    out: |
+      + task "I need to talk to the principal about the bus stop bullying" S1 "Talk to the principal about the bullying" start=T1
+  - k: mixed_add_and_edit
+    in: okay listen this week was crazy with the exam duty and all, the class 9 question paper I finally finished last night, I sent it to Jaseela for checking but she said she will only look at it after her daughter's function on Sunday, so that's waiting with her, and for the tuition side I collected the November fees from most of them, maybe 22 out of 30, the rest are saying they'll pay soon, then the mahallu committee wants me to write the minutes of the last meeting before Tuesday's meeting, I keep forgetting that, so make sure that is there with the deadline, and also one new thing, the principal asked me to coordinate the Christmas celebration for the high school section, there's the cake, the decorations, a small program by the students, it has to happen on December 23
+    out: |
+      done "the class 9 question paper I finally finished" T1
+      note "I collected the November fees from most of them, maybe 22 out of 30" "22 of 30 paid, the rest say they will pay soon" T11
+      move "write the minutes of the last meeting before Tuesday's meeting" T18 due=T2
+      + project "coordinate the Christmas celebration for the high school section" D1 "Christmas celebration for the high school section" outcome="The high school Christmas celebration is held" due=T3
+      + task "the cake" #4 "Order the cake"
+      + task "the decorations" #4 "Arrange the decorations"
+      + task "a small program by the students" #4 "Prepare a small program by the students"

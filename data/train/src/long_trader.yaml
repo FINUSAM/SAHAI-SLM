@@ -1,0 +1,45 @@
+tree: train_trader
+now: "2027-08-18T11:00:00+05:30"
+cases:
+  - k: reschedule
+    in: the Dubai order is getting delayed from our side, the cardamom lot from Bodi came with more moisture than we expected so we had to dry it again, two full days gone, and the fumigation guys need the lot to be fully packed and stacked before they come, otherwise they charge us for a second visit, so the fumigation I'll arrange it on Monday now, Thomas sir already knows the container date may shift by two or three days
+    out: |
+      move "the fumigation I'll arrange it on Monday" T4 start=T1
+  - k: hand_over
+    in: I've been running between the godown and the port the whole week, honestly I don't have time to stand in the shop at all, and the pepper shelf was empty two times when customers came which is really bad for us, so the pepper shelf restocking Saleem will do from now on, I showed him which lot to take from the godown and how much to keep in the back, I'll check with him on Saturday
+    out: |
+      hand "the pepper shelf restocking Saleem will do from now on" T9 to=PE3 follow=T1
+  - k: brain_dump_one_project
+    in: I want to start taking orders on WhatsApp and Instagram for the shop, because during Covid we did some home delivery and people still message us asking for it, and the margins on retail are much better than the wholesale, so this could really add up, I need to take proper photos of all the products, make a price list with delivery charges, and find a courier who will do same day delivery in Kochi, and I want this running before Onam
+    out: |
+      + project "I want to start taking orders on WhatsApp and Instagram for the shop" D2 "Orders on WhatsApp and Instagram" outcome="The shop takes orders on WhatsApp and Instagram" notes="People still ask for home delivery since Covid; retail margins better than wholesale"
+      + task "take proper photos of all the products" #1 "Take photos of all the products"
+      + task "make a price list with delivery charges" #1 "Make a price list with delivery charges"
+      + task "find a courier who will do same day delivery in Kochi" #1 "Find a same-day courier in Kochi"
+  - k: mixed_add_and_edit
+    in: okay updates from my side, the proforma invoice to Al Rashid sent this morning, the phytosanitary certificate applied but not received yet, they said one more week, the gift box label design is final Ajmal bhai liked it also, Basher has the new price list now, and the advance tax, pay it on the 10th of September instead of the 15th because the big payment from Muscat comes on the 5th, and one more, I need to renew the shop's trade licence
+    out: |
+      done "the proforma invoice to Al Rashid sent" T3
+      note "the phytosanitary certificate applied but not received yet" "Applied, not received yet" T1
+      done "the gift box label design is final" T13
+      done "Basher has the new price list now" T8
+      move "the advance tax, pay it on the 10th of September instead of the 15th" T21 due=T1
+      + task "I need to renew the shop's trade licence" S2 "Renew the shop's trade licence"
+  - k: self_correction
+    in: okay so let me think aloud, you just catch the tasks, the Hajj stuff, Uppa's passport is with Haji Musthafa already, Umma's also, so that part is over, then the vaccines, we need the meningitis vaccines, I'll take them both on Thursday, no, Friday is better, Thursday Uppa has his dialysis and he'll be tired, yeah Friday
+    out: |
+      done "Uppa's passport is with Haji Musthafa already, Umma's also" T15
+      move "I'll take them both on Thursday, no, Friday is better" T16 start=T2
+  - k: appointment
+    in: the manager from Federal Bank called, they're offering to take over the godown loan at a lower rate, almost one and a half percent less than what we pay now, and he wants to see the last two years balance sheets and the GST returns, so I have a meeting with him on Monday 4 p.m. at the Edappally branch, CA Jayan said he'll keep the files ready for me
+    out: |
+      + task "I have a meeting with him on Monday 4 p.m. at the Edappally branch" S4 "Meet the Federal Bank manager about the loan" start=T1 notes="Offer about 1.5% lower; wants two years' balance sheets and GST returns; Edappally branch"
+  - k: mixed_add_and_edit
+    in: Ajmal came finally and fixed the billing machine printer, it was just a loose cable, two days we were writing bills by hand for nothing, and while he was there he said the barcode scanner also needs replacing, so add that for him and I'll check with him on Saturday, and about the Onam sale, the gift box label design is done, my cousin's son did it for free actually, very nice, now the two hundred gift boxes order I want to push to Friday because the printer guy is giving a better rate if we order with the labels together, and the GST return I filed yesterday itself, CA Jayan helped, then one thing I keep forgetting, I need to call the insurance agent about Uppa's health insurance renewal, the premium went up a lot this year and I want to know why
+    out: |
+      done "Ajmal came finally and fixed the billing machine printer" T11
+      + task "the barcode scanner also needs replacing, so add that for him" S2 "Replace the barcode scanner" follow=T1 wait=PE4
+      done "the gift box label design is done" T13
+      move "the two hundred gift boxes order I want to push to Friday" T14 start=T2
+      done "the GST return I filed yesterday itself" T19
+      + subtask "I need to call the insurance agent about Uppa's health insurance renewal" T23 "Call the insurance agent about the premium" context=calls

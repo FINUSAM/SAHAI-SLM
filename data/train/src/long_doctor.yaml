@@ -1,0 +1,40 @@
+tree: train_doctor
+now: "2027-03-10T08:15:00+05:30"
+cases:
+  - k: reschedule
+    in: I was supposed to finish the PALS refresher this week but the NICU had three admissions back to back, two preterms and one with meconium aspiration, and Kavya was on leave so I was covering her ward also, I'm completely dead honestly, so the PALS course I'll finish it on Sunday when the kids are at Fathima's mother's place, hopefully the portal works this time because last time it kept logging me out in the middle of the quiz
+    out: |
+      move "the PALS course I'll finish it on Sunday" T27 start=T1
+  - k: hand_over
+    in: the Google listing thing is becoming a headache, patients keep coming early in the morning and standing outside because the timing on Google still shows the old one from before we changed to the evening OP, and one mother was really angry yesterday, so I told Leena sister to update the Google listing timings, she knows the password for the account, I'll check with her on Saturday whether it's fixed
+    out: |
+      hand "I told Leena sister to update the Google listing timings" T7 to=PE1 follow=T1
+  - k: brain_dump_one_project
+    in: I want to start a small study on screen time and speech delay in toddlers, because in the clinic I'm seeing so many two year olds who don't talk and almost all the parents say the child watches YouTube for hours on the phone, and there's very little Kerala data on this, so maybe a simple questionnaire study to begin with, first I need to write the protocol, then submit it to the ethics committee by the end of April, and then start collecting data from the clinic patients
+    out: |
+      + project "I want to start a small study on screen time and speech delay in toddlers" D3 "Screen time and speech delay study" outcome="Data collection for the screen time study is under way" notes="Many two-year-olds in the clinic don't talk; parents report hours of YouTube; little Kerala data; simple questionnaire study"
+      + task "write the protocol" #1 "Write the study protocol"
+      + task "submit it to the ethics committee by the end of April" #1 "Submit the protocol to the ethics committee" due=T1
+      + task "start collecting data from the clinic patients" #1 "Start collecting data from clinic patients"
+  - k: mixed_add_and_edit
+    in: quick update on the clinic and home side, so I signed the lease agreement finally after all that back and forth with the owner about the parking, the countertop granite we chose the black galaxy one with Fathima, waiting room chairs I have one quote out of three, the other two shops haven't come back, and the March duty preferences I submitted on the portal, and add one thing, I need to buy a new otoscope for the clinic, the old one's bulb keeps flickering
+    out: |
+      done "I signed the lease agreement" T1
+      done "the countertop granite we chose the black galaxy one" T19
+      note "waiting room chairs I have one quote out of three" "One quote of three in" T2
+      done "the March duty preferences I submitted" T11
+      + task "I need to buy a new otoscope for the clinic" S1 "Buy a new otoscope" notes="The old one's bulb keeps flickering"
+  - k: self_correction
+    in: hmm okay are you listening, I hope this gets saved properly this time because last time half of it went to the inbox, so, Nida's science project, the material I need to buy, chart paper and thermocol and some fevicol, let me buy it on Friday, no wait, Thursday evening, because Friday morning itself she has to take it to school, yeah Thursday
+    out: |
+      move "the material I need to buy" T21 start=T2
+  - k: appointment
+    in: Hamdan's class teacher called me in the morning, she was very worried, she says he's not able to see the board properly, he's been squinting and getting headaches in the afternoons, and Fathima also noticed he sits very close to the TV these days, so I already spoke to Dr Mathews at Aster, the paediatric ophthalmologist, and I'm taking Hamdan to him on Saturday at 10 a.m. for a full eye check
+    out: |
+      + task "I'm taking Hamdan to him on Saturday at 10 a.m. for a full eye check" S5 "Take Hamdan to Dr Mathews for an eye check" start=T1 notes="Squinting at the board and afternoon headaches"
+  - k: mixed_add_and_edit
+    in: so the NICU protocol thing, the committee meeting got postponed again because the HOD is on leave, which honestly is fine because I haven't finished the sepsis section anyway, I've written the antibiotic part but the escalation flow chart is not done, and Dr Kavya agreed to swap the Sunday night duty so that's sorted, I just need to tell the nursing station, and one more thing for the clinic, the vaccine fridge in the new building, Ramesh came and saw the place and said the socket there can't take the load, he needs to put a separate line, so the fridge shifting can only happen after that, so add a task to get the separate power line for the fridge and Ramesh will do it, I'll follow up with him on Friday
+    out: |
+      note "I've written the antibiotic part but the escalation flow chart is not done" "Antibiotic part written, escalation flow chart pending" T12
+      done "Dr Kavya agreed to swap the Sunday night duty so that's sorted" T10
+      + task "get the separate power line for the fridge and Ramesh will do it" P1 "Get a separate power line for the fridge" follow=T2 wait=PE4 blocks=T3

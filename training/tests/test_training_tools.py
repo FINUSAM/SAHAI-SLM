@@ -64,3 +64,10 @@ def test_the_held_out_share_is_stable_and_thinning_keeps_it_apart():
     assert valid_again == valid
     assert len(quarter) == round(len(train) * 0.25)
     assert {e["id"] for e in quarter} <= {e["id"] for e in train}
+
+
+def test_a_field_from_today_said_in_passing_is_a_problem():
+    case = {"k": "appointment", "in": "today was busy, the plumber comes on Monday",
+            "out": '+ task "the plumber comes on Monday" S5 "Let the plumber in" start=T1'}  # fmt: skip
+    _, problems = author.expand(case, "train_founder", "2027-01-05T09:30:00+05:30", "x-003")
+    assert any("today" in p for p in problems)

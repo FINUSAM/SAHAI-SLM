@@ -336,7 +336,7 @@ memory under 2.5 GB without the repacked copy of the weights.
 | --- | --- | --- |
 | Training data is written as short YAML cases (`data/train/src/`) over invented training trees (`data/train/trees/`), expanded and checked by the same case checker as the dev set | One format and one checker for every case; the YAML keeps the writing fast | `training/author.py`, `training/tree_outline.py` |
 | `data/sets.json` lists which trees belong to dev, training and golden; a test refuses a tree in two sets or a training input equal to a dev or golden input | Keeps training data out of every score | `training/tests/test_sets.py` |
-| A training example's request is built by real retrieval; an item retrieval misses is added to the candidates | The model learns from what it will really see; a miss would otherwise teach a wrong answer. Retrieval found every needed item in 905 of 922 cases; the misses were all streams | `training/build_examples.py` |
+| A training example's request is built by real retrieval; an item retrieval misses is added to the candidates | The model learns from what it will really see; a miss would otherwise teach a wrong answer. Retrieval found every needed item in 946 of 964 cases; the misses were all streams | `training/build_examples.py` |
 | The placer option `tuned:` runs a fine-tuned GGUF with the short prompt; `make eval-tuned` scores it | To compare a fine-tuned model with the M2 baseline on the same dev cases | `modules/placer/llamacpp.py`, `eval/run_eval.py` |
 
 ### Rules module: time phrases added

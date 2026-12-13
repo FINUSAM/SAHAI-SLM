@@ -1,0 +1,41 @@
+tree: train_builder
+now: "2027-05-12T07:40:00+04:00"
+cases:
+  - k: reschedule
+    in: the facade guys from the subcontractor were supposed to finish the north side this week but the crane was down for maintenance and then we had that sandstorm on Monday, so basically nothing moved on the facade, the facade sealant inspection let's move it to the 25th at 9, Kapur sir already knows, he was not happy but what can we do, the weather is not in our hands
+    out: |
+      move "the facade sealant inspection let's move it to the 25th at 9" T4 start=T2
+  - k: mark_done
+    in: Rajiv called again yesterday asking about the money, he says the workers' salaries are pending and the steel price went up again this month, honestly I don't like how he keeps pushing every time but anyway the third instalment I transferred last night, so that's done, I just hope he actually uses it for the house and not for his other site in Thalassery
+    out: |
+      done "the third instalment I transferred last night" T9
+  - k: brain_dump_one_project
+    in: solar for the Kannur house, I've been reading about it, KSEB has that net metering scheme and with the AC and everything the bill will be huge otherwise, and our roof is flat so we have space for maybe 5 kilowatt, so I need to get quotes from two or three solar installers in Kannur, check the KSEB subsidy rules, and ask Rajeev to leave conduit space on the roof before the slab is cast
+    out: |
+      + project "solar for the Kannur house" D2 "Solar panels for the Kannur house" outcome="Solar panels are installed on the Kannur house roof" notes="KSEB net metering; flat roof with space for about 5 kW; bill would be huge with the AC"
+      + task "get quotes from two or three solar installers in Kannur" #1 "Get quotes from solar installers in Kannur"
+      + task "check the KSEB subsidy rules" #1 "Check the KSEB subsidy rules"
+      + task "ask Rajeev to leave conduit space on the roof before the slab is cast" #1 "Ask Rajeev to leave conduit space on the roof"
+  - k: mark_done
+    in: morning update before I go to site, the timesheets approved last night, site access cards renewed for everyone including the new MEP guys, snag list on level 12 maybe 70 percent closed, the rest are mostly paint touch ups, DEWA bill paid through the app, and the tile samples photos Lubna sent from Kannur so that one is done
+    out: |
+      done "the timesheets approved last night" T5
+      done "site access cards renewed for everyone" T7
+      note "snag list on level 12 maybe 70 percent closed" "About 70% closed, mostly paint touch-ups left" T1
+      done "DEWA bill paid" T17
+      done "the tile samples photos Lubna sent from Kannur" ST1
+  - k: self_correction
+    in: okay listen I'm in the car so just catch this, the villa review, the beam calculations, I'll check them on Friday, no Saturday, Friday is Jumuah and then lunch with Lubna's family, so Saturday at 10 a.m. I'll sit with the calculations, and please don't put it in some random place like last time
+    out: |
+      move "Saturday at 10 a.m. I'll sit with the calculations" T19 start=T4
+  - k: deadline
+    in: Inaya's school sent a circular, they're doing a trip to the Dubai Frame next Thursday and they need the permission slip signed plus 75 dirhams in an envelope, she'll need a packed lunch and a cap because it will be really hot but Lubna will handle that part, the permission slip has to be back by Monday otherwise she can't go
+    out: |
+      move "the permission slip has to be back by Monday" T15 due=T2
+  - k: mixed_add_and_edit
+    in: long day on site, the facade sealant inspection we did this morning itself with Engineer Suresh, there were some gaps on the north side but it's minor, and the snag list on level 12 is maybe 70 percent closed, the rest is mostly painting touch ups, then Rajiv called from Kannur, he says the electrical layout needs my approval by Saturday otherwise the wiring team will go to another site, so make that a deadline, and Lubna reminded me that the Ejari renewal is coming, the landlord wants to increase the rent so I need to talk to him before signing, add that under the Ejari, honestly my back is killing me from all the stairs today, the lift on the site is still not working
+    out: |
+      done "the facade sealant inspection we did this morning itself" T4
+      note "the snag list on level 12 is maybe 70 percent closed, the rest is mostly painting touch ups" "About 70% closed, painting touch-ups left" T1
+      move "the electrical layout needs my approval by Saturday" T8 due=T1
+      + subtask "the landlord wants to increase the rent so I need to talk to him before signing" T16 "Talk to the landlord about the rent increase"

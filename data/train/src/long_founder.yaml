@@ -1,0 +1,41 @@
+tree: train_founder
+now: "2027-01-05T09:30:00+05:30"
+cases:
+  - k: reschedule
+    in: so the car loan thing yeah I was supposed to get the foreclosure letter this week but the bank guy said their system was down and then I had back to back meetings for Nexora, the migration stuff and all that, so I could not go at all, I'll go to the bank on Friday and get the foreclosure letter, hopefully they don't make me wait again because last time it took like two hours just for one signature and the manager was not even there, so yeah that's the update on that
+    out: |
+      move "I'll go to the bank on Friday and get the foreclosure letter" T36 start=T1
+  - k: mark_done
+    in: okay so the CA was asking a lot of doubts about the input credit on the AWS invoices, he said half of them don't have our GST number on them and we might lose the credit, so I spent the whole evening digging through old mails and downloading invoices from the console, really boring stuff, but anyway the GST return is filed now so that's off my head, I think next month also we'll have the same headache unless someone fixes the billing address in AWS
+    out: |
+      done "the GST return is filed now" T21
+  - k: brain_dump_one_project
+    in: for loom yo I've been thinking we need a referral program, because most of our pilot shops actually came through word of mouth, like the Kakkanad shop told two others on their own, so if we give one month free for every shop they bring it might really work, and the cost is low because our server cost per shop is like 200 rupees a month, so first I need to work out the reward rules, then build the referral code screen in the app, and then tell the pilot shops about it, I want it live by the end of February
+    out: |
+      + project "we need a referral program" D2 "Referral programme for Lumio" outcome="The referral programme is live for the pilot shops" due=T1 notes="Most pilot shops came by word of mouth; one month free per shop referred; server cost about 200 rupees a shop a month"
+      + task "work out the reward rules" #1 "Work out the reward rules"
+      + task "build the referral code screen in the app" #1 "Build the referral code screen"
+      + task "tell the pilot shops about it" #1 "Tell the pilot shops about the referrals"
+  - k: mark_done
+    in: okay quick update on everything before I forget, the traction slide is updated with the December numbers, I visited Bhavans school with Hiba it was nice actually, the SIP increase I've done for one fund the other two are still pending because the app was asking for some KYC thing, the onboarding mails Rizwan is still writing them, and the badminton court booking move it to Saturday because Sunday the court is full, that's it for now
+    out: |
+      done "the traction slide is updated" T17
+      done "I visited Bhavans school" T24
+      note "the SIP increase I've done for one fund the other two are still pending" "Done for one fund, two pending" T38
+      move "the badminton court booking move it to Saturday" T40 start=T1
+  - k: self_correction
+    in: okay so I don't know if you'll get this right but let me try, the water purifier, no not the purifier, the AC, the AC in the bedroom is making a weird noise since last week and it's not cooling properly, so I need to call the service guy, maybe tomorrow at 10, I mean tomorrow at 11 because at 10 I have the standup with the team, yeah so that's it, put it wherever the house stuff goes
+    out: |
+      + task "I need to call the service guy" S5 "Call the AC service guy" context=calls start=T2
+  - k: appointment
+    in: so Umma's cataract surgery, the doctor at Lotus finally got back and said they have a slot next month, but first they want us to come for the pre-op check, they said bring all the old reports and the list of medicines she's taking and she should not eat anything after midnight the day before, so the pre-op check is on Thursday at 9 a.m., Shabeer can't come because of his office so I'll take her myself
+    out: |
+      + task "the pre-op check is on Thursday at 9 a.m." P6 "Take Umma for the pre-op check" start=T1 notes="Bring old reports and the medicine list; no food after midnight the day before"
+  - k: mixed_add_and_edit
+    in: okay so today was honestly a mess from the morning itself, the staging cluster went down around nine and the whole team was firefighting till lunch, so the failover test on staging obviously did not happen, we'll do it on Thursday once Anees confirms the replicas are healthy, and the runbook is maybe half written, I have the rollback part done but the cutover steps are still pending, and the on-call rota thing I'm handing to Priya fully now, she knows everyone's leave better than me, I'll check with her on Monday, then on the Lumio side Shabeer looked at the pitch deck and said the market slide is weak but overall fine, so his feedback is done, and remind me tomorrow at 8 to pay the Act broadband bill because the connection keeps dropping and I don't want them to cut it
+    out: |
+      move "the failover test on staging obviously did not happen, we'll do it on Thursday" T3 due=T2
+      note "the runbook is maybe half written, I have the rollback part done but the cutover steps are still pending" "Rollback part done, cutover steps pending" T1
+      hand "the on-call rota thing I'm handing to Priya" T7 to=PE3 follow=T3
+      done "Shabeer looked at the pitch deck" T18
+      move "remind me tomorrow at 8 to pay the Act broadband bill" T35 remind=T4

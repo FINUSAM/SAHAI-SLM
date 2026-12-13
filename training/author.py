@@ -89,6 +89,16 @@ def expand(case: dict, tree: str, default_now: str, case_id: str) -> tuple[dict,
         for i in shown.items
         if i.ref not in left
     ]
+    # Decision rule 7: "today" alone sets no field. A field holding it is nearly always a label
+    # off by one, because "today" said in passing ("today was a mess") takes T1.
+    today = {h.value for h in hints.dates if h.text.lower() == "today"}
+    from_today = today | {f"{v}T09:00" for v in today}  # with the reminder default added
+    problems += [
+        f"{i.ref}: {field} comes from \"today\" said alone (rule 7); is the T label off by one?"
+        for i in checked.proposal.items
+        for field in ("due", "remind_at", "starts_at", "follow_up_at", "defer_until")
+        if getattr(i, field) in from_today
+    ]
     # The validator drops a context the rules module did not offer, without a flag; a written
     # context that disappears is the author's mistake.
     kept = {i.ref: i.context for i in checked.proposal.items}

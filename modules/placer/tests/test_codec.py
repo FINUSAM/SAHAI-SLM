@@ -97,3 +97,16 @@ def test_encode_gives_back_the_raw_form():
     proposal = decode(raw, LABELS)
     proposal.items[0].remind_at = "2026-12-14T09:00"  # as the validator leaves it
     assert encode(proposal, LABELS) == raw
+
+
+def test_encode_prefers_the_date_said_with_its_time():
+    hints = Hints(dates=[DateHint("Saturday", "2026-12-12"),
+                         DateHint("Saturday at 10 a.m.", "2026-12-12T10:00")],
+                  repeats=[], names=[], contexts=[])  # fmt: skip
+    labels = make_labels(CANDIDATES, hints, seed="any text")
+    raw = {"intent": "capture", "count": 1, "items": [
+        {"ref": "new_1", "action": "create", "type": "task", "source_span": "pay rent",
+         "parent": label_of("S1"), "title": "Pay rent", "bucket": "calendar",
+         "suggested": False, "starts_at": "T2"},
+    ], "clarifications": [], "new_people": []}  # fmt: skip
+    assert encode(decode(raw, labels), labels) == raw
