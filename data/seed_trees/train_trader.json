@@ -1,0 +1,468 @@
+{
+ "name": "train_trader",
+ "description": "Invented user for training only. Runs a spice export business from Kochi with his brother, a retail shop, and is preparing for Hajj with his parents.",
+ "tz": "Asia/Kolkata",
+ "nodes": [
+  {
+   "id": "D1",
+   "type": "domain",
+   "parent_id": null,
+   "title": "Exports",
+   "status": "open",
+   "aliases": [
+    "export business",
+    "export side"
+   ]
+  },
+  {
+   "id": "P1",
+   "type": "project",
+   "parent_id": "D1",
+   "title": "Dubai shipment for March",
+   "status": "open",
+   "aliases": [
+    "Dubai order",
+    "March shipment"
+   ],
+   "outcome": "The cardamom container is shipped and paid for",
+   "due": "2027-03-25",
+   "gtd_bucket": "project"
+  },
+  {
+   "id": "T1",
+   "type": "task",
+   "parent_id": "P1",
+   "title": "Get the phytosanitary certificate",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T2",
+   "type": "task",
+   "parent_id": "P1",
+   "title": "Book the container with Mr Thomas",
+   "status": "open",
+   "gtd_bucket": "waiting_for",
+   "waiting_on": "PE2"
+  },
+  {
+   "id": "T3",
+   "type": "task",
+   "parent_id": "P1",
+   "title": "Send the proforma invoice to Al Rashid",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T4",
+   "type": "task",
+   "parent_id": "P1",
+   "title": "Arrange the fumigation",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "P2",
+   "type": "project",
+   "parent_id": "D1",
+   "title": "Spices Board registration renewal",
+   "status": "open",
+   "aliases": [
+    "spice board renewal",
+    "RCMC renewal"
+   ],
+   "outcome": "The RCMC is renewed for three years",
+   "due": "2027-04-15",
+   "gtd_bucket": "project"
+  },
+  {
+   "id": "T5",
+   "type": "task",
+   "parent_id": "P2",
+   "title": "Collect the audited balance sheet",
+   "status": "open",
+   "gtd_bucket": "waiting_for",
+   "waiting_on": "PE6"
+  },
+  {
+   "id": "T6",
+   "type": "task",
+   "parent_id": "P2",
+   "title": "Fill the online renewal form",
+   "status": "open",
+   "context": "computer",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "S1",
+   "type": "stream",
+   "parent_id": "D1",
+   "title": "Buyers",
+   "status": "open"
+  },
+  {
+   "id": "T7",
+   "type": "task",
+   "parent_id": "S1",
+   "title": "Follow up with the Muscat buyer about samples",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T8",
+   "type": "task",
+   "parent_id": "S1",
+   "title": "Send the new price list to Basheer",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "D2",
+   "type": "domain",
+   "parent_id": null,
+   "title": "Shop",
+   "status": "open",
+   "aliases": [
+    "the shop",
+    "Malabar Spices shop",
+    "retail"
+   ]
+  },
+  {
+   "id": "S2",
+   "type": "stream",
+   "parent_id": "D2",
+   "title": "Shop running",
+   "status": "open"
+  },
+  {
+   "id": "T9",
+   "type": "task",
+   "parent_id": "S2",
+   "title": "Restock the pepper shelf",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T10",
+   "type": "task",
+   "parent_id": "S2",
+   "title": "Pay Salim's salary",
+   "status": "open",
+   "repeat": "FREQ=MONTHLY;BYMONTHDAY=5",
+   "due": "2027-09-05",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T11",
+   "type": "task",
+   "parent_id": "S2",
+   "title": "Fix the billing machine printer",
+   "status": "open",
+   "gtd_bucket": "waiting_for",
+   "waiting_on": "PE4"
+  },
+  {
+   "id": "T12",
+   "type": "task",
+   "parent_id": "S2",
+   "title": "Count the cash drawer",
+   "status": "open",
+   "repeat": "FREQ=DAILY",
+   "due": "2027-08-20T21:00",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "P3",
+   "type": "project",
+   "parent_id": "D2",
+   "title": "Onam sale",
+   "status": "open",
+   "aliases": [
+    "Onam offer"
+   ],
+   "outcome": "The Onam gift boxes are sold out",
+   "due": "2027-09-10",
+   "gtd_bucket": "project"
+  },
+  {
+   "id": "T13",
+   "type": "task",
+   "parent_id": "P3",
+   "title": "Design the gift box label",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T14",
+   "type": "task",
+   "parent_id": "P3",
+   "title": "Order two hundred gift boxes",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "D3",
+   "type": "domain",
+   "parent_id": null,
+   "title": "Hajj",
+   "status": "open",
+   "aliases": [
+    "Hajj trip",
+    "Haj"
+   ]
+  },
+  {
+   "id": "P4",
+   "type": "project",
+   "parent_id": "D3",
+   "title": "Hajj with Uppa and Umma",
+   "status": "open",
+   "aliases": [
+    "Haj with parents",
+    "the Hajj trip"
+   ],
+   "outcome": "All three of us are back home after Hajj",
+   "due": "2028-06-30",
+   "gtd_bucket": "project"
+  },
+  {
+   "id": "T15",
+   "type": "task",
+   "parent_id": "P4",
+   "title": "Submit the passports to Haji Musthafa",
+   "status": "open",
+   "gtd_bucket": "waiting_for",
+   "waiting_on": "PE5"
+  },
+  {
+   "id": "T16",
+   "type": "task",
+   "parent_id": "P4",
+   "title": "Get the meningitis vaccines",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T17",
+   "type": "task",
+   "parent_id": "P4",
+   "title": "Pay the second instalment",
+   "status": "open",
+   "due": "2027-10-01",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T18",
+   "type": "task",
+   "parent_id": "P4",
+   "title": "Buy the ihram clothes",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "D4",
+   "type": "domain",
+   "parent_id": null,
+   "title": "Accounts",
+   "status": "open",
+   "aliases": [
+    "accounts",
+    "money"
+   ]
+  },
+  {
+   "id": "S3",
+   "type": "stream",
+   "parent_id": "D4",
+   "title": "Tax and filings",
+   "status": "open"
+  },
+  {
+   "id": "T19",
+   "type": "task",
+   "parent_id": "S3",
+   "title": "File the GST return",
+   "status": "open",
+   "repeat": "FREQ=MONTHLY;BYMONTHDAY=20",
+   "due": "2027-08-20",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T20",
+   "type": "task",
+   "parent_id": "S3",
+   "title": "Send the bank statements to CA Jayan",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T21",
+   "type": "task",
+   "parent_id": "S3",
+   "title": "Pay the advance tax",
+   "status": "open",
+   "due": "2027-09-15",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "S4",
+   "type": "stream",
+   "parent_id": "D4",
+   "title": "Loans",
+   "status": "open"
+  },
+  {
+   "id": "T22",
+   "type": "task",
+   "parent_id": "S4",
+   "title": "Pay the godown loan EMI",
+   "status": "open",
+   "repeat": "FREQ=MONTHLY;BYMONTHDAY=7",
+   "due": "2027-09-07",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "D5",
+   "type": "domain",
+   "parent_id": null,
+   "title": "Family",
+   "status": "open"
+  },
+  {
+   "id": "S5",
+   "type": "stream",
+   "parent_id": "D5",
+   "title": "Home",
+   "status": "open"
+  },
+  {
+   "id": "T23",
+   "type": "task",
+   "parent_id": "S5",
+   "title": "Renew Uppa's health insurance",
+   "status": "open",
+   "due": "2027-09-30",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T24",
+   "type": "task",
+   "parent_id": "S5",
+   "title": "Book the AC service",
+   "status": "open",
+   "context": "calls",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "IN",
+   "type": "inbox",
+   "parent_id": null,
+   "title": "Inbox",
+   "status": "open"
+  },
+  {
+   "id": "T25",
+   "type": "task",
+   "parent_id": "IN",
+   "title": "Check the new courier rates",
+   "status": "open",
+   "gtd_bucket": "inbox"
+  }
+ ],
+ "people": [
+  {
+   "id": "PE1",
+   "name": "Basheer",
+   "aliases": [
+    "Bashir",
+    "Basher"
+   ],
+   "domain_id": "D1"
+  },
+  {
+   "id": "PE2",
+   "name": "Mr Thomas",
+   "aliases": [
+    "Thomas sir",
+    "Tomas"
+   ],
+   "domain_id": "D1"
+  },
+  {
+   "id": "PE3",
+   "name": "Salim",
+   "aliases": [
+    "Saleem",
+    "Salem"
+   ],
+   "domain_id": "D2"
+  },
+  {
+   "id": "PE4",
+   "name": "Ajmal",
+   "aliases": [
+    "Ajmel",
+    "Ajmal bhai"
+   ],
+   "domain_id": "D2"
+  },
+  {
+   "id": "PE5",
+   "name": "Haji Musthafa",
+   "aliases": [
+    "Mustafa Haji",
+    "Musthafa"
+   ],
+   "domain_id": "D3"
+  },
+  {
+   "id": "PE6",
+   "name": "CA Jayan",
+   "aliases": [
+    "Jayan",
+    "the CA"
+   ],
+   "domain_id": "D4"
+  }
+ ],
+ "contexts": [
+  {
+   "name": "calls",
+   "aliases": [
+    "call",
+    "phone",
+    "ring"
+   ]
+  },
+  {
+   "name": "computer",
+   "aliases": [
+    "email",
+    "online"
+   ]
+  },
+  {
+   "name": "errands",
+   "aliases": [
+    "pick up",
+    "drop off",
+    "shopping"
+   ]
+  },
+  {
+   "name": "home",
+   "aliases": [
+    "at home",
+    "reach home"
+   ]
+  },
+  {
+   "name": "office",
+   "aliases": [
+    "at the office",
+    "in the office"
+   ]
+  }
+ ]
+}

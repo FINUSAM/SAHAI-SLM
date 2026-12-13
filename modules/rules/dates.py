@@ -8,6 +8,8 @@ What is understood:
   today, tonight, tomorrow, the day after tomorrow
   a weekday ("Monday", "next Monday", "this Monday", "coming Monday"): the first one after today
   a month and day ("January 25", "25 January", "25th of January"): the next one from today
+  a day of the month alone ("the 20th", "by 22nd", "12th morning"): the next one from today.
+    It needs the "st/nd/rd/th" and must end the phrase, so "the 2nd floor" is not a date
   the end of the month, the end of January, the end of the week
   in 3 days, in 2 weeks
   any of the above followed by "at 11", "at 4 p.m.", "at 10:30", "at noon"
@@ -51,6 +53,11 @@ _DAY_PATTERNS = [
         rf"\b(?:the\s+)?end\s+of\s+"
         rf"(?:(the\s+month|this\s+month|the\s+week|this\s+week)|({_MON}))\b", re.I)),
     ("in_n", re.compile(rf"\bin\s+{_NUM}\s+(days?|weeks?)\b", re.I)),
+    ("day_alone", re.compile(
+        r"\b(?:(?:on|by|before|till|until|from|the)\s+)*(?P<phrase>(?:the\s+)?"
+        r"(\d{1,2})(?:st|nd|rd|th))\b(?=\s*(?:$|[.,;:!?]|(?:morning|evening|night|afternoon"
+        r"|at|of\s+this\s+month|itself|and|or|so|but|because|not|instead|then|please|i|we)\b))",
+        re.I)),
 ]  # fmt: skip
 
 
@@ -77,7 +84,8 @@ def find_dates(text: str, today: date) -> list[Found]:
                 if clock:
                     end = at.end()
             value = day.isoformat() + (f"T{clock}" if clock else "")
-            found.append(Found(m.start(), end, value))
+            start = m.start("phrase") if "phrase" in pattern.groupindex else m.start()
+            found.append(Found(start, end, value))
     for m in _TIME_ALONE.finditer(text):
         at, noon, hour, minute, meridiem = m.groups()
         clock = _clock(noon, hour, minute, meridiem, after_at=bool(at))
@@ -111,6 +119,8 @@ def _resolve_day(kind: str, m: re.Match, today: date) -> date | None:
         if "week" in m.group(1).lower():
             return today + timedelta(days=(6 - today.weekday()))  # Sunday
         return date(today.year, today.month, calendar.monthrange(today.year, today.month)[1])
+    if kind == "day_alone":
+        return _next_day_of_month(today, int(m.group(2)))
     if kind == "in_n":
         count = _number(m.group(1))
         days = count * (7 if m.group(2).lower().startswith("week") else 1)
@@ -124,6 +134,16 @@ def _next_month_day(today: date, month: int, day: int) -> date | None:
             candidate = date(year, month, day)
             if candidate >= today:
                 return candidate
+    return None
+
+
+def _next_day_of_month(today: date, day: int) -> date | None:
+    """The first date on or after today that falls on this day of the month."""
+    year, month = today.year, today.month
+    for _ in range(3):  # the 31st may skip a short month
+        if day <= calendar.monthrange(year, month)[1] and date(year, month, day) >= today:
+            return date(year, month, day)
+        year, month = (year + 1, 1) if month == 12 else (year, month + 1)
     return None
 
 

@@ -1,0 +1,33 @@
+name: train_student
+tz: Asia/Kolkata
+description: Invented user for training only. A final-year computer science student in Thrissur who does freelance design and plays for the college football team. A small tree.
+people:
+  Arjun ~ Arjunan @College
+  Nihal ~ Nehal, Nihaal @College
+  Sneha ~ Snaha @Freelance
+  Coach Vinod ~ Vinod sir, coach @Football
+tree:
+D College ~ GEC, college work
+  P Final year project ~ main project, final project ; outcome=The project is demoed and the report is submitted ; due=2027-04-20
+    T Finish the dataset cleaning
+    T Write chapter 3 of the report
+    T Book the lab for the demo ; waiting=Arjun
+  S Semester ~ sem, this semester
+    T Submit the compiler design assignment ; due=2026-09-12
+    T Pay the exam fees ; due=2026-09-20
+D Placements ~ placement, placement prep
+  S Placement prep
+    T Do two LeetCode problems ; repeat=FREQ=DAILY ; due=2026-09-01
+    T Update the resume with the internship
+    T Practise aptitude tests
+D Freelance ~ freelance design, design work
+  P Logo for Sneha's bakery ~ Sneha bakery logo, bakery logo ; outcome=Sneha approves the final logo files ; due=2026-09-25
+    T Send three logo drafts
+    T Get the feedback from Sneha ; waiting=Sneha
+D Personal
+  S Football ~ college team, footy
+    T Buy new studs ; context=errands
+    T Morning practice ; repeat=FREQ=WEEKLY;BYDAY=TU,TH,SA ; due=2026-09-01T06:30
+  S Home stuff
+    T Recharge the phone
+INBOX

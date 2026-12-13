@@ -1,0 +1,56 @@
+name: train_doctor
+tz: Asia/Kolkata
+description: Invented user for training only. A paediatrician in Kozhikode with a clinic, hospital duty, a research paper and two kids.
+people:
+  Sister Leena ~ Leena sister, Lena @Clinic
+  Dr Ashraf ~ Ashraf sir, Doctor Asraf @Research
+  Fathima ~ Fatima @Home
+  Ramesh ~ Ramesh electrician @Home
+  Dr Kavya ~ Kavya @Hospital
+tree:
+D Clinic ~ my clinic, Little Steps clinic
+  P Move the clinic to the new building ~ clinic shifting, new building ; outcome=Patients are seen in the new building ; due=2027-04-30
+    T Sign the lease agreement
+    T Get quotes for the waiting room chairs
+    T Shift the vaccine fridge ; waiting=Ramesh
+  S Clinic admin
+    T Restock the vaccine fridge ; repeat=FREQ=WEEKLY;BYDAY=MO ; due=2027-03-15
+    T Pay Sister Leena's salary ; repeat=FREQ=MONTHLY;BYMONTHDAY=1 ; due=2027-04-01
+    T Renew the biomedical waste contract ; due=2027-03-31
+    T Update the Google listing timings
+  S Patients follow-up
+    T Call back baby Irfan's mother ; context=calls
+    T Send the growth chart to the Nair family
+D Hospital ~ Baby Memorial, BMH
+  S Duty roster
+    T Swap the Sunday night duty with Dr Kavya
+    T Submit the March duty preferences ; due=2027-03-12
+  P NICU protocol update ~ NICU protocol, nick you protocol ; outcome=The new sepsis protocol is approved by the committee ; due=2027-05-15
+    T Draft the sepsis section
+    T Circulate the draft to the nurses
+D Research ~ the paper, research paper
+  P Neonatal jaundice paper ~ jaundice paper, the paper ; outcome=The paper is submitted to the Indian Pediatrics journal ; due=2027-06-30
+    T Clean the data sheet
+    T Run the statistics with Dr Ashraf ; waiting=Dr Ashraf
+    T Write the discussion section
+    T Check the references
+  S Conferences
+    T Register for the PEDICON conference ; due=2027-04-10
+D Home
+  P Kitchen renovation ~ kitchen work ; outcome=The new kitchen is in use ; due=2027-05-31
+    T Choose the countertop granite
+    T Pay the carpenter advance
+  S Kids
+    T Buy Nida's science project material ; context=errands
+    T Pay Hamdan's school fees ; repeat=FREQ=MONTHLY;INTERVAL=3 ; due=2027-04-05
+    T Attend the PTA meeting ; starts=2027-03-20T10:00
+  S Household
+    T Service the car ; repeat=FREQ=MONTHLY;INTERVAL=6 ; from=completion ; due=2027-05-01
+    T Renew the car insurance ; due=2027-04-18
+    T Fix the inverter battery ; waiting=Ramesh
+D Self
+  S Learning
+    T Finish the PALS refresher course
+    T Read the new IAP guidelines
+INBOX
+  T Reply to the WhatsApp group about the reunion

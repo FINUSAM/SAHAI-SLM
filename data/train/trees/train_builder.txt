@@ -1,0 +1,49 @@
+name: train_builder
+tz: Asia/Dubai
+description: Invented user for training only. A civil engineer working in Dubai who is building a house back home in Kannur, with kids in school and a side consultancy.
+people:
+  Rajeev ~ Rajiv, Rajeev contractor @House build
+  Engineer Suresh ~ Suresh, Suresh engineer @Site work
+  Lubna ~ Lubina @Family
+  Mr Kapoor ~ Kapur, Mr Kapur @Site work
+  Nasar ~ Nazar, Naser @House build
+tree:
+D Site work ~ office, the site, Al Barsha site
+  P Al Barsha tower handover ~ tower handover, Barsha handover ; outcome=The client signs the handover certificate ; due=2027-07-31
+    T Close the snag list on level 12
+    T Get the fire NOC ; waiting=Mr Kapoor
+    T Submit the as-built drawings
+    T Inspect the facade sealant ; starts=2027-05-18T09:00
+  S Site admin
+    T Approve the weekly timesheets ; repeat=FREQ=WEEKLY;BYDAY=TH ; due=2027-05-13
+    T Send the progress report to Mr Kapoor ; repeat=FREQ=MONTHLY;BYMONTHDAY=28 ; due=2027-05-28
+    T Renew the site access cards
+D House build ~ the house, Kannur house, new house
+  P Kannur house construction ~ house construction, the house work ; outcome=We move into the house in Kannur ; due=2028-03-31
+    T Approve the electrical layout ; waiting=Rajeev
+    T Send the third instalment to Rajeev
+    T Choose the floor tiles
+      ST Get the tile samples photographed
+      ST Compare the Kajaria and Somany prices
+    T Get the water connection application done ; waiting=Nasar
+  S House paperwork
+    T Pay the building tax ; due=2027-06-30
+    T Keep the stamp paper copies safe
+D Family
+  S Kids school ~ school stuff
+    T Pay Rayan's term fees ; repeat=FREQ=MONTHLY;INTERVAL=3 ; due=2027-06-01
+    T Sign Inaya's permission slip
+  S Home Dubai
+    T Renew the Ejari ; due=2027-08-15
+    T Pay the DEWA bill ; repeat=FREQ=MONTHLY;BYMONTHDAY=15 ; due=2027-05-15
+    T Service the car at Al Futtaim ; repeat=FREQ=MONTHLY;INTERVAL=6 ; from=completion ; due=2027-07-01
+D Consultancy ~ side work, consulting
+  P Villa structural review for Mr Kapoor's friend ~ villa review ; outcome=The review report is delivered and paid ; due=2027-06-10
+    T Check the beam calculations
+    T Send the invoice
+D Health
+  S Health
+    T Book the dentist ; context=calls
+    T Walk 8000 steps ; repeat=FREQ=DAILY ; due=2027-05-12
+INBOX
+  T Look up flights for the summer holidays

@@ -1,0 +1,6 @@
+{
+  "_about": "Which seed trees each case set may use. A tree is in one set only, so nothing a training case says about a tree can leak into a development or golden score.",
+  "dev": ["demo_tree", "empty_tree", "shop_owner_tree", "busy_tree"],
+  "train": ["train_founder", "train_doctor", "train_teacher", "train_trader", "train_student", "train_builder"],
+  "golden": []
+}

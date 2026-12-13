@@ -1,0 +1,306 @@
+{
+ "name": "train_student",
+ "description": "Invented user for training only. A final-year computer science student in Thrissur who does freelance design and plays for the college football team. A small tree.",
+ "tz": "Asia/Kolkata",
+ "nodes": [
+  {
+   "id": "D1",
+   "type": "domain",
+   "parent_id": null,
+   "title": "College",
+   "status": "open",
+   "aliases": [
+    "GEC",
+    "college work"
+   ]
+  },
+  {
+   "id": "P1",
+   "type": "project",
+   "parent_id": "D1",
+   "title": "Final year project",
+   "status": "open",
+   "aliases": [
+    "main project",
+    "final project"
+   ],
+   "outcome": "The project is demoed and the report is submitted",
+   "due": "2027-04-20",
+   "gtd_bucket": "project"
+  },
+  {
+   "id": "T1",
+   "type": "task",
+   "parent_id": "P1",
+   "title": "Finish the dataset cleaning",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T2",
+   "type": "task",
+   "parent_id": "P1",
+   "title": "Write chapter 3 of the report",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T3",
+   "type": "task",
+   "parent_id": "P1",
+   "title": "Book the lab for the demo",
+   "status": "open",
+   "gtd_bucket": "waiting_for",
+   "waiting_on": "PE1"
+  },
+  {
+   "id": "S1",
+   "type": "stream",
+   "parent_id": "D1",
+   "title": "Semester",
+   "status": "open",
+   "aliases": [
+    "sem",
+    "this semester"
+   ]
+  },
+  {
+   "id": "T4",
+   "type": "task",
+   "parent_id": "S1",
+   "title": "Submit the compiler design assignment",
+   "status": "open",
+   "due": "2026-09-12",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T5",
+   "type": "task",
+   "parent_id": "S1",
+   "title": "Pay the exam fees",
+   "status": "open",
+   "due": "2026-09-20",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "D2",
+   "type": "domain",
+   "parent_id": null,
+   "title": "Placements",
+   "status": "open",
+   "aliases": [
+    "placement",
+    "placement prep"
+   ]
+  },
+  {
+   "id": "S2",
+   "type": "stream",
+   "parent_id": "D2",
+   "title": "Placement prep",
+   "status": "open"
+  },
+  {
+   "id": "T6",
+   "type": "task",
+   "parent_id": "S2",
+   "title": "Do two LeetCode problems",
+   "status": "open",
+   "repeat": "FREQ=DAILY",
+   "due": "2026-09-01",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T7",
+   "type": "task",
+   "parent_id": "S2",
+   "title": "Update the resume with the internship",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T8",
+   "type": "task",
+   "parent_id": "S2",
+   "title": "Practise aptitude tests",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "D3",
+   "type": "domain",
+   "parent_id": null,
+   "title": "Freelance",
+   "status": "open",
+   "aliases": [
+    "freelance design",
+    "design work"
+   ]
+  },
+  {
+   "id": "P2",
+   "type": "project",
+   "parent_id": "D3",
+   "title": "Logo for Sneha's bakery",
+   "status": "open",
+   "aliases": [
+    "Sneha bakery logo",
+    "bakery logo"
+   ],
+   "outcome": "Sneha approves the final logo files",
+   "due": "2026-09-25",
+   "gtd_bucket": "project"
+  },
+  {
+   "id": "T9",
+   "type": "task",
+   "parent_id": "P2",
+   "title": "Send three logo drafts",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T10",
+   "type": "task",
+   "parent_id": "P2",
+   "title": "Get the feedback from Sneha",
+   "status": "open",
+   "gtd_bucket": "waiting_for",
+   "waiting_on": "PE3"
+  },
+  {
+   "id": "D4",
+   "type": "domain",
+   "parent_id": null,
+   "title": "Personal",
+   "status": "open"
+  },
+  {
+   "id": "S3",
+   "type": "stream",
+   "parent_id": "D4",
+   "title": "Football",
+   "status": "open",
+   "aliases": [
+    "college team",
+    "footy"
+   ]
+  },
+  {
+   "id": "T11",
+   "type": "task",
+   "parent_id": "S3",
+   "title": "Buy new studs",
+   "status": "open",
+   "context": "errands",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T12",
+   "type": "task",
+   "parent_id": "S3",
+   "title": "Morning practice",
+   "status": "open",
+   "repeat": "FREQ=WEEKLY;BYDAY=TU,TH,SA",
+   "due": "2026-09-01T06:30",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "S4",
+   "type": "stream",
+   "parent_id": "D4",
+   "title": "Home stuff",
+   "status": "open"
+  },
+  {
+   "id": "T13",
+   "type": "task",
+   "parent_id": "S4",
+   "title": "Recharge the phone",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "IN",
+   "type": "inbox",
+   "parent_id": null,
+   "title": "Inbox",
+   "status": "open"
+  }
+ ],
+ "people": [
+  {
+   "id": "PE1",
+   "name": "Arjun",
+   "aliases": [
+    "Arjunan"
+   ],
+   "domain_id": "D1"
+  },
+  {
+   "id": "PE2",
+   "name": "Nihal",
+   "aliases": [
+    "Nehal",
+    "Nihaal"
+   ],
+   "domain_id": "D1"
+  },
+  {
+   "id": "PE3",
+   "name": "Sneha",
+   "aliases": [
+    "Snaha"
+   ],
+   "domain_id": "D3"
+  },
+  {
+   "id": "PE4",
+   "name": "Coach Vinod",
+   "aliases": [
+    "Vinod sir",
+    "coach"
+   ],
+   "domain_id": "S3"
+  }
+ ],
+ "contexts": [
+  {
+   "name": "calls",
+   "aliases": [
+    "call",
+    "phone",
+    "ring"
+   ]
+  },
+  {
+   "name": "computer",
+   "aliases": [
+    "email",
+    "online"
+   ]
+  },
+  {
+   "name": "errands",
+   "aliases": [
+    "pick up",
+    "drop off",
+    "shopping"
+   ]
+  },
+  {
+   "name": "home",
+   "aliases": [
+    "at home",
+    "reach home"
+   ]
+  },
+  {
+   "name": "office",
+   "aliases": [
+    "at the office",
+    "in the office"
+   ]
+  }
+ ]
+}

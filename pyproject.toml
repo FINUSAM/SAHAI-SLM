@@ -30,7 +30,7 @@ python-preference = "only-managed"
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
-testpaths = ["core", "modules", "apps", "eval"]
+testpaths = ["core", "modules", "apps", "eval", "training"]
 addopts = "--import-mode=importlib -q"
 
 [tool.ruff]

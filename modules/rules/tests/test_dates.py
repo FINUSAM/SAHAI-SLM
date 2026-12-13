@@ -67,3 +67,29 @@ def test_several_dates_in_one_input():
 
 def test_the_year_rolls_over():
     assert found("on Monday", date(2026, 12, 30)) == [("Monday", "2027-01-04", False)]
+
+
+@pytest.mark.parametrize(
+    ("text", "said", "value"),
+    [
+        ("move it to the 20th", "20th", "2026-12-20"),
+        ("pay before 30th", "30th", "2026-12-30"),
+        ("12th morning I will go", "12th", "2026-12-12"),
+        ("on the 14th at 5 pm", "14th at 5 pm", "2026-12-14T17:00"),
+        ("by the 31st", "31st", "2026-12-31"),
+    ],
+)
+def test_a_day_of_the_month_alone(text: str, said: str, value: str):
+    found = find_dates(text, FRIDAY)
+    assert [(text[f.start : f.end], f.value) for f in found] == [(said, value)]
+
+
+@pytest.mark.parametrize(
+    "text", ["the 2nd floor", "pay the 3rd instalment", "the 4th item on the list", "on 20"]
+)
+def test_an_ordinal_that_is_not_a_date(text: str):
+    assert find_dates(text, FRIDAY) == []
+
+
+def test_the_31st_skips_a_short_month():
+    assert find_dates("by the 31st", date(2027, 2, 3))[0].value == "2027-03-31"

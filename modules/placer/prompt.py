@@ -26,6 +26,12 @@ def instructions(answer_format: str = "json") -> str:
     return (PROMPT_DIR / name).read_text().strip()
 
 
+def tuned_instructions() -> str:
+    """The short system text of a fine-tuned model (M4). It learned the rules and the compact
+    format from its training data, so it gets neither the full instructions nor examples."""
+    return (PROMPT_DIR / "instructions_tuned.txt").read_text().strip()
+
+
 def answer_text(raw: dict, answer_format: str = "json") -> str:
     """An answer in the raw form, written the way the grammar of that format writes it."""
     if answer_format == "compact":

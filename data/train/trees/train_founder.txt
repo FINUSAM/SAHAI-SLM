@@ -1,0 +1,80 @@
+name: train_founder
+tz: Asia/Kolkata
+description: Invented user for training only. An ops engineer in Kochi with a startup on the side, a young family and the usual money admin.
+people:
+  Rizwan ~ Rizvan, Riswan @Lumio
+  Anees ~ Anish, Annees @Nexora
+  Priya ~ Pria @Nexora
+  Shabeer ~ Shabir, Sabeer @Family
+  Mr Mathew ~ Mathews, Mister Mathew @Nexora
+  Noorjahan ~ Noorjahan aunty @Family
+tree:
+D Nexora ~ office work, Nexora work, next era
+  P Database migration to the new cluster ~ DB migration ; outcome=Every service reads from the new Postgres cluster ; due=2027-02-15
+    T Write the migration runbook
+    T Get the maintenance window approved ; waiting=Mr Mathew
+    T Test the failover on staging ; due=2027-01-20
+      ST Restore last night's backup on staging
+      ST Time the switchover
+    T Order the extra SSDs ; done=2026-12-28
+  P Monitoring revamp ~ alerting revamp ; outcome=Every alert has an owner and a runbook ; due=2027-03-31
+    T List the noisy alerts
+    T Move the dashboards to Grafana 11
+    T Draft the on-call rota with Priya
+  S Team admin
+    T Approve leave requests
+    T Send the weekly ops report ; repeat=FREQ=WEEKLY;BYDAY=FR ; due=2027-01-08
+    T One to one with Anees ; repeat=FREQ=WEEKLY;BYDAY=TU ; due=2027-01-05T15:00
+  S Vendor contracts
+    T Renew the Cloudflare plan ; due=2027-01-30
+    T Check the AMC invoice from Netcore
+D Lumio ~ Lumia, loom yo, lumi o
+  P Beta launch ~ Lumio beta ; outcome=Fifty shops use the beta every day ; due=2027-03-01
+    T Fix the login OTP bug ; context=computer
+    T Write the onboarding emails ; waiting=Rizwan
+    T Record the demo video
+    T Get the Play Store listing approved
+  P Pitch deck for the angel round ~ investor deck, pitch deck ; outcome=A deck we can send to angels ; due=2027-01-31
+    T Update the traction slide
+    T Get feedback from Shabeer on the deck
+  S Customer support
+    T Reply to the support mails ; repeat=FREQ=DAILY ; due=2027-01-05
+    T Call the Kakkanad pilot shop ; context=calls
+  S Company compliance
+    T File the GST return ; repeat=FREQ=MONTHLY;BYMONTHDAY=20 ; due=2027-01-20
+    T Renew the domain lumio.in ; due=2027-04-02
+D Family
+  P Ayaan's school admission ~ Ayan's admission, Ayaan admission ; outcome=Ayaan has a grade 1 seat for June ; due=2027-03-15
+    T Collect the birth certificate copy
+    T Visit Bhavans school
+    T Fill the Rajagiri application ; due=2027-01-25
+  P Umma's cataract surgery ~ cataract surgery ; outcome=Surgery done and the first follow-up visit over ; due=2027-02-10
+    T Book the surgery date at Lotus hospital ; context=calls
+    T Ask Shabeer to take leave that week
+  S House upkeep
+    T Service the water purifier ; repeat=FREQ=MONTHLY;INTERVAL=3 ; from=completion ; due=2027-02-01
+    T Fix the bathroom tap
+    T Pay the house maid ; repeat=FREQ=MONTHLY;BYMONTHDAY=1 ; due=2027-02-01
+  S Kids
+    T Buy Ayaan's football shoes ; context=errands
+    T Pick up Zara from tuition on Thursdays ; repeat=FREQ=WEEKLY;BYDAY=TH ; due=2027-01-07T17:30
+D Money
+  S Bills and payments ~ bills
+    T Pay the HDFC credit card bill ~ HDFC card bill ; repeat=FREQ=MONTHLY;BYMONTHDAY=12 ; due=2027-01-12
+    T Pay the KSEB electricity bill ~ current bill, electricity bill ; repeat=FREQ=MONTHLY;BYMONTHDAY=18 ; due=2027-01-18
+    T Pay the Act broadband bill ; repeat=FREQ=MONTHLY;BYMONTHDAY=5 ; due=2027-01-05
+  P Car loan closure ~ car loan ; outcome=The car loan is closed and the RC is cleared ; due=2027-02-28
+    T Get the foreclosure letter from the bank
+    T Collect the NOC
+  S Investments
+    T Increase the SIP amount
+    T Check the PPF balance ; done=2026-12-20
+D Health
+  S Fitness
+    T Book the badminton court for Sunday
+    T Renew the gym membership ; due=2027-01-15
+  S Checkups
+    T Get the annual blood test done
+INBOX
+  T Look into the strange charge on the Amazon card
+  T Return Noorjahan aunty's casserole

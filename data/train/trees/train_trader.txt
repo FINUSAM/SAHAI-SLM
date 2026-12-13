@@ -1,0 +1,51 @@
+name: train_trader
+tz: Asia/Kolkata
+description: Invented user for training only. Runs a spice export business from Kochi with his brother, a retail shop, and is preparing for Hajj with his parents.
+people:
+  Basheer ~ Bashir, Basher @Exports
+  Mr Thomas ~ Thomas sir, Tomas @Exports
+  Salim ~ Saleem, Salem @Shop
+  Ajmal ~ Ajmel, Ajmal bhai @Shop
+  Haji Musthafa ~ Mustafa Haji, Musthafa @Hajj
+  CA Jayan ~ Jayan, the CA @Accounts
+tree:
+D Exports ~ export business, export side
+  P Dubai shipment for March ~ Dubai order, March shipment ; outcome=The cardamom container is shipped and paid for ; due=2027-03-25
+    T Get the phytosanitary certificate
+    T Book the container with Mr Thomas ; waiting=Mr Thomas
+    T Send the proforma invoice to Al Rashid
+    T Arrange the fumigation
+  P Spices Board registration renewal ~ spice board renewal, RCMC renewal ; outcome=The RCMC is renewed for three years ; due=2027-04-15
+    T Collect the audited balance sheet ; waiting=CA Jayan
+    T Fill the online renewal form ; context=computer
+  S Buyers
+    T Follow up with the Muscat buyer about samples
+    T Send the new price list to Basheer
+D Shop ~ the shop, Malabar Spices shop, retail
+  S Shop running
+    T Restock the pepper shelf
+    T Pay Salim's salary ; repeat=FREQ=MONTHLY;BYMONTHDAY=5 ; due=2027-09-05
+    T Fix the billing machine printer ; waiting=Ajmal
+    T Count the cash drawer ; repeat=FREQ=DAILY ; due=2027-08-20T21:00
+  P Onam sale ~ Onam offer ; outcome=The Onam gift boxes are sold out ; due=2027-09-10
+    T Design the gift box label
+    T Order two hundred gift boxes
+D Hajj ~ Hajj trip, Haj
+  P Hajj with Uppa and Umma ~ Haj with parents, the Hajj trip ; outcome=All three of us are back home after Hajj ; due=2028-06-30
+    T Submit the passports to Haji Musthafa ; waiting=Haji Musthafa
+    T Get the meningitis vaccines
+    T Pay the second instalment ; due=2027-10-01
+    T Buy the ihram clothes
+D Accounts ~ accounts, money
+  S Tax and filings
+    T File the GST return ; repeat=FREQ=MONTHLY;BYMONTHDAY=20 ; due=2027-08-20
+    T Send the bank statements to CA Jayan
+    T Pay the advance tax ; due=2027-09-15
+  S Loans
+    T Pay the godown loan EMI ; repeat=FREQ=MONTHLY;BYMONTHDAY=7 ; due=2027-09-07
+D Family
+  S Home
+    T Renew Uppa's health insurance ; due=2027-09-30
+    T Book the AC service ; context=calls
+INBOX
+  T Check the new courier rates

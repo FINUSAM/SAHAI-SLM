@@ -1,0 +1,727 @@
+{
+ "name": "train_founder",
+ "description": "Invented user for training only. An ops engineer in Kochi with a startup on the side, a young family and the usual money admin.",
+ "tz": "Asia/Kolkata",
+ "nodes": [
+  {
+   "id": "D1",
+   "type": "domain",
+   "parent_id": null,
+   "title": "Nexora",
+   "status": "open",
+   "aliases": [
+    "office work",
+    "Nexora work",
+    "next era"
+   ]
+  },
+  {
+   "id": "P1",
+   "type": "project",
+   "parent_id": "D1",
+   "title": "Database migration to the new cluster",
+   "status": "open",
+   "aliases": [
+    "DB migration"
+   ],
+   "outcome": "Every service reads from the new Postgres cluster",
+   "due": "2027-02-15",
+   "gtd_bucket": "project"
+  },
+  {
+   "id": "T1",
+   "type": "task",
+   "parent_id": "P1",
+   "title": "Write the migration runbook",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T2",
+   "type": "task",
+   "parent_id": "P1",
+   "title": "Get the maintenance window approved",
+   "status": "open",
+   "gtd_bucket": "waiting_for",
+   "waiting_on": "PE5"
+  },
+  {
+   "id": "T3",
+   "type": "task",
+   "parent_id": "P1",
+   "title": "Test the failover on staging",
+   "status": "open",
+   "due": "2027-01-20",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "ST1",
+   "type": "subtask",
+   "parent_id": "T3",
+   "title": "Restore last night's backup on staging",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "ST2",
+   "type": "subtask",
+   "parent_id": "T3",
+   "title": "Time the switchover",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T4",
+   "type": "task",
+   "parent_id": "P1",
+   "title": "Order the extra SSDs",
+   "status": "done",
+   "completed_at": "2026-12-28T06:00:00Z",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "P2",
+   "type": "project",
+   "parent_id": "D1",
+   "title": "Monitoring revamp",
+   "status": "open",
+   "aliases": [
+    "alerting revamp"
+   ],
+   "outcome": "Every alert has an owner and a runbook",
+   "due": "2027-03-31",
+   "gtd_bucket": "project"
+  },
+  {
+   "id": "T5",
+   "type": "task",
+   "parent_id": "P2",
+   "title": "List the noisy alerts",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T6",
+   "type": "task",
+   "parent_id": "P2",
+   "title": "Move the dashboards to Grafana 11",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T7",
+   "type": "task",
+   "parent_id": "P2",
+   "title": "Draft the on-call rota with Priya",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "S1",
+   "type": "stream",
+   "parent_id": "D1",
+   "title": "Team admin",
+   "status": "open"
+  },
+  {
+   "id": "T8",
+   "type": "task",
+   "parent_id": "S1",
+   "title": "Approve leave requests",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T9",
+   "type": "task",
+   "parent_id": "S1",
+   "title": "Send the weekly ops report",
+   "status": "open",
+   "repeat": "FREQ=WEEKLY;BYDAY=FR",
+   "due": "2027-01-08",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T10",
+   "type": "task",
+   "parent_id": "S1",
+   "title": "One to one with Anees",
+   "status": "open",
+   "repeat": "FREQ=WEEKLY;BYDAY=TU",
+   "due": "2027-01-05T15:00",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "S2",
+   "type": "stream",
+   "parent_id": "D1",
+   "title": "Vendor contracts",
+   "status": "open"
+  },
+  {
+   "id": "T11",
+   "type": "task",
+   "parent_id": "S2",
+   "title": "Renew the Cloudflare plan",
+   "status": "open",
+   "due": "2027-01-30",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T12",
+   "type": "task",
+   "parent_id": "S2",
+   "title": "Check the AMC invoice from Netcore",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "D2",
+   "type": "domain",
+   "parent_id": null,
+   "title": "Lumio",
+   "status": "open",
+   "aliases": [
+    "Lumia",
+    "loom yo",
+    "lumi o"
+   ]
+  },
+  {
+   "id": "P3",
+   "type": "project",
+   "parent_id": "D2",
+   "title": "Beta launch",
+   "status": "open",
+   "aliases": [
+    "Lumio beta"
+   ],
+   "outcome": "Fifty shops use the beta every day",
+   "due": "2027-03-01",
+   "gtd_bucket": "project"
+  },
+  {
+   "id": "T13",
+   "type": "task",
+   "parent_id": "P3",
+   "title": "Fix the login OTP bug",
+   "status": "open",
+   "context": "computer",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T14",
+   "type": "task",
+   "parent_id": "P3",
+   "title": "Write the onboarding emails",
+   "status": "open",
+   "gtd_bucket": "waiting_for",
+   "waiting_on": "PE1"
+  },
+  {
+   "id": "T15",
+   "type": "task",
+   "parent_id": "P3",
+   "title": "Record the demo video",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T16",
+   "type": "task",
+   "parent_id": "P3",
+   "title": "Get the Play Store listing approved",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "P4",
+   "type": "project",
+   "parent_id": "D2",
+   "title": "Pitch deck for the angel round",
+   "status": "open",
+   "aliases": [
+    "investor deck",
+    "pitch deck"
+   ],
+   "outcome": "A deck we can send to angels",
+   "due": "2027-01-31",
+   "gtd_bucket": "project"
+  },
+  {
+   "id": "T17",
+   "type": "task",
+   "parent_id": "P4",
+   "title": "Update the traction slide",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T18",
+   "type": "task",
+   "parent_id": "P4",
+   "title": "Get feedback from Shabeer on the deck",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "S3",
+   "type": "stream",
+   "parent_id": "D2",
+   "title": "Customer support",
+   "status": "open"
+  },
+  {
+   "id": "T19",
+   "type": "task",
+   "parent_id": "S3",
+   "title": "Reply to the support mails",
+   "status": "open",
+   "repeat": "FREQ=DAILY",
+   "due": "2027-01-05",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T20",
+   "type": "task",
+   "parent_id": "S3",
+   "title": "Call the Kakkanad pilot shop",
+   "status": "open",
+   "context": "calls",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "S4",
+   "type": "stream",
+   "parent_id": "D2",
+   "title": "Company compliance",
+   "status": "open"
+  },
+  {
+   "id": "T21",
+   "type": "task",
+   "parent_id": "S4",
+   "title": "File the GST return",
+   "status": "open",
+   "repeat": "FREQ=MONTHLY;BYMONTHDAY=20",
+   "due": "2027-01-20",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T22",
+   "type": "task",
+   "parent_id": "S4",
+   "title": "Renew the domain lumio.in",
+   "status": "open",
+   "due": "2027-04-02",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "D3",
+   "type": "domain",
+   "parent_id": null,
+   "title": "Family",
+   "status": "open"
+  },
+  {
+   "id": "P5",
+   "type": "project",
+   "parent_id": "D3",
+   "title": "Ayaan's school admission",
+   "status": "open",
+   "aliases": [
+    "Ayan's admission",
+    "Ayaan admission"
+   ],
+   "outcome": "Ayaan has a grade 1 seat for June",
+   "due": "2027-03-15",
+   "gtd_bucket": "project"
+  },
+  {
+   "id": "T23",
+   "type": "task",
+   "parent_id": "P5",
+   "title": "Collect the birth certificate copy",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T24",
+   "type": "task",
+   "parent_id": "P5",
+   "title": "Visit Bhavans school",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T25",
+   "type": "task",
+   "parent_id": "P5",
+   "title": "Fill the Rajagiri application",
+   "status": "open",
+   "due": "2027-01-25",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "P6",
+   "type": "project",
+   "parent_id": "D3",
+   "title": "Umma's cataract surgery",
+   "status": "open",
+   "aliases": [
+    "cataract surgery"
+   ],
+   "outcome": "Surgery done and the first follow-up visit over",
+   "due": "2027-02-10",
+   "gtd_bucket": "project"
+  },
+  {
+   "id": "T26",
+   "type": "task",
+   "parent_id": "P6",
+   "title": "Book the surgery date at Lotus hospital",
+   "status": "open",
+   "context": "calls",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T27",
+   "type": "task",
+   "parent_id": "P6",
+   "title": "Ask Shabeer to take leave that week",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "S5",
+   "type": "stream",
+   "parent_id": "D3",
+   "title": "House upkeep",
+   "status": "open"
+  },
+  {
+   "id": "T28",
+   "type": "task",
+   "parent_id": "S5",
+   "title": "Service the water purifier",
+   "status": "open",
+   "repeat": "FREQ=MONTHLY;INTERVAL=3",
+   "repeat_from": "completion",
+   "due": "2027-02-01",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T29",
+   "type": "task",
+   "parent_id": "S5",
+   "title": "Fix the bathroom tap",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T30",
+   "type": "task",
+   "parent_id": "S5",
+   "title": "Pay the house maid",
+   "status": "open",
+   "repeat": "FREQ=MONTHLY;BYMONTHDAY=1",
+   "due": "2027-02-01",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "S6",
+   "type": "stream",
+   "parent_id": "D3",
+   "title": "Kids",
+   "status": "open"
+  },
+  {
+   "id": "T31",
+   "type": "task",
+   "parent_id": "S6",
+   "title": "Buy Ayaan's football shoes",
+   "status": "open",
+   "context": "errands",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T32",
+   "type": "task",
+   "parent_id": "S6",
+   "title": "Pick up Zara from tuition on Thursdays",
+   "status": "open",
+   "repeat": "FREQ=WEEKLY;BYDAY=TH",
+   "due": "2027-01-07T17:30",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "D4",
+   "type": "domain",
+   "parent_id": null,
+   "title": "Money",
+   "status": "open"
+  },
+  {
+   "id": "S7",
+   "type": "stream",
+   "parent_id": "D4",
+   "title": "Bills and payments",
+   "status": "open",
+   "aliases": [
+    "bills"
+   ]
+  },
+  {
+   "id": "T33",
+   "type": "task",
+   "parent_id": "S7",
+   "title": "Pay the HDFC credit card bill",
+   "status": "open",
+   "aliases": [
+    "HDFC card bill"
+   ],
+   "repeat": "FREQ=MONTHLY;BYMONTHDAY=12",
+   "due": "2027-01-12",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T34",
+   "type": "task",
+   "parent_id": "S7",
+   "title": "Pay the KSEB electricity bill",
+   "status": "open",
+   "aliases": [
+    "current bill",
+    "electricity bill"
+   ],
+   "repeat": "FREQ=MONTHLY;BYMONTHDAY=18",
+   "due": "2027-01-18",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T35",
+   "type": "task",
+   "parent_id": "S7",
+   "title": "Pay the Act broadband bill",
+   "status": "open",
+   "repeat": "FREQ=MONTHLY;BYMONTHDAY=5",
+   "due": "2027-01-05",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "P7",
+   "type": "project",
+   "parent_id": "D4",
+   "title": "Car loan closure",
+   "status": "open",
+   "aliases": [
+    "car loan"
+   ],
+   "outcome": "The car loan is closed and the RC is cleared",
+   "due": "2027-02-28",
+   "gtd_bucket": "project"
+  },
+  {
+   "id": "T36",
+   "type": "task",
+   "parent_id": "P7",
+   "title": "Get the foreclosure letter from the bank",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T37",
+   "type": "task",
+   "parent_id": "P7",
+   "title": "Collect the NOC",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "S8",
+   "type": "stream",
+   "parent_id": "D4",
+   "title": "Investments",
+   "status": "open"
+  },
+  {
+   "id": "T38",
+   "type": "task",
+   "parent_id": "S8",
+   "title": "Increase the SIP amount",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T39",
+   "type": "task",
+   "parent_id": "S8",
+   "title": "Check the PPF balance",
+   "status": "done",
+   "completed_at": "2026-12-20T06:00:00Z",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "D5",
+   "type": "domain",
+   "parent_id": null,
+   "title": "Health",
+   "status": "open"
+  },
+  {
+   "id": "S9",
+   "type": "stream",
+   "parent_id": "D5",
+   "title": "Fitness",
+   "status": "open"
+  },
+  {
+   "id": "T40",
+   "type": "task",
+   "parent_id": "S9",
+   "title": "Book the badminton court for Sunday",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T41",
+   "type": "task",
+   "parent_id": "S9",
+   "title": "Renew the gym membership",
+   "status": "open",
+   "due": "2027-01-15",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "S10",
+   "type": "stream",
+   "parent_id": "D5",
+   "title": "Checkups",
+   "status": "open"
+  },
+  {
+   "id": "T42",
+   "type": "task",
+   "parent_id": "S10",
+   "title": "Get the annual blood test done",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "IN",
+   "type": "inbox",
+   "parent_id": null,
+   "title": "Inbox",
+   "status": "open"
+  },
+  {
+   "id": "T43",
+   "type": "task",
+   "parent_id": "IN",
+   "title": "Look into the strange charge on the Amazon card",
+   "status": "open",
+   "gtd_bucket": "inbox"
+  },
+  {
+   "id": "T44",
+   "type": "task",
+   "parent_id": "IN",
+   "title": "Return Noorjahan aunty's casserole",
+   "status": "open",
+   "gtd_bucket": "inbox"
+  }
+ ],
+ "people": [
+  {
+   "id": "PE1",
+   "name": "Rizwan",
+   "aliases": [
+    "Rizvan",
+    "Riswan"
+   ],
+   "domain_id": "D2"
+  },
+  {
+   "id": "PE2",
+   "name": "Anees",
+   "aliases": [
+    "Anish",
+    "Annees"
+   ],
+   "domain_id": "D1"
+  },
+  {
+   "id": "PE3",
+   "name": "Priya",
+   "aliases": [
+    "Pria"
+   ],
+   "domain_id": "D1"
+  },
+  {
+   "id": "PE4",
+   "name": "Shabeer",
+   "aliases": [
+    "Shabir",
+    "Sabeer"
+   ],
+   "domain_id": "D3"
+  },
+  {
+   "id": "PE5",
+   "name": "Mr Mathew",
+   "aliases": [
+    "Mathews",
+    "Mister Mathew"
+   ],
+   "domain_id": "D1"
+  },
+  {
+   "id": "PE6",
+   "name": "Noorjahan",
+   "aliases": [
+    "Noorjahan aunty"
+   ],
+   "domain_id": "D3"
+  }
+ ],
+ "contexts": [
+  {
+   "name": "calls",
+   "aliases": [
+    "call",
+    "phone",
+    "ring"
+   ]
+  },
+  {
+   "name": "computer",
+   "aliases": [
+    "email",
+    "online"
+   ]
+  },
+  {
+   "name": "errands",
+   "aliases": [
+    "pick up",
+    "drop off",
+    "shopping"
+   ]
+  },
+  {
+   "name": "home",
+   "aliases": [
+    "at home",
+    "reach home"
+   ]
+  },
+  {
+   "name": "office",
+   "aliases": [
+    "at the office",
+    "in the office"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+name: train_teacher
+tz: Asia/Kolkata
+description: Invented user for training only. A high-school maths teacher in Malappuram who runs evening tuition and sits on the mahallu committee.
+people:
+  Principal Sir ~ principal, Principal sir @School
+  Jaseela ~ Jasila, Jazeela @School
+  Haris ~ Harris @Tuition
+  Usman Haji ~ Usman Hajji, Usmanji @Mahallu
+  Shameema ~ Shamima @Home
+tree:
+D School ~ GHSS, school work
+  P Half-yearly exam ~ half yearly, halfyearly exam ; outcome=Papers set, exams held and marks entered ; due=2026-12-20
+    T Set the class 9 question paper ; due=2026-11-30
+    T Get the paper checked by Jaseela ; waiting=Jaseela
+    T Enter the marks in Sampoorna
+  P Science fair ~ science expo ; outcome=Class 9B presents three working models at the district fair ; due=2027-01-22
+    T Choose the three model ideas
+    T Buy the Arduino kits ; context=errands
+  S Class 9B ~ nine B, 9 B
+    T Correct the homework notebooks
+    T Call Adil's parents about attendance ; context=calls
+    T Prepare the trigonometry worksheet
+  S School admin
+    T Submit the lesson plan ; repeat=FREQ=WEEKLY;BYDAY=MO ; due=2026-11-23
+    T Update the attendance register ; repeat=FREQ=DAILY ; due=2026-11-21
+D Tuition ~ tuition centre, evening tuition, Bright tuition
+  S Tuition batches
+    T Collect the November fees ; due=2026-11-25
+    T Make the SSLC model test paper
+    T Find a substitute for Haris on Saturdays
+  P New batch for plus one ~ plus one batch ; outcome=A plus one batch of at least twelve students starts in January ; due=2027-01-05
+    T Print the admission notice
+    T Fix the batch timing with Haris ; waiting=Haris
+D Mahallu ~ mahal committee, the committee, masjid committee
+  P Madrasa roof repair ~ roof repair, madrassa roof ; outcome=The madrasa roof does not leak this monsoon ; due=2027-04-30
+    T Get three quotations for the roof
+    T Present the budget to Usman Haji
+  S Committee meetings
+    T Write the minutes of the last meeting
+    T Collect the monthly subscription ; repeat=FREQ=MONTHLY;BYMONTHDAY=10 ; due=2026-12-10
+D Home
+  S House and family
+    T Book the gas cylinder ; context=calls
+    T Take Umma to the eye doctor ; starts=2026-11-28T11:00
+    T Pay the water bill ; repeat=FREQ=MONTHLY;INTERVAL=2 ; due=2026-12-01
+  P Second floor construction ~ upstairs work, first floor work ; outcome=The upstairs room is plastered and wired ; due=2027-03-31
+    T Get the building permit renewed
+    T Order the cement ; done=2026-11-10
+    T Settle the mason's bill
+INBOX

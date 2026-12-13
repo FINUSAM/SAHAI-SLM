@@ -1,0 +1,447 @@
+{
+ "name": "train_builder",
+ "description": "Invented user for training only. A civil engineer working in Dubai who is building a house back home in Kannur, with kids in school and a side consultancy.",
+ "tz": "Asia/Dubai",
+ "nodes": [
+  {
+   "id": "D1",
+   "type": "domain",
+   "parent_id": null,
+   "title": "Site work",
+   "status": "open",
+   "aliases": [
+    "office",
+    "the site",
+    "Al Barsha site"
+   ]
+  },
+  {
+   "id": "P1",
+   "type": "project",
+   "parent_id": "D1",
+   "title": "Al Barsha tower handover",
+   "status": "open",
+   "aliases": [
+    "tower handover",
+    "Barsha handover"
+   ],
+   "outcome": "The client signs the handover certificate",
+   "due": "2027-07-31",
+   "gtd_bucket": "project"
+  },
+  {
+   "id": "T1",
+   "type": "task",
+   "parent_id": "P1",
+   "title": "Close the snag list on level 12",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T2",
+   "type": "task",
+   "parent_id": "P1",
+   "title": "Get the fire NOC",
+   "status": "open",
+   "gtd_bucket": "waiting_for",
+   "waiting_on": "PE4"
+  },
+  {
+   "id": "T3",
+   "type": "task",
+   "parent_id": "P1",
+   "title": "Submit the as-built drawings",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T4",
+   "type": "task",
+   "parent_id": "P1",
+   "title": "Inspect the facade sealant",
+   "status": "open",
+   "starts_at": "2027-05-18T09:00",
+   "gtd_bucket": "calendar"
+  },
+  {
+   "id": "S1",
+   "type": "stream",
+   "parent_id": "D1",
+   "title": "Site admin",
+   "status": "open"
+  },
+  {
+   "id": "T5",
+   "type": "task",
+   "parent_id": "S1",
+   "title": "Approve the weekly timesheets",
+   "status": "open",
+   "repeat": "FREQ=WEEKLY;BYDAY=TH",
+   "due": "2027-05-13",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T6",
+   "type": "task",
+   "parent_id": "S1",
+   "title": "Send the progress report to Mr Kapoor",
+   "status": "open",
+   "repeat": "FREQ=MONTHLY;BYMONTHDAY=28",
+   "due": "2027-05-28",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T7",
+   "type": "task",
+   "parent_id": "S1",
+   "title": "Renew the site access cards",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "D2",
+   "type": "domain",
+   "parent_id": null,
+   "title": "House build",
+   "status": "open",
+   "aliases": [
+    "the house",
+    "Kannur house",
+    "new house"
+   ]
+  },
+  {
+   "id": "P2",
+   "type": "project",
+   "parent_id": "D2",
+   "title": "Kannur house construction",
+   "status": "open",
+   "aliases": [
+    "house construction",
+    "the house work"
+   ],
+   "outcome": "We move into the house in Kannur",
+   "due": "2028-03-31",
+   "gtd_bucket": "project"
+  },
+  {
+   "id": "T8",
+   "type": "task",
+   "parent_id": "P2",
+   "title": "Approve the electrical layout",
+   "status": "open",
+   "gtd_bucket": "waiting_for",
+   "waiting_on": "PE1"
+  },
+  {
+   "id": "T9",
+   "type": "task",
+   "parent_id": "P2",
+   "title": "Send the third instalment to Rajeev",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T10",
+   "type": "task",
+   "parent_id": "P2",
+   "title": "Choose the floor tiles",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "ST1",
+   "type": "subtask",
+   "parent_id": "T10",
+   "title": "Get the tile samples photographed",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "ST2",
+   "type": "subtask",
+   "parent_id": "T10",
+   "title": "Compare the Kajaria and Somany prices",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T11",
+   "type": "task",
+   "parent_id": "P2",
+   "title": "Get the water connection application done",
+   "status": "open",
+   "gtd_bucket": "waiting_for",
+   "waiting_on": "PE5"
+  },
+  {
+   "id": "S2",
+   "type": "stream",
+   "parent_id": "D2",
+   "title": "House paperwork",
+   "status": "open"
+  },
+  {
+   "id": "T12",
+   "type": "task",
+   "parent_id": "S2",
+   "title": "Pay the building tax",
+   "status": "open",
+   "due": "2027-06-30",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T13",
+   "type": "task",
+   "parent_id": "S2",
+   "title": "Keep the stamp paper copies safe",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "D3",
+   "type": "domain",
+   "parent_id": null,
+   "title": "Family",
+   "status": "open"
+  },
+  {
+   "id": "S3",
+   "type": "stream",
+   "parent_id": "D3",
+   "title": "Kids school",
+   "status": "open",
+   "aliases": [
+    "school stuff"
+   ]
+  },
+  {
+   "id": "T14",
+   "type": "task",
+   "parent_id": "S3",
+   "title": "Pay Rayan's term fees",
+   "status": "open",
+   "repeat": "FREQ=MONTHLY;INTERVAL=3",
+   "due": "2027-06-01",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T15",
+   "type": "task",
+   "parent_id": "S3",
+   "title": "Sign Inaya's permission slip",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "S4",
+   "type": "stream",
+   "parent_id": "D3",
+   "title": "Home Dubai",
+   "status": "open"
+  },
+  {
+   "id": "T16",
+   "type": "task",
+   "parent_id": "S4",
+   "title": "Renew the Ejari",
+   "status": "open",
+   "due": "2027-08-15",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T17",
+   "type": "task",
+   "parent_id": "S4",
+   "title": "Pay the DEWA bill",
+   "status": "open",
+   "repeat": "FREQ=MONTHLY;BYMONTHDAY=15",
+   "due": "2027-05-15",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T18",
+   "type": "task",
+   "parent_id": "S4",
+   "title": "Service the car at Al Futtaim",
+   "status": "open",
+   "repeat": "FREQ=MONTHLY;INTERVAL=6",
+   "repeat_from": "completion",
+   "due": "2027-07-01",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "D4",
+   "type": "domain",
+   "parent_id": null,
+   "title": "Consultancy",
+   "status": "open",
+   "aliases": [
+    "side work",
+    "consulting"
+   ]
+  },
+  {
+   "id": "P3",
+   "type": "project",
+   "parent_id": "D4",
+   "title": "Villa structural review for Mr Kapoor's friend",
+   "status": "open",
+   "aliases": [
+    "villa review"
+   ],
+   "outcome": "The review report is delivered and paid",
+   "due": "2027-06-10",
+   "gtd_bucket": "project"
+  },
+  {
+   "id": "T19",
+   "type": "task",
+   "parent_id": "P3",
+   "title": "Check the beam calculations",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T20",
+   "type": "task",
+   "parent_id": "P3",
+   "title": "Send the invoice",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "D5",
+   "type": "domain",
+   "parent_id": null,
+   "title": "Health",
+   "status": "open"
+  },
+  {
+   "id": "S5",
+   "type": "stream",
+   "parent_id": "D5",
+   "title": "Health",
+   "status": "open"
+  },
+  {
+   "id": "T21",
+   "type": "task",
+   "parent_id": "S5",
+   "title": "Book the dentist",
+   "status": "open",
+   "context": "calls",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T22",
+   "type": "task",
+   "parent_id": "S5",
+   "title": "Walk 8000 steps",
+   "status": "open",
+   "repeat": "FREQ=DAILY",
+   "due": "2027-05-12",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "IN",
+   "type": "inbox",
+   "parent_id": null,
+   "title": "Inbox",
+   "status": "open"
+  },
+  {
+   "id": "T23",
+   "type": "task",
+   "parent_id": "IN",
+   "title": "Look up flights for the summer holidays",
+   "status": "open",
+   "gtd_bucket": "inbox"
+  }
+ ],
+ "people": [
+  {
+   "id": "PE1",
+   "name": "Rajeev",
+   "aliases": [
+    "Rajiv",
+    "Rajeev contractor"
+   ],
+   "domain_id": "D2"
+  },
+  {
+   "id": "PE2",
+   "name": "Engineer Suresh",
+   "aliases": [
+    "Suresh",
+    "Suresh engineer"
+   ],
+   "domain_id": "D1"
+  },
+  {
+   "id": "PE3",
+   "name": "Lubna",
+   "aliases": [
+    "Lubina"
+   ],
+   "domain_id": "D3"
+  },
+  {
+   "id": "PE4",
+   "name": "Mr Kapoor",
+   "aliases": [
+    "Kapur",
+    "Mr Kapur"
+   ],
+   "domain_id": "D1"
+  },
+  {
+   "id": "PE5",
+   "name": "Nasar",
+   "aliases": [
+    "Nazar",
+    "Naser"
+   ],
+   "domain_id": "D2"
+  }
+ ],
+ "contexts": [
+  {
+   "name": "calls",
+   "aliases": [
+    "call",
+    "phone",
+    "ring"
+   ]
+  },
+  {
+   "name": "computer",
+   "aliases": [
+    "email",
+    "online"
+   ]
+  },
+  {
+   "name": "errands",
+   "aliases": [
+    "pick up",
+    "drop off",
+    "shopping"
+   ]
+  },
+  {
+   "name": "home",
+   "aliases": [
+    "at home",
+    "reach home"
+   ]
+  },
+  {
+   "name": "office",
+   "aliases": [
+    "at the office",
+    "in the office"
+   ]
+  }
+ ]
+}

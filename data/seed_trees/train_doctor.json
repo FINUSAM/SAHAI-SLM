@@ -1,0 +1,499 @@
+{
+ "name": "train_doctor",
+ "description": "Invented user for training only. A paediatrician in Kozhikode with a clinic, hospital duty, a research paper and two kids.",
+ "tz": "Asia/Kolkata",
+ "nodes": [
+  {
+   "id": "D1",
+   "type": "domain",
+   "parent_id": null,
+   "title": "Clinic",
+   "status": "open",
+   "aliases": [
+    "my clinic",
+    "Little Steps clinic"
+   ]
+  },
+  {
+   "id": "P1",
+   "type": "project",
+   "parent_id": "D1",
+   "title": "Move the clinic to the new building",
+   "status": "open",
+   "aliases": [
+    "clinic shifting",
+    "new building"
+   ],
+   "outcome": "Patients are seen in the new building",
+   "due": "2027-04-30",
+   "gtd_bucket": "project"
+  },
+  {
+   "id": "T1",
+   "type": "task",
+   "parent_id": "P1",
+   "title": "Sign the lease agreement",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T2",
+   "type": "task",
+   "parent_id": "P1",
+   "title": "Get quotes for the waiting room chairs",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T3",
+   "type": "task",
+   "parent_id": "P1",
+   "title": "Shift the vaccine fridge",
+   "status": "open",
+   "gtd_bucket": "waiting_for",
+   "waiting_on": "PE4"
+  },
+  {
+   "id": "S1",
+   "type": "stream",
+   "parent_id": "D1",
+   "title": "Clinic admin",
+   "status": "open"
+  },
+  {
+   "id": "T4",
+   "type": "task",
+   "parent_id": "S1",
+   "title": "Restock the vaccine fridge",
+   "status": "open",
+   "repeat": "FREQ=WEEKLY;BYDAY=MO",
+   "due": "2027-03-15",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T5",
+   "type": "task",
+   "parent_id": "S1",
+   "title": "Pay Sister Leena's salary",
+   "status": "open",
+   "repeat": "FREQ=MONTHLY;BYMONTHDAY=1",
+   "due": "2027-04-01",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T6",
+   "type": "task",
+   "parent_id": "S1",
+   "title": "Renew the biomedical waste contract",
+   "status": "open",
+   "due": "2027-03-31",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T7",
+   "type": "task",
+   "parent_id": "S1",
+   "title": "Update the Google listing timings",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "S2",
+   "type": "stream",
+   "parent_id": "D1",
+   "title": "Patients follow-up",
+   "status": "open"
+  },
+  {
+   "id": "T8",
+   "type": "task",
+   "parent_id": "S2",
+   "title": "Call back baby Irfan's mother",
+   "status": "open",
+   "context": "calls",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T9",
+   "type": "task",
+   "parent_id": "S2",
+   "title": "Send the growth chart to the Nair family",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "D2",
+   "type": "domain",
+   "parent_id": null,
+   "title": "Hospital",
+   "status": "open",
+   "aliases": [
+    "Baby Memorial",
+    "BMH"
+   ]
+  },
+  {
+   "id": "S3",
+   "type": "stream",
+   "parent_id": "D2",
+   "title": "Duty roster",
+   "status": "open"
+  },
+  {
+   "id": "T10",
+   "type": "task",
+   "parent_id": "S3",
+   "title": "Swap the Sunday night duty with Dr Kavya",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T11",
+   "type": "task",
+   "parent_id": "S3",
+   "title": "Submit the March duty preferences",
+   "status": "open",
+   "due": "2027-03-12",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "P2",
+   "type": "project",
+   "parent_id": "D2",
+   "title": "NICU protocol update",
+   "status": "open",
+   "aliases": [
+    "NICU protocol",
+    "nick you protocol"
+   ],
+   "outcome": "The new sepsis protocol is approved by the committee",
+   "due": "2027-05-15",
+   "gtd_bucket": "project"
+  },
+  {
+   "id": "T12",
+   "type": "task",
+   "parent_id": "P2",
+   "title": "Draft the sepsis section",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T13",
+   "type": "task",
+   "parent_id": "P2",
+   "title": "Circulate the draft to the nurses",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "D3",
+   "type": "domain",
+   "parent_id": null,
+   "title": "Research",
+   "status": "open",
+   "aliases": [
+    "the paper",
+    "research paper"
+   ]
+  },
+  {
+   "id": "P3",
+   "type": "project",
+   "parent_id": "D3",
+   "title": "Neonatal jaundice paper",
+   "status": "open",
+   "aliases": [
+    "jaundice paper",
+    "the paper"
+   ],
+   "outcome": "The paper is submitted to the Indian Pediatrics journal",
+   "due": "2027-06-30",
+   "gtd_bucket": "project"
+  },
+  {
+   "id": "T14",
+   "type": "task",
+   "parent_id": "P3",
+   "title": "Clean the data sheet",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T15",
+   "type": "task",
+   "parent_id": "P3",
+   "title": "Run the statistics with Dr Ashraf",
+   "status": "open",
+   "gtd_bucket": "waiting_for",
+   "waiting_on": "PE2"
+  },
+  {
+   "id": "T16",
+   "type": "task",
+   "parent_id": "P3",
+   "title": "Write the discussion section",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T17",
+   "type": "task",
+   "parent_id": "P3",
+   "title": "Check the references",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "S4",
+   "type": "stream",
+   "parent_id": "D3",
+   "title": "Conferences",
+   "status": "open"
+  },
+  {
+   "id": "T18",
+   "type": "task",
+   "parent_id": "S4",
+   "title": "Register for the PEDICON conference",
+   "status": "open",
+   "due": "2027-04-10",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "D4",
+   "type": "domain",
+   "parent_id": null,
+   "title": "Home",
+   "status": "open"
+  },
+  {
+   "id": "P4",
+   "type": "project",
+   "parent_id": "D4",
+   "title": "Kitchen renovation",
+   "status": "open",
+   "aliases": [
+    "kitchen work"
+   ],
+   "outcome": "The new kitchen is in use",
+   "due": "2027-05-31",
+   "gtd_bucket": "project"
+  },
+  {
+   "id": "T19",
+   "type": "task",
+   "parent_id": "P4",
+   "title": "Choose the countertop granite",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T20",
+   "type": "task",
+   "parent_id": "P4",
+   "title": "Pay the carpenter advance",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "S5",
+   "type": "stream",
+   "parent_id": "D4",
+   "title": "Kids",
+   "status": "open"
+  },
+  {
+   "id": "T21",
+   "type": "task",
+   "parent_id": "S5",
+   "title": "Buy Nida's science project material",
+   "status": "open",
+   "context": "errands",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T22",
+   "type": "task",
+   "parent_id": "S5",
+   "title": "Pay Hamdan's school fees",
+   "status": "open",
+   "repeat": "FREQ=MONTHLY;INTERVAL=3",
+   "due": "2027-04-05",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T23",
+   "type": "task",
+   "parent_id": "S5",
+   "title": "Attend the PTA meeting",
+   "status": "open",
+   "starts_at": "2027-03-20T10:00",
+   "gtd_bucket": "calendar"
+  },
+  {
+   "id": "S6",
+   "type": "stream",
+   "parent_id": "D4",
+   "title": "Household",
+   "status": "open"
+  },
+  {
+   "id": "T24",
+   "type": "task",
+   "parent_id": "S6",
+   "title": "Service the car",
+   "status": "open",
+   "repeat": "FREQ=MONTHLY;INTERVAL=6",
+   "repeat_from": "completion",
+   "due": "2027-05-01",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T25",
+   "type": "task",
+   "parent_id": "S6",
+   "title": "Renew the car insurance",
+   "status": "open",
+   "due": "2027-04-18",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T26",
+   "type": "task",
+   "parent_id": "S6",
+   "title": "Fix the inverter battery",
+   "status": "open",
+   "gtd_bucket": "waiting_for",
+   "waiting_on": "PE4"
+  },
+  {
+   "id": "D5",
+   "type": "domain",
+   "parent_id": null,
+   "title": "Self",
+   "status": "open"
+  },
+  {
+   "id": "S7",
+   "type": "stream",
+   "parent_id": "D5",
+   "title": "Learning",
+   "status": "open"
+  },
+  {
+   "id": "T27",
+   "type": "task",
+   "parent_id": "S7",
+   "title": "Finish the PALS refresher course",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "T28",
+   "type": "task",
+   "parent_id": "S7",
+   "title": "Read the new IAP guidelines",
+   "status": "open",
+   "gtd_bucket": "next_action"
+  },
+  {
+   "id": "IN",
+   "type": "inbox",
+   "parent_id": null,
+   "title": "Inbox",
+   "status": "open"
+  },
+  {
+   "id": "T29",
+   "type": "task",
+   "parent_id": "IN",
+   "title": "Reply to the WhatsApp group about the reunion",
+   "status": "open",
+   "gtd_bucket": "inbox"
+  }
+ ],
+ "people": [
+  {
+   "id": "PE1",
+   "name": "Sister Leena",
+   "aliases": [
+    "Leena sister",
+    "Lena"
+   ],
+   "domain_id": "D1"
+  },
+  {
+   "id": "PE2",
+   "name": "Dr Ashraf",
+   "aliases": [
+    "Ashraf sir",
+    "Doctor Asraf"
+   ],
+   "domain_id": "D3"
+  },
+  {
+   "id": "PE3",
+   "name": "Fathima",
+   "aliases": [
+    "Fatima"
+   ],
+   "domain_id": "D4"
+  },
+  {
+   "id": "PE4",
+   "name": "Ramesh",
+   "aliases": [
+    "Ramesh electrician"
+   ],
+   "domain_id": "D4"
+  },
+  {
+   "id": "PE5",
+   "name": "Dr Kavya",
+   "aliases": [
+    "Kavya"
+   ],
+   "domain_id": "D2"
+  }
+ ],
+ "contexts": [
+  {
+   "name": "calls",
+   "aliases": [
+    "call",
+    "phone",
+    "ring"
+   ]
+  },
+  {
+   "name": "computer",
+   "aliases": [
+    "email",
+    "online"
+   ]
+  },
+  {
+   "name": "errands",
+   "aliases": [
+    "pick up",
+    "drop off",
+    "shopping"
+   ]
+  },
+  {
+   "name": "home",
+   "aliases": [
+    "at home",
+    "reach home"
+   ]
+  },
+  {
+   "name": "office",
+   "aliases": [
+    "at the office",
+    "in the office"
+   ]
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Sahai Capture Engine prototype. Needs uv (https://docs.astral.sh/uv/).
 .PHONY: setup models llm test lint check-cases coverage review run eval eval-retrieval \
-	eval-model bench-sizes bench-report m2-report
+	eval-model bench-sizes bench-report m2-report train-cases train-examples
 
 PY := uv run --quiet python
 
@@ -25,8 +25,9 @@ test: lint check-cases   ## lint, check the cases, run the tests
 lint:
 	uv run --quiet ruff check .
 
-check-cases:      ## every dev case against the schema, its tree and the decision rules
+check-cases:      ## every dev and training case against the schema, its tree and the decision rules
 	$(PY) -m eval.check_cases data/dev
+	$(PY) -m eval.check_cases data/train/cases
 
 coverage:         ## rewrite docs/coverage.md: case type -> decision rules -> cases
 	$(PY) -m eval.coverage --write
@@ -57,3 +58,10 @@ bench-report:     ## M2: the phone speed table from the files run_bench.sh wrote
 
 m2-report:        ## M2: score tables by case type, by check and speed, for every run in results/m2
 	$(PY) -m eval.m2_report results/m2/*.json
+
+train-cases:      ## M4: expand the written training cases (data/train/src/*.yaml) into data/train/cases
+	$(PY) -m training.tree_outline data/train/trees data/seed_trees
+	$(PY) -m training.author data/train/src data/train/cases
+
+train-examples:   ## M4: training cases -> chat examples with real retrieval (needs make models)
+	$(PY) -m training.build_examples data/train/cases data/train/examples.jsonl
